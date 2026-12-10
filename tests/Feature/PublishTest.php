@@ -136,7 +136,7 @@ it('approves bonus only with evidence and a justification, within the limit', fu
     // The final mark never goes past the cap (100 in config): bonus only fills the gap.
     // Simulated with a cap 1 mark above this PYD's base, so the 2-mark bonus is cut to 1.
     config(['lnpt.final_mark_cap' => round($base, 2) + 1]);
-    app(\App\Actions\Evaluations\ReopenEvaluation::class)->handle($evaluation->fresh(), 'pp2', 'Semak had');
+    app(ReopenEvaluation::class)->handle($evaluation->fresh(), 'pp2', 'Semak had');
     ReviewFixtures::complete($evaluation->fresh(), ReviewStage::Pp2, $this->pp2, score: 2);
     $capped = app(PublishEvaluation::class)->handle($evaluation->fresh(), $this->hr, ['B-I' => 2], 'Anugerah fakulti');
 

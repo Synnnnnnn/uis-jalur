@@ -3,10 +3,10 @@
 namespace App\Models;
 
 use App\Enums\CycleStatus;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Carbon\CarbonInterface;
 
 /**
  * One round of LNPT (kitaran penilaian), e.g. "LNPT 2026". Uses exactly one scheme.

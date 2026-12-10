@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Reports\GapReport;
 use Database\Seeders\ComponentSeeder;
 use Database\Seeders\Lnpt2019MappingSeeder;
+use Tests\TestCase;
 
 /*
 | The 2019 -> TERAS + JALUR conversion, using the shipped template's example lecturer
@@ -33,7 +34,7 @@ beforeEach(function () {
     $this->template = base_path('database/templates/lnpt_2019_template.csv');
 });
 
-function import2019(\Tests\TestCase $test, string $file, array $options = [])
+function import2019(TestCase $test, string $file, array $options = [])
 {
     return $test->artisan('lnpt:import-2019', ['file' => $file, '--cycle' => 'Ujian 2019', ...$options]);
 }

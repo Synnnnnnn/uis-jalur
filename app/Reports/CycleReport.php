@@ -6,7 +6,9 @@ use App\Enums\EvaluationStatus;
 use App\Enums\Grade;
 use App\Enums\Jalur;
 use App\Models\Cycle;
+use App\Models\Department;
 use App\Models\Evaluation;
+use App\Models\Faculty;
 use App\Scoring\EvaluationScorer;
 use Illuminate\Support\Collection;
 
@@ -129,10 +131,10 @@ final class CycleReport
         $described = [];
 
         if ($id = $filters['faculty_id'] ?? null) {
-            $described['Fakulti'] = \App\Models\Faculty::find($id)?->name ?? (string) $id;
+            $described['Fakulti'] = Faculty::find($id)?->name ?? (string) $id;
         }
         if ($id = $filters['department_id'] ?? null) {
-            $described['Jabatan'] = \App\Models\Department::find($id)?->name ?? (string) $id;
+            $described['Jabatan'] = Department::find($id)?->name ?? (string) $id;
         }
         if ($grade = $filters['grade'] ?? null) {
             $described['Gred'] = Grade::tryFrom($grade)?->value ?? $grade;

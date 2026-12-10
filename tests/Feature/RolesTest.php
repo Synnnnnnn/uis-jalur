@@ -6,13 +6,14 @@ use App\Models\AuditLog;
 use App\Models\User;
 use Filament\Actions\Testing\TestAction;
 use Livewire\Livewire;
+use Tests\TestCase;
 
 /*
 | System roles: staff (e-LNPT pages), HR (Filament: cycles, tagging, marks) and admin
 | (everything HR does, plus roles). PYD / PP1 / PP2 are per evaluation and not tested here.
 */
 
-function login(\Tests\TestCase $test, User $user, array $session = [])
+function login(TestCase $test, User $user, array $session = [])
 {
     return $test->withSession($session)->post('/login', ['email' => $user->email, 'password' => 'password']);
 }

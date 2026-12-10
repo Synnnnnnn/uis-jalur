@@ -128,5 +128,4 @@ class CycleForm
     {
         return $picker->native(false)->displayFormat('d/m/Y')->closeOnDateSelection();
     }
-
 }

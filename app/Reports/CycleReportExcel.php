@@ -17,12 +17,12 @@ final class CycleReportExcel
 {
     public static function write(CycleReport $report, string $path, ?User $by = null): void
     {
-        $bold = (new Style())->setFontBold();
-        $title = (new Style())->setFontBold()->setFontSize(14);
-        $header = (new Style())->setFontBold()->setBackgroundColor('D1FAE5')->setShouldWrapText();
-        $number = (new Style())->setFormat('0.00');
+        $bold = (new Style)->setFontBold();
+        $title = (new Style)->setFontBold()->setFontSize(14);
+        $header = (new Style)->setFontBold()->setBackgroundColor('D1FAE5')->setShouldWrapText();
+        $number = (new Style)->setFormat('0.00');
 
-        $writer = new Writer();
+        $writer = new Writer;
         $writer->setCreator('e-LNPT UIS');
         $writer->openToFile($path);
 

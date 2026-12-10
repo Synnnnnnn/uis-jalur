@@ -1,0 +1,1165 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method App\\Actions\\Academic\\ImportAcademicData\:\:courses\(\) should return array\{created\: int, updated\: int, unchanged\: int, skipped\: list\<string\>, warnings\: list\<string\>\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Actions/Academic/ImportAcademicData.php
+
+		-
+			message: '#^Method App\\Actions\\Academic\\ImportAcademicData\:\:date\(\) has parameter \$result with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/Academic/ImportAcademicData.php
+
+		-
+			message: '#^Method App\\Actions\\Academic\\ImportAcademicData\:\:run\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/Academic/ImportAcademicData.php
+
+		-
+			message: '#^Method App\\Actions\\Academic\\ImportAcademicData\:\:run\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/Academic/ImportAcademicData.php
+
+		-
+			message: '#^Method App\\Actions\\Academic\\ImportAcademicData\:\:sessions\(\) should return array\{created\: int, updated\: int, unchanged\: int, skipped\: list\<string\>, warnings\: list\<string\>\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Actions/Academic/ImportAcademicData.php
+
+		-
+			message: '#^Argument of an invalid type array\|string supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: app/Actions/Evaluations/OpenEvaluation.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: app/Actions/Evaluations/OpenEvaluation.php
+
+		-
+			message: '#^Parameter \#1 \$pyd of static method App\\Support\\EvaluatorChain\:\:for\(\) expects App\\Models\\User, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Evaluations/OpenEvaluation.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Actions/Evaluations/PublishEvaluation.php
+
+		-
+			message: '#^Method App\\Actions\\Evaluations\\PublishEvaluation\:\:bonusApprovals\(\) has parameter \$bonus with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/Evaluations/PublishEvaluation.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and App\\Enums\\EvaluationStatus\:\:Pp2Done will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Actions/Evaluations/PublishEvaluation.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Actions/Evaluations/ReopenEvaluation.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 2
+			path: app/Actions/Evaluations/ReopenEvaluation.php
+
+		-
+			message: '#^Cannot call method teachingTargetRange\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Actions/Evaluations/SubmitEvaluation.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: app/Actions/Evaluations/SubmitEvaluation.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: app/Actions/Evaluations/SubmitEvaluation.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\Jalur\:\:J2 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Actions/Evaluations/SubmitEvaluation.php
+
+		-
+			message: '#^Method App\\Actions\\Lnpt2019\\Import2019\:\:applies\(\) has parameter \$rule with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/Lnpt2019/Import2019.php
+
+		-
+			message: '#^Method App\\Actions\\Lnpt2019\\Import2019\:\:first\(\) has parameter \$lines with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/Lnpt2019/Import2019.php
+
+		-
+			message: '#^Method App\\Actions\\Lnpt2019\\Import2019\:\:import\(\) should return array\{lecturers\: int, records\: int, evidence\: int, old_only\: int, skipped\: list\<string\>, warnings\: list\<string\>\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Actions/Lnpt2019/Import2019.php
+
+		-
+			message: '#^Method App\\Actions\\Lnpt2019\\Import2019\:\:importLecturer\(\) has parameter \$result with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/Lnpt2019/Import2019.php
+
+		-
+			message: '#^Method App\\Actions\\Lnpt2019\\Import2019\:\:itemCode\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Actions/Lnpt2019/Import2019.php
+
+		-
+			message: '#^Parameter \#4 \$mappings of method App\\Actions\\Lnpt2019\\Import2019\:\:importLecturer\(\) expects Illuminate\\Support\\Collection\<string, Illuminate\\Support\\Collection\<int, App\\Models\\ImportMapping\>\>, Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\), Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\ImportMapping\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Actions/Lnpt2019/Import2019.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and App\\Enums\\EvaluationStatus\:\:Draft will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Actions/Lnpt2019/Import2019.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Actions/Lnpt2019/Import2019.php
+
+		-
+			message: '#^Method App\\Actions\\Staff\\ImportStaff\:\:department\(\) has parameter \$result with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/Staff/ImportStaff.php
+
+		-
+			message: '#^Method App\\Actions\\Staff\\ImportStaff\:\:faculty\(\) has parameter \$result with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/Staff/ImportStaff.php
+
+		-
+			message: '#^Method App\\Actions\\Staff\\ImportStaff\:\:import\(\) should return array\{created\: int, updated\: int, unchanged\: int, faculties\: int, departments\: int, skipped\: list\<string\>\} but returns non\-empty\-array\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Actions/Staff/ImportStaff.php
+
+		-
+			message: '#^Property App\\Models\\User\:\:\$email_verified_at \(Illuminate\\Support\\Carbon\|null\) does not accept Carbon\\CarbonImmutable\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Actions/Staff/ImportStaff.php
+
+		-
+			message: '#^Property App\\Models\\User\:\:\$email_verified_at \(Illuminate\\Support\\Carbon\|null\) does not accept Carbon\\CarbonImmutable\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Console/Commands/CreateAdminCommand.php
+
+		-
+			message: '#^Method App\\Enums\\Jalur\:\:teachingTargetRange\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Enums/Jalur.php
+
+		-
+			message: '#^Method App\\Enums\\Position\:\:leadership\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Enums/Position.php
+
+		-
+			message: '#^Cannot call method getChanges\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Cycles/Pages/EditCycle.php
+
+		-
+			message: '#^Parameter \#2 \$subject of static method App\\Models\\AuditLog\:\:record\(\) expects Illuminate\\Database\\Eloquent\\Model\|null, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Cycles/Pages/EditCycle.php
+
+		-
+			message: '#^Call to an undefined method Filament\\Forms\\Components\\Field\:\:numeric\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Cycles/Schemas/CycleForm.php
+
+		-
+			message: '#^Call to an undefined method Filament\\Forms\\Components\\Field\:\:options\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Filament/Resources/Cycles/Schemas/CycleForm.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pp1_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Evaluations/Pages/CreateEvaluation.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pp2_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Evaluations/Pages/CreateEvaluation.php
+
+		-
+			message: '#^Parameter \#1 \$evaluation of method App\\Actions\\Evaluations\\OpenEvaluation\:\:ensureCriteriaRecords\(\) expects App\\Models\\Evaluation, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Evaluations/Pages/CreateEvaluation.php
+
+		-
+			message: '#^Cannot call method getChanges\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Evaluations/Pages/EditEvaluation.php
+
+		-
+			message: '#^Parameter \#2 \$subject of static method App\\Models\\AuditLog\:\:record\(\) expects Illuminate\\Database\\Eloquent\\Model\|null, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Evaluations/Pages/EditEvaluation.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Cycle\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Cycle\>\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Evaluations/Pages/ListEvaluations.php
+
+		-
+			message: '#^Parameter \#1 \$cycle of static method App\\Reports\\CycleReport\:\:build\(\) expects App\\Models\\Cycle, App\\Models\\Cycle\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Cycle\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Evaluations/Pages/ListEvaluations.php
+
+		-
+			message: '#^Parameter \#2 \$subject of static method App\\Models\\AuditLog\:\:record\(\) expects Illuminate\\Database\\Eloquent\\Model\|null, App\\Models\\Cycle\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Cycle\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Evaluations/Pages/ListEvaluations.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Filament/Resources/Evaluations/Schemas/EvaluationForm.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and App\\Enums\\EvaluationStatus\:\:Draft will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: app/Filament/Resources/Evaluations/Schemas/EvaluationForm.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Cannot call method label\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Evaluations\\Tables\\EvaluationsTable\:\:publishSchema\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 2
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and App\\Enums\\EvaluationStatus\:\:Draft will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Pp2Done will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Published will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\ReviewStage will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>overall_score" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/Evaluations/Tables/EvaluationsTable.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$jalur\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Staff/Tables/StaffTable.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\Role\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/Staff/Tables/StaffTable.php
+
+		-
+			message: '#^Offset ''bonus'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Http/Controllers/ResultSlipController.php
+
+		-
+			message: '#^Offset ''final'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Http/Controllers/ResultSlipController.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: app/Models/AcademicSession.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: app/Models/AcademicSession.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Http\\Request\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/AuditLog.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Models/Component.php
+
+		-
+			message: '#^Offset string on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Component.php
+
+		-
+			message: '#^Method App\\Models\\Course\:\:suggestionsFor\(\) should return list\<string\> but returns array\<int, string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Course.php
+
+		-
+			message: '#^Cannot call method label\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Cycle.php
+
+		-
+			message: '#^Offset string on array\{\}\|string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Cycle.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and App\\Enums\\CycleStatus\:\:Open will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: app/Models/Cycle.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: app/Models/Cycle.php
+
+		-
+			message: '#^Method App\\Models\\Evaluation\:\:pyd\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Evaluation.php
+
+		-
+			message: '#^Method App\\Models\\Evaluation\:\:scopeAssignedTo\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Evaluation.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Draft will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/Evaluation.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Pp1Done will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/Evaluation.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Submitted will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: app/Models/Evaluation.php
+
+		-
+			message: '#^Offset string on array\{\}\|string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/Record.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\ReviewStage will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/Record.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\ReviewStatus\:\:Valid will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/RecordReview.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:evaluations\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:evaluationsAsPp1\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:evaluationsAsPp2\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between string and App\\Enums\\EvaluationStatus\:\:Draft will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Draft will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Published will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Department\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Department\>\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Faculty\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Faculty\>\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$department\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$faculty\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$staff_no\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Method App\\Reports\\CycleReport\:\:describeFilters\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Method App\\Reports\\CycleReport\:\:published\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Offset ''final'' on string on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Parameter \#1 \$items of static method App\\Reports\\CycleReport\:\:groupSums\(\) expects Illuminate\\Support\\Collection\<int, array\{string, float\}\>, Illuminate\\Support\\Collection\<\(int\|string\), array\{mixed, float\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Parameter \#1 \$items of static method App\\Reports\\CycleReport\:\:groupSums\(\) expects Illuminate\\Support\\Collection\<int, array\{string, float\}\>, Illuminate\\Support\\Collection\<string, array\{string, float\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Pp2Done will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Published will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Unable to resolve the template type TGroupKey in call to method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:groupBy\(\)$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Reports/CycleReport.php
+
+		-
+			message: '#^Parameter \#1 \$date of static method App\\Reports\\CycleReportExcel\:\:date\(\) expects Carbon\\CarbonInterface\|null, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Reports/CycleReportExcel.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Method App\\Reports\\GapReport\:\:covered\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Method App\\Reports\\GapReport\:\:forCycle\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Method App\\Reports\\GapReport\:\:forCycle\(\) should return array\{lecturers\: list\<array\{evaluation\: App\\Models\\Evaluation, totals\: array\}\>, components\: array\<string, array\{title\: string, auto\: int, evaluator\: int, gap\: int\}\>\} but returns array\{lecturers\: list\<array\{evaluation\: App\\Models\\Evaluation, totals\: array\{auto_mark\: float, auto_max\: float, evaluator_max\: float, gap_max\: float\}\}\>, components\: array\<string, non\-empty\-array\<string, mixed\>\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Method App\\Reports\\GapReport\:\:sourcesByComponent\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Offset ''import_2019'' on string\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Parameter \#1 \$array of function uksort contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Parameter \#1 \$jalur of method App\\Reports\\GapReport\:\:covered\(\) expects App\\Enums\\Jalur\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Parameter \#1 \$rule of static method App\\Actions\\Lnpt2019\\Import2019\:\:applies\(\) expects array, array\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Parameter \#2 \$jalur of method App\\Reports\\GapReport\:\:gapNote\(\) expects App\\Enums\\Jalur\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Property App\\Reports\\GapReport\:\:\$coveredCache \(array\<string, list\<string\>\>\) does not accept non\-empty\-array\<string, array\<int, string\>\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Reports/GapReport.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\ComponentReview\|App\\Models\\RecordReview\:\:\$empty_confirmed\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\ComponentReview\|App\\Models\\RecordReview\:\:\$overall_score\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Method App\\Scoring\\EvaluationScorer\:\:criteriaRows\(\) has parameter \$records with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Method App\\Scoring\\EvaluationScorer\:\:criteriaRows\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Parameter \$components of class App\\Scoring\\ScoringInput constructor expects list\<App\\Scoring\\ComponentInput\>, array\<int, App\\Scoring\\ComponentInput\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Parameter \$fields of class App\\Scoring\\ScoringRow constructor expects array\<string, mixed\>, array\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Parameter \$method of class App\\Scoring\\ComponentInput constructor expects App\\Enums\\ScoringMethod, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Parameter \$rows of class App\\Scoring\\ComponentInput constructor expects list\<App\\Scoring\\ScoringRow\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\ReviewStage\:\:Admin will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Unable to resolve the template type T in call to method App\\Scoring\\EvaluationScorer\:\:pick\(\)$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>data" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>overall_score" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Scoring/EvaluationScorer.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:average\(\) has parameter \$scores with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:average\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:avg\(\) has parameter \$values with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:countWhere\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:cpd\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:cpd\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:grant\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:grant\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:impact\(\) has parameter \$incomplete with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:impact\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:impact\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:output\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:output\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:pubCount\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:pubCount\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:pubIndex\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:pubIndex\(\) has parameter \$warnings with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:pubIndex\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:pubQuality\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:pubQuality\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:quality\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:quality\(\) has parameter \$warnings with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:quality\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:research\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:research\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:teach\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:teach\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:ubp\(\) has parameter \$rows with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Method App\\Scoring\\ScoringEngine\:\:ubp\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Parameter \#4 \$warnings of class App\\Scoring\\ScoreResult constructor expects list\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Parameter \#5 \$incomplete of class App\\Scoring\\ScoreResult constructor expects list\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Scoring/ScoringEngine.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-list\<string\|null\> and array\{\} will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Support/CsvReader.php
+
+		-
+			message: '#^Method App\\Support\\RecordForm\:\:fields\(\) should return list\<array\{key\: string, label\: string, kind\: string, options\: list\<string\>, labels\?\: array\<string, string\>, suggestions\?\: list\<string\>\}\> but returns array\<array\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/RecordForm.php
+
+		-
+			message: '#^Offset ''options'' on array\{key\: string, label\: string, kind\: ''select'', options\: list\<string\>, labels\?\: array\<string, string\>, suggestions\?\: list\<string\>\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Support/RecordForm.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{\}\|string\) to function array_values is empty, call has no effect\.$#'
+			identifier: arrayValues.empty
+			count: 1
+			path: app/Support/RecordForm.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_values expects array, array\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/RecordForm.php
+
+		-
+			message: '#^Parameter \#1 \$lecturer of static method App\\Models\\Course\:\:suggestionsFor\(\) expects App\\Models\\User\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/RecordForm.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$staff_no\.$#'
+			identifier: property.notFound
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Cannot call method label\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:addRecords\(\) has parameter \$entries with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:addRecords\(\) has parameter \$sessions with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:addRecords\(\) has parameter \$vars with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:assign\(\) has parameter \$lecturers with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:courseNames\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:pickLecturers\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:review\(\) has parameter \$components with generic class Illuminate\\Support\\Collection but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:review\(\) has parameter \$profile with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:seedProfile\(\) has parameter \$profile with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:seedProfile\(\) has parameter \$sessions with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:seedProfile\(\) has parameter \$vars with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:sessionCodes\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:summaryRow\(\) has parameter \$profile with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoEvaluationSeeder\:\:summaryRow\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Draft will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and App\\Enums\\EvaluationStatus\:\:Pp2Done will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: database/seeders/DemoEvaluationSeeder.php
+
+		-
+			message: '#^Property App\\Models\\User\:\:\$email_verified_at \(Illuminate\\Support\\Carbon\|null\) does not accept Carbon\\CarbonImmutable\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/seeders/LeadershipSeeder.php
+
+		-
+			message: '#^Property App\\Models\\User\:\:\$email_verified_at \(Illuminate\\Support\\Carbon\|null\) does not accept Carbon\\CarbonImmutable\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/seeders/SampleFacultySeeder.php

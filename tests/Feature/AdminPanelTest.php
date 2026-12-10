@@ -2,15 +2,18 @@
 
 use App\Actions\Evaluations\OpenEvaluation;
 use App\Enums\CycleStatus;
+use App\Enums\EvaluationStatus;
 use App\Enums\Grade;
 use App\Enums\Jalur;
 use App\Filament\Resources\Evaluations\Pages\CreateEvaluation;
+use App\Filament\Resources\Evaluations\Pages\ListEvaluations;
 use App\Filament\Resources\Staff\Pages\ListStaff;
 use App\Models\Cycle;
 use App\Models\Evaluation;
 use App\Models\Record;
 use App\Models\User;
 use Database\Seeders\ComponentSeeder;
+use Filament\Actions\Testing\TestAction;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -121,13 +124,13 @@ it('shows each lecturer\'s jalur for the newest cycle in the staff list', functi
 it('lets HR set the jalur for several drafts at once, and labels it J1–J4', function () {
     $draft = app(OpenEvaluation::class)->open($this->cycle, User::factory()->create(['grade' => Grade::DK45]));
     $submitted = app(OpenEvaluation::class)->open($this->cycle, User::factory()->create(['grade' => Grade::DK45]));
-    $submitted->update(['status' => \App\Enums\EvaluationStatus::Submitted]);
+    $submitted->update(['status' => EvaluationStatus::Submitted]);
 
     $this->actingAs(User::factory()->hr()->create());
 
-    $assign = fn (array $data) => Livewire::test(\App\Filament\Resources\Evaluations\Pages\ListEvaluations::class)
+    $assign = fn (array $data) => Livewire::test(ListEvaluations::class)
         ->selectTableRecords([$draft->id, $submitted->id])
-        ->callAction(\Filament\Actions\Testing\TestAction::make('assignJalur')->table()->bulk(), data: $data);
+        ->callAction(TestAction::make('assignJalur')->table()->bulk(), data: $data);
 
     $assign(['jalur' => 'J1', 'teaching_target' => 40])->assertHasActionErrors(['teaching_target']); // J1 range is 30–36
     expect($draft->fresh()->jalur)->toBeNull();

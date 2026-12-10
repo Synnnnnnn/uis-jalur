@@ -8,9 +8,10 @@ use App\Enums\Grade;
 use App\Enums\Jalur;
 use App\Enums\ReviewStage;
 use App\Filament\Resources\Evaluations\Pages\ListEvaluations;
+use App\Filament\Resources\Evaluations\Widgets\EvaluationStats;
+use App\Models\AuditLog;
 use App\Models\Component;
 use App\Models\Cycle;
-use App\Models\Evaluation;
 use App\Models\Faculty;
 use App\Models\Record;
 use App\Models\User;
@@ -113,7 +114,7 @@ it('writes an Excel file with a summary sheet and the list', function () {
     $path = tempnam(sys_get_temp_dir(), 'lnpt').'.xlsx';
     CycleReportExcel::write(CycleReport::build($this->cycle), $path, $this->hr);
 
-    $zip = new ZipArchive();
+    $zip = new ZipArchive;
     expect($zip->open($path))->toBeTrue();
 
     $xml = '';
@@ -137,9 +138,9 @@ it('downloads the report from the Penilaian list and shows the cycle stats', fun
         ->assertHasNoActionErrors()
         ->assertFileDownloaded('Laporan-LNPT-lnpt-2026-'.now()->format('Ymd').'.xlsx');
 
-    expect(\App\Models\AuditLog::where('action', 'report.exported')->exists())->toBeTrue();
+    expect(AuditLog::where('action', 'report.exported')->exists())->toBeTrue();
 
-    Livewire::test(\App\Filament\Resources\Evaluations\Widgets\EvaluationStats::class)
+    Livewire::test(EvaluationStats::class)
         ->assertSee('Statistik LNPT 2026')
         ->assertSee('Menunggu penerbitan');
 });

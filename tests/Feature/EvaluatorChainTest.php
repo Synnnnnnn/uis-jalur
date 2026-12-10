@@ -1,6 +1,10 @@
 <?php
 
+use App\Actions\Evaluations\OpenEvaluation;
+use App\Enums\CycleStatus;
+use App\Enums\Grade;
 use App\Enums\Position;
+use App\Models\Cycle;
 use App\Models\Department;
 use App\Models\Faculty;
 use App\Models\User;
@@ -50,13 +54,13 @@ it('leaves a gap instead of guessing when nobody holds the post', function () {
 });
 
 it('fills PP1 and PP2 from positions when an LNPT is opened, without replacing HR\'s choice', function () {
-    $cycle = \App\Models\Cycle::create([
+    $cycle = Cycle::create([
         'title' => 'LNPT 2026', 'scheme' => 'teras_jalur_2026',
         'period_start' => '2026-01-01', 'period_end' => '2026-12-31',
-        'status' => \App\Enums\CycleStatus::Open,
+        'status' => CycleStatus::Open,
     ]);
-    $this->dean->update(['grade' => \App\Enums\Grade::DK54]);
-    $opener = app(\App\Actions\Evaluations\OpenEvaluation::class);
+    $this->dean->update(['grade' => Grade::DK54]);
+    $opener = app(OpenEvaluation::class);
 
     // The dean's own LNPT: TNC then NC.
     $mine = $opener->open($cycle, $this->dean);
