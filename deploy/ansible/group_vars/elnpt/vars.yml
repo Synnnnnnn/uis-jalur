@@ -3,10 +3,13 @@
 
 # --- People and keys -------------------------------------------------------------------
 admin_user: firdaus
-# Your own public key (contents of ~/.ssh/id_ed25519.pub).
-admin_ssh_public_key: "ssh-ed25519 AAAA_REPLACE_WITH_YOUR_PUBLIC_KEY you@laptop"
+# Your public keys, one per device (contents of each device's ~/.ssh/id_ed25519.pub).
+# This list is the complete set: a key removed here is removed from the server on the next run.
+admin_ssh_public_keys:
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIirn4fUGRuAs1XgoH6aFbhha+t2mKrKXNamd2q3EIhA uis-pc"
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGSKM/ZEp56CCdBquCL2RfjA/sBVUORpm/aZVTLIyhLZ Laptop-PP"
 # The GitHub Actions deploy key (elnpt_ci.pub). It can only run the deploy script.
-deploy_ssh_public_key: "ssh-ed25519 AAAA_REPLACE_WITH_THE_CI_PUBLIC_KEY github-actions-deploy"
+deploy_ssh_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHbYyoBVGrjucEFAoZ/YorxBw1T0tZYHzj0NhRcK9t5N github-actions-deploy"
 
 # --- Server ----------------------------------------------------------------------------
 server_timezone: Asia/Kuala_Lumpur
@@ -17,11 +20,11 @@ auto_reboot_time: "03:30"
 # --- App -------------------------------------------------------------------------------
 elnpt_dir: /opt/elnpt
 elnpt_backup_dir: /var/backups/elnpt
-app_domain: elnpt.example.com
+app_domain: 143-198-202-72.sslip.io
 acme_email: you@example.com
 # Lower-case ghcr.io/<owner>/<repo>
-app_image: ghcr.io/your-github-user/uis-jalur
-ghcr_username: your-github-user
+app_image: ghcr.io/muhammadfirdaus98/uis-jalur
+ghcr_username: muhammadfirdaus98
 db_database: elnpt
 db_username: elnpt
 mail_host: smtp.example.com

@@ -1,10 +1,11 @@
 name: tests
 
+# Runs on pull requests, and as the first step of deploy.yml for every push to main
+# (so a push to main is tested once, and only deployed if the tests pass).
 on:
-  push:
-    branches:
-      - main
   pull_request:
+  workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read

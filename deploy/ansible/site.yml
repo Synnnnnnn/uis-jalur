@@ -15,7 +15,8 @@
       ansible.builtin.assert:
         that:
           - vault_app_key is defined
-          - "'REPLACE' not in (admin_ssh_public_key ~ deploy_ssh_public_key)"
+          - admin_ssh_public_keys | length > 0
+          - "'REPLACE' not in ((admin_ssh_public_keys | join(' ')) ~ deploy_ssh_public_key)"
           - >-
             'REPLACE' not in (vault_app_key ~ vault_db_password ~ vault_db_root_password
             ~ vault_demo_password ~ vault_backup_age_recipient ~ vault_ghcr_token)

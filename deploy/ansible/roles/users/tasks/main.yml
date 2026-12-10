@@ -11,10 +11,13 @@
     shell: /bin/bash
     password_lock: true
 
-- name: Install the admin's SSH key
+# exclusive: the server ends up with exactly the keys in admin_ssh_public_keys, so taking a
+# lost device's key out of the list revokes it. Keys added by hand on the server are removed.
+- name: Install the admin's SSH keys (one per device)
   ansible.posix.authorized_key:
     user: "{{ admin_user }}"
-    key: "{{ admin_ssh_public_key }}"
+    key: "{{ admin_ssh_public_keys | join('\n') }}"
+    exclusive: true
     state: present
 
 - name: Let the admin use sudo without a password (the account has none; the SSH key is the secret)

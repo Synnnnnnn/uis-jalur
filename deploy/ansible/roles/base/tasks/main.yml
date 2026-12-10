@@ -61,8 +61,11 @@
     path: /swapfile
   register: base_swapfile
 
+# Skipped in --check: a dry run can't create the file, so the steps after it would fail.
 - name: Create the swap file
-  when: not base_swapfile.stat.exists
+  when:
+    - not base_swapfile.stat.exists
+    - not ansible_check_mode
   block:
     - name: Allocate the swap file
       ansible.builtin.command: "fallocate -l {{ swap_size_mb }}M /swapfile"
