@@ -1,0 +1,1846 @@
+{
+  "grades": [
+    "DK41",
+    "DK45",
+    "DK52",
+    "DK54",
+    "JUSA"
+  ],
+  "tracks": {
+    "J1": "Pengajaran & Pembelajaran",
+    "J2": "Penyelidikan & Penerbitan",
+    "J3": "Kepimpinan & Pengurusan",
+    "J4": "Industri, Profesional & Khidmat Masyarakat"
+  },
+  "groups": {
+    "I": "Pengajaran dan Pembelajaran",
+    "II": "Penyeliaan dan Pembangunan Pelajar",
+    "III": "Penyelidikan dan Penerbitan",
+    "IV": "Pembangunan Profesional dan Latihan",
+    "V": "Profesionalisme, Kualiti Peribadi dan Sumbangan Institusi",
+    "J1": "Jalur 1",
+    "J2": "Jalur 2",
+    "J3": "Jalur 3",
+    "J4": "Jalur 4",
+    "B": "Bonus"
+  },
+  "sections": [
+    {
+      "id": "I-A",
+      "title": "Jam Pengajaran",
+      "group": "I",
+      "method": "teach",
+      "weights": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "help": "Rekod semua kursus dan jam pengajaran sepanjang tahun. Sasaran rasmi ditetapkan bagi individu dalam julat jalur.",
+      "fields": [
+        {
+          "key": "session",
+          "label": "Sesi",
+          "kind": "select",
+          "options": [
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "key": "title",
+          "label": "Kod / nama kursus",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "hours",
+          "label": "Jam",
+          "kind": "number",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "100% — Mencapai beban pengajaran sasaran yang ditetapkan.",
+        "4": "95%–99% — Hampir mencapai keseluruhan beban pengajaran sasaran.",
+        "3": "85%–94% — Hampir memenuhi beban pengajaran sasaran yang ditetapkan.",
+        "2": "70%–84% — Mencapai sebahagian daripada beban pengajaran sasaran tetapi masih terdapat kekurangan yang ketara.",
+        "1": "Kurang daripada 70% — Tidak mencapai tahap minimum beban pengajaran yang ditetapkan dan tiada justifikasi rasmi yang diluluskan."
+      },
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "I-B",
+      "title": "Kualiti Pengajaran",
+      "group": "I",
+      "method": "quality",
+      "weights": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "help": "Purata skor pelajar dan purata pencerapan diberi wajaran 50:50. Masukkan satu rekod bagi setiap kursus atau pencerapan.",
+      "fields": [
+        {
+          "key": "session",
+          "label": "Sesi",
+          "kind": "select",
+          "options": [
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "kind",
+          "label": "Sumber skor",
+          "kind": "select",
+          "options": [
+            "Penilaian pelajar",
+            "Pencerapan PdP"
+          ]
+        },
+        {
+          "key": "value",
+          "label": "Skor asal (1–5)",
+          "kind": "score",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Kualiti pengajaran sangat baik, berkesan dan konsisten berdasarkan penilaian pelajar serta pencerapan PdP.",
+        "4": "Kualiti pengajaran baik dan berkesan berdasarkan penilaian pelajar serta pencerapan PdP.",
+        "3": "Kualiti pengajaran memenuhi tahap yang ditetapkan berdasarkan penilaian pelajar serta pencerapan PdP.",
+        "2": "Kualiti pengajaran mencapai sebahagian daripada tahap yang ditetapkan dan memerlukan penambahbaikan.",
+        "1": "Kualiti pengajaran belum mencapai tahap yang ditetapkan dan memerlukan penambahbaikan yang ketara."
+      },
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "I-C",
+      "title": "Pematuhan & Pengurusan PdP",
+      "group": "I",
+      "method": "avg",
+      "weights": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "help": "Penilai memberikan skor untuk empat aspek berdasarkan bukti.",
+      "fields": [
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Pematuhan dan pengurusan PdP dilaksanakan dengan sangat baik, sistematik dan disokong oleh bukti yang lengkap.",
+        "4": "Pematuhan dan pengurusan PdP dilaksanakan dengan baik, lengkap dan konsisten.",
+        "3": "Keperluan pematuhan dan pengurusan PdP dilaksanakan mengikut ketetapan.",
+        "2": "Sebahagian keperluan dilaksanakan tetapi masih terdapat kelemahan yang ketara.",
+        "1": "Keperluan pematuhan dan pengurusan PdP tidak dilaksanakan dengan sewajarnya."
+      },
+      "minimum": 0,
+      "criteria": [
+        "OBE dilaksanakan",
+        "Pengurusan kursus dilaksanakan",
+        "Dokumentasi PdP lengkap",
+        "Penambahbaikan PdP dilaksanakan"
+      ],
+      "share": null
+    },
+    {
+      "id": "II-A",
+      "title": "Beban Penyeliaan",
+      "group": "II",
+      "method": "ubp",
+      "weights": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "help": "Satu rekod per pelajar atau kumpulan bagi program khidmat. Nilai UBP mengikut tahap dan peranan.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Nama / ID pelajar atau kumpulan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "level",
+          "label": "Tahap / aktiviti",
+          "kind": "select",
+          "options": [
+            "PhD",
+            "Sarjana (Penyelidikan)",
+            "Sarjana (Campuran)",
+            "Sarjana (Kerja Kursus)",
+            "Projek Tahun Akhir",
+            "Latihan Industri",
+            "Praktikum",
+            "Program Khidmat Ummah / Latihan Bina Insan"
+          ]
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "select",
+          "options": [
+            "Utama",
+            "Bersama"
+          ]
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "II-B",
+      "title": "Kualiti Penyeliaan",
+      "group": "II",
+      "method": "avg",
+      "weights": [
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "help": "Nilai setiap pelajar berdasarkan milestone, kemajuan dan graduasi. Rekod daripada II(A).",
+      "fields": [],
+      "rubric": {
+        "5": "Kemajuan pelajar sangat baik, milestone dicapai secara konsisten dan penyelesaian pengajian/aktiviti dicapai dengan baik apabila berkaitan.",
+        "4": "Kemajuan pelajar konsisten, milestone dicapai dengan baik dan penyeliaan dilaksanakan secara teratur.",
+        "3": "Kemajuan dan milestone pelajar memenuhi tahap yang ditetapkan berdasarkan program dan peringkat pengajian.",
+        "2": "Sebahagian milestone dicapai tetapi terdapat kelewatan atau kemajuan yang belum memenuhi tahap yang ditetapkan",
+        "1": "Kemajuan pelajar jauh di bawah milestone yang ditetapkan dan memerlukan tindakan susulan yang ketara."
+      },
+      "minimum": 0,
+      "criteria": [],
+      "share": "II-A",
+      "grade_indicators": {
+        "DK41": "Melaksanakan penyeliaan berdasarkan bidang kepakaran dengan bimbingan dan panduan yang bersesuaian apabila diperlukan.",
+        "DK45": "Melaksanakan penyeliaan secara berdikari serta memantau kemajuan dan keperluan akademik pelajar secara berterusan.",
+        "DK52": "Melaksanakan penyeliaan secara autonomi, mengenal pasti isu berkaitan kemajuan pelajar dan mengambil tindakan penyelesaian yang bersesuaian.",
+        "DK54": "Memimpin amalan penyeliaan yang berkualiti serta berkongsi kepakaran dan pengalaman bagi membantu meningkatkan keupayaan penyeliaan.",
+        "JUSA": "Menjadi rujukan dalam amalan penyeliaan serta menyumbang kepada pembangunan dan pengukuhan kualiti penyeliaan di peringkat institusi."
+      }
+    },
+    {
+      "id": "II-C",
+      "title": "Pembangunan Pelajar",
+      "group": "II",
+      "method": "avg",
+      "weights": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "help": "Bimbingan akademik, kerjaya, mentor-mentee, pertandingan dan pembangunan bakat.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Bimbingan dilaksanakan secara sistematik dan memberi sumbangan yang ketara terhadap perkembangan akademik, profesional dan potensi pelajar",
+        "4": "Bimbingan dilaksanakan secara konsisten dan membantu perkembangan akademik atau profesional pelajar.",
+        "3": "Bimbingan akademik dan pembangunan pelajar dilaksanakan mengikut keperluan dan tanggungjawab yang ditetapkan.",
+        "2": "Bimbingan diberikan tetapi masih terhad dan belum memenuhi keperluan pembangunan pelajar sepenuhnya.",
+        "1": "Bimbingan dan pembangunan pelajar sangat terhad serta tidak dilaksanakan secara konsisten."
+      },
+      "minimum": 0,
+      "criteria": [],
+      "share": null,
+      "grade_indicators": {
+        "DK41": "Melibatkan diri dalam aktiviti pembangunan pelajar serta memberikan bimbingan dan sokongan mengikut bidang kepakaran dan keperluan pelajar.",
+        "DK45": "Melaksanakan aktiviti pembangunan pelajar secara terancang dan berterusan, khususnya dalam membantu meningkatkan kemahiran, potensi dan pencapaian pelajar.",
+        "DK52": "Mengembangkan inisiatif pembangunan pelajar serta membimbing pelajar dalam meningkatkan keupayaan akademik, profesional dan kepimpinan.",
+        "DK54": "Menerajui atau menyelaras program dan inisiatif pembangunan pelajar yang memberi manfaat kepada kumpulan pelajar atau komuniti fakulti.",
+        "JUSA": "Menyumbang kepada pembangunan hala tuju dan inisiatif strategik pembangunan pelajar serta memperluas jaringan dan peluang pembangunan di peringkat institusi atau lebih luas."
+      }
+    },
+    {
+      "id": "III-A",
+      "title": "Penglibatan Penyelidikan",
+      "group": "III",
+      "method": "research",
+      "weights": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "help": "Satu skor keseluruhan berdasarkan kombinasi peranan yang disahkan.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "select",
+          "options": [
+            "Ketua",
+            "Ahli",
+            "Proposal"
+          ]
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Mempunyai satu (1) penglibatan sebagai Ketua Penyelidik dan satu (1) penglibatan sebagai ahli penyelidik dalam projek, geran atau aktiviti penyelidikan dalam tahun penilaian.",
+        "4": "Mempunyai satu (1) penglibatan sebagai Ketua Penyelidik dalam projek, geran atau aktiviti penyelidikan dalam tahun penilaian.",
+        "3": "Mempunyai dua (2) penglibatan sebagai ahli penyelidik dalam projek, geran atau aktiviti penyelidikan dalam tahun penilaian.",
+        "2": "Mempunyai sekurang-kurangnya satu (1) penglibatan sebagai ahli penyelidik dalam projek, geran atau aktiviti penyelidikan dalam tahun penilaian.",
+        "1": "Mengemukakan sekurang-kurangnya satu (1) kertas cadangan penyelidikan (research proposal) dalam tahun penilaian, tetapi belum terlibat dalam projek, geran atau aktiviti penyelidikan yang dilaksanakan."
+      },
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "III-B",
+      "title": "Hasil dan Output Akademik",
+      "group": "III",
+      "method": "output",
+      "weights": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "help": "Kira output unik yang disahkan mengikut sasaran gred.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Mencapai 100% sasaran",
+        "4": "Mencapai 80% hingga kurang daripada 100% sasaran",
+        "3": "Mencapai 60% hingga kurang daripada 80% sasaran",
+        "2": "Mencapai 40% hingga kurang daripada 60% sasaran",
+        "1": "Mencapai lebih daripada 0% hingga kurang daripada 40% sasaran"
+      },
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "III-C",
+      "title": "Kualiti Penerbitan",
+      "group": "III",
+      "method": "pubquality",
+      "weights": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "help": "Sasaran penerbitan berkualiti mengikut gred. Kesetaraan Scopus/WoS = 2 MyCite; kajian kes dan SINTA 1/2 = MyCite; SINTA 3–6 = MyJurnal.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "index",
+          "label": "Indeksasi",
+          "kind": "select",
+          "options": [
+            "MyJurnal",
+            "MyCite",
+            "Scopus",
+            "WoS",
+            "ERA",
+            "Kajian Kes",
+            "SINTA 1",
+            "SINTA 2",
+            "SINTA 3",
+            "SINTA 4",
+            "SINTA 5",
+            "SINTA 6",
+            "Lain-lain"
+          ]
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "IV-A",
+      "title": "Pematuhan Pembangunan Profesional (CPD)",
+      "group": "IV",
+      "method": "cpd",
+      "weights": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "help": "Sasaran 40 jam setahun. Rekod latihan yang diiktiraf.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "hours",
+          "label": "Jam",
+          "kind": "number",
+          "options": []
+        },
+        {
+          "key": "organizer",
+          "label": "Penganjur",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "IV-B",
+      "title": "Relevansi & Aplikasi CPD",
+      "group": "IV",
+      "method": "avg",
+      "weights": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "help": "Nilai relevansi dan aplikasi setiap aktiviti CPD yang disahkan; gunakan rekod IV(A).",
+      "fields": [],
+      "rubric": {
+        "5": "Aktiviti CPD sangat relevan dengan tugas atau kepakaran dan diaplikasikan secara konsisten, dengan bukti jelas tentang penambahbaikan dalam pelaksanaan tugas akademik.",
+        "4": "Aktiviti CPD jelas relevan dengan tugas atau kepakaran dan diaplikasikan dalam pelaksanaan tugas akademik, dengan bukti yang bersesuaian.",
+        "3": "Aktiviti CPD relevan dengan tugas atau kepakaran dan terdapat bukti aplikasi dalam pelaksanaan tugas.",
+        "2": "Relevansi aktiviti CPD dengan tugas atau kepakaran adalah terhad dan bukti aplikasi dalam pelaksanaan tugas masih kurang.",
+        "1": "Relevansi aktiviti CPD dengan tugas atau kepakaran tidak jelas dan tiada bukti aplikasi yang meyakinkan dalam pelaksanaan tugas."
+      },
+      "minimum": 0,
+      "criteria": [],
+      "share": "IV-A"
+    },
+    {
+      "id": "V-A",
+      "title": "Profesionalisme & Kualiti Peribadi",
+      "group": "V",
+      "method": "avg",
+      "weights": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "help": "Penilai memberi skor lima kriteria. Nilai Islam: amanah, sidq, ikhlas, adab, ihsan, itqan, ta’awun, hikmah, istiqamah dan sabar.",
+      "fields": [
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Sentiasa menunjukkan amalan yang sangat baik, menjadi teladan profesional dan memberikan pengaruh positif kepada warga kerja.",
+        "4": "Secara konsisten menunjukkan amalan yang baik, bertanggungjawab dan profesional, dengan hanya kelemahan kecil yang tidak menjejaskan tugas.",
+        "3": "Memenuhi jangkaan asas dan melaksanakan tanggungjawab dengan memuaskan, walaupun masih terdapat ruang penambahbaikan.",
+        "2": "Menunjukkan ketidakselarasan dalam amalan kerja dan memerlukan teguran, pemantauan atau penambahbaikan yang ketara.",
+        "1": "Menunjukkan kelemahan serius atau berulang yang menjejaskan tanggungjawab, hubungan kerja atau pematuhan etika."
+      },
+      "minimum": 0,
+      "criteria": [
+        "Integriti & amanah",
+        "Etika & profesionalisme",
+        "Komunikasi & hubungan kerja",
+        "Disiplin & tanggungjawab",
+        "Sikap kerja & komitmen"
+      ],
+      "share": null
+    },
+    {
+      "id": "V-B",
+      "title": "Sumbangan Institusi dan Kepakaran",
+      "group": "V",
+      "method": "avg",
+      "weights": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "help": "Jawatankuasa, tugas tambahan, pelantikan dan kepakaran yang memberi manfaat.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Memberikan sumbangan iInstitusi dan kepakaran yang signifikan dengan memegang peranan kepimpinan atau tanggungjawab utama serta menghasilkan impak atau penambahbaikan yang jelas dan bermakna kepada fakulti, PTJ, universiti, profesion atau masyarakat.",
+        "4": "Melaksanakan sumbangan institusi dan kepakaran secara aktif dengan peranan dan tanggungjawab yang jelas serta menghasilkan hasil atau manfaat yang dapat dikenal pasti kepada institusi, profesion atau masyarakat.",
+        "3": "Melaksanakan sumbangan institusi dan kepakaran dengan baik mengikut peranan dan tanggungjawab yang diberikan serta memenuhi hasil atau keperluan yang ditetapkan.",
+        "2": "Melaksanakan sumbangan institusi dan kepakaran secara terhad atau tidak sepenuhnya memenuhi tanggungjawab yang diberikan, dengan hasil atau manfaat yang masih kurang jelas dan memerlukan penambahbaikan.",
+        "1": "Sumbangan yang diberikan sangat terhad atau tanggungjawab yang dipersetujui tidak dilaksanakan dengan memuaskan tanpa alasan yang munasabah, berdasarkan bukti yang tersedia."
+      },
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "V-C",
+      "title": "Promosi, Media & Outreach Universiti",
+      "group": "V",
+      "method": "avg",
+      "weights": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "help": "Promosi program, pengambilan pelajar, media dan keterlihatan UIS.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Memegang peranan kepimpinan atau penyelarasan, atau memberikan sumbangan yang signifikan dengan hasil atau impak yang jelas terhadap promosi, keterlihatan (visibility) atau pengambilan pelajar UIS.",
+        "4": "Terlibat secara aktif dan memberikan sumbangan yang jelas serta menghasilkan manfaat yang dapat dikenal pasti kepada promosi, media, outreach atau pengambilan pelajar UIS.",
+        "3": "Melaksanakan peranan yang diberikan dengan baik dalam aktiviti promosi, pengambilan pelajar, media atau outreach rasmi UIS.",
+        "2": "Terlibat secara terhad atau melaksanakan sebahagian daripada tanggungjawab yang diberikan, dengan sumbangan atau hasil yang masih memerlukan penambahbaikan.",
+        "1": "Penglibatan sangat terhad atau tanggungjawab yang diberikan tidak dilaksanakan dengan memuaskan tanpa alasan yang munasabah, berdasarkan bukti yang tersedia."
+      },
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "J1-A",
+      "title": "Kecemerlangan & Pembangunan PdP",
+      "group": "J1",
+      "method": "avg",
+      "weights": [
+        20,
+        20,
+        20,
+        15,
+        15
+      ],
+      "help": "Penambahbaikan pedagogi, pentaksiran, intervensi, silibus, modul dan kajian kes.",
+      "fields": [
+        {
+          "key": "session",
+          "label": "Sesi",
+          "kind": "select",
+          "options": [
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "scope",
+          "label": "Peringkat / penerima manfaat",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Pencapaian menunjukkan penambahbaikan PdP yang sangat baik, mempunyai nilai tambah dan impak yang jelas serta boleh dikongsi atau diperluas penggunaannya.",
+        "4": "Pencapaian menunjukkan penambahbaikan PdP yang baik dan konsisten serta memberikan manfaat yang jelas kepada pengalaman, penglibatan atau keberkesanan pembelajaran pelajar.",
+        "3": "Pencapaian memenuhi keperluan yang ditetapkan dan menunjukkan penambahbaikan PdP yang bersesuaian serta mempunyai nilai tambah kepada pembelajaran pelajar.",
+        "2": "Pencapaian memenuhi sebahagian daripada keperluan tetapi kualiti pelaksanaan atau hasil yang ditunjukkan masih terhad.",
+        "1": "Pencapaian belum mencapai tahap yang diperlukan dan tidak menunjukkan nilai tambah atau hasil yang mencukupi serta memerlukan penambahbaikan."
+      },
+      "minimum": 3,
+      "criteria": [],
+      "share": null,
+      "grade_indicators": {
+        "DK41": "Melaksanakan dan menambah baik amalan PdP dalam kursus yang diajar melalui kaedah, pendekatan, bahan atau pentaksiran yang memberi nilai tambah kepada pembelajaran pelajar.",
+        "DK45": "Membangunkan dan melaksanakan secara konsisten penambahbaikan PdP, termasuk modul, bahan, pendekatan atau pentaksiran yang boleh digunakan dalam kursus/program.",
+        "DK52": "Membangunkan dan melaksanakan penambahbaikan PdP yang menunjukkan peningkatan atau impak yang jelas terhadap pengalaman, penglibatan atau keberkesanan pembelajaran pelajar.",
+        "DK54": "Menerajui pembangunan dan penambahbaikan PdP serta menghasilkan amalan, modul, bahan atau pendekatan yang boleh dikongsi atau diperluas penggunaannya di peringkat fakulti, universiti, national atau antarabangsa.",
+        "JUSA": "Menerajui kecemerlangan dan transformasi PdP yang mempunyai impak luas, diiktiraf dan menjadi rujukan di fakulti, universiti, national atau antarabangsa."
+      }
+    },
+    {
+      "id": "J1-B",
+      "title": "Inovasi & Teknologi dalam PdP",
+      "group": "J1",
+      "method": "avg",
+      "weights": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "help": "Inovasi pedagogi, AI, aplikasi dan teknologi dengan nilai tambah, bukan penggunaan rutin.",
+      "fields": [
+        {
+          "key": "session",
+          "label": "Sesi",
+          "kind": "select",
+          "options": [
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "scope",
+          "label": "Peringkat / penerima manfaat",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Inovasi menunjukkan nilai tambah yang sangat jelas, dilaksanakan dengan berkesan, mempunyai impak yang ketara dan berpotensi atau telah diperluas penggunaannya.",
+        "4": "Inovasi dilaksanakan dengan baik dan konsisten serta memberikan manfaat yang jelas kepada pembelajaran pelajar.",
+        "3": "Inovasi memenuhi keperluan yang ditetapkan, mempunyai unsur pembaharuan yang jelas dan memberikan nilai tambah kepada PdP.",
+        "2": "Terdapat unsur inovasi atau penggunaan teknologi tetapi nilai tambah, keberkesanan atau impaknya masih terhad.",
+        "1": "Aktiviti belum menunjukkan unsur inovasi yang jelas atau tidak mempunyai bukti yang mencukupi tentang nilai tambah dan keberkesanannya."
+      },
+      "minimum": 2,
+      "criteria": [],
+      "share": null,
+      "grade_indicators": {
+        "DK41": "Menghasilkan atau melaksanakan inovasi PdP pada peringkat kursus yang memberikan nilai tambah kepada pengalaman atau penglibatan pelajar.",
+        "DK45": "Membangunkan dan melaksanakan inovasi PdP secara konsisten serta menunjukkan manfaat yang jelas kepada pembelajaran pelajar.",
+        "DK52": "Menghasilkan inovasi PdP yang menunjukkan keberkesanan atau impak yang jelas serta boleh digunakan atau dikongsi dalam program atau fakulti.",
+        "DK54": "Menerajui pembangunan dan pengembangan inovasi PdP serta menghasilkan inovasi yang boleh diperluas penggunaannya di peringkat fakulti, universiti, national atau antarabangsa.",
+        "JUSA": "Menerajui inovasi dan transformasi PdP yang mempunyai impak luas, dikembangkan penggunaannya dan menjadi rujukan pada peringkat fakulti, universiti, national atau antarabangsa. ."
+      }
+    },
+    {
+      "id": "J1-C",
+      "title": "Perkongsian & Sumbangan Kepakaran PdP",
+      "group": "J1",
+      "method": "avg",
+      "weights": [
+        10,
+        10,
+        10,
+        15,
+        15
+      ],
+      "help": "Perkongsian kepakaran, bimbingan, fasilitasi, pembangunan kurikulum dan penilaian.",
+      "fields": [
+        {
+          "key": "session",
+          "label": "Sesi",
+          "kind": "select",
+          "options": [
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "scope",
+          "label": "Peringkat / penerima manfaat",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Sumbangan kepakaran menunjukkan impak yang jelas, berterusan dan memberi manfaat kepada pembangunan keupayaan pihak lain.",
+        "4": "Sumbangan kepakaran dilaksanakan dengan baik, konsisten dan memberi manfaat yang jelas kepada pihak lain.",
+        "3": "Melaksanakan perkongsian atau sumbangan kepakaran yang memenuhi keperluan yang ditetapkan.",
+        "2": "Melaksanakan sebahagian daripada keperluan perkongsian atau sumbangan kepakaran.",
+        "1": "Belum mencapai tahap sumbangan kepakaran yang diperlukan."
+      },
+      "minimum": 3,
+      "criteria": [],
+      "share": null,
+      "grade_indicators": {
+        "DK41": "Melaksanakan perkongsian atau sumbangan kepakaran PdP pada peringkat kursus atau program melalui pembentangan, perkongsian amalan baik, bimbingan atau fasilitasi yang memberikan manfaat kepada pensyarah atau pelajar.",
+        "DK45": "Melaksanakan perkongsian, bimbingan atau sumbangan kepakaran PdP secara konsisten serta memberikan manfaat yang jelas kepada pensyarah, program atau fakulti.",
+        "DK52": "Membangunkan dan menyumbang kepakaran PdP melalui bimbingan, fasilitasi, penilaian, pembentangan atau pembangunan bahan/pendekatan PdP yang menunjukkan hasil atau impak yang jelas serta boleh dikongsi atau digunakan dalam program atau fakulti.",
+        "DK54": "Menerajui perkongsian dan pembangunan kepakaran PdP di peringkat fakulti atau universiti serta menyumbang kepada pembangunan kompetensi pensyarah, kurikulum, modul, bahan atau amalan PdP yang boleh diperluas penggunaannya.",
+        "JUSA": "Menerajui kecemerlangan dan perkongsian kepakaran PdP yang mempunyai impak luas, diiktiraf dan menjadi rujukan pada peringkat universiti, nasional atau antarabangsa melalui bimbingan, pembangunan kepakaran, pembentangan, penilaian atau sumbangan kepakaran yang berterusan."
+      }
+    },
+    {
+      "id": "J2-A1",
+      "title": "Geran/Projek Aktif & Kepimpinan Penyelidikan",
+      "group": "J2",
+      "method": "grant",
+      "weights": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "help": "Ketua = 2 unit, ahli = 1 unit. Geran aktif yang diluluskan dalam tempoh penilaian.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "select",
+          "options": [
+            "Ketua",
+            "Ahli"
+          ]
+        },
+        {
+          "key": "fund",
+          "label": "Sumber pembiayaan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "value",
+          "label": "Nilai RM",
+          "kind": "number",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "J2-A2",
+      "title": "Hasil, Impak & Pengiktirafan",
+      "group": "J2",
+      "method": "impact",
+      "weights": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "help": "Pilih satu laluan A (penggunaan/impak) atau B (kecemerlangan/kematangan). Penilai memberikan satu skor keseluruhan.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "scope",
+          "label": "Pengguna / penerima manfaat",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "J2-B1",
+      "title": "Pencapaian Jumlah Penerbitan",
+      "group": "J2",
+      "method": "pubcount",
+      "weights": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "help": "Jumlah penerbitan unik yang disahkan; sasaran mengikut gred.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "index",
+          "label": "Indeksasi",
+          "kind": "select",
+          "options": [
+            "MyJurnal",
+            "MyCite",
+            "Scopus",
+            "WoS",
+            "ERA",
+            "Kajian Kes",
+            "SINTA 1",
+            "SINTA 2",
+            "SINTA 3",
+            "SINTA 4",
+            "SINTA 5",
+            "SINTA 6",
+            "Lain-lain"
+          ]
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "J2-B2",
+      "title": "Pencapaian Syarat Indeksasi",
+      "group": "J2",
+      "method": "pubindex",
+      "weights": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "help": "Rekod penerbitan daripada B1; semak syarat MyCite dan Scopus/WoS/ERA.",
+      "fields": [],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": "J2-B1"
+    },
+    {
+      "id": "J3-A",
+      "title": "Kepimpinan & Pengurusan",
+      "group": "J3",
+      "method": "avg",
+      "weights": [
+        25,
+        25,
+        20,
+        15,
+        15
+      ],
+      "help": "Peranan, tanggungjawab, sasaran, penyelesaian isu dan keberhasilan.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "scope",
+          "label": "Peringkat / penerima manfaat",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Menunjukkan kepimpinan dan pengurusan yang sangat berkesan, menerajui fungsi atau tanggungjawab yang besar serta menghasilkan pencapaian yang jelas dan memberi nilai tambah kepada fakulti atau universiti.",
+        "4": "Menunjukkan kepimpinan dan pengurusan yang berkesan, melaksanakan tanggungjawab dengan baik serta mencapai hasil yang jelas.",
+        "3": "Melaksanakan tanggungjawab kepimpinan dan pengurusan yang diberikan dengan baik serta memenuhi keperluan yang ditetapkan.",
+        "2": "Melaksanakan sebahagian tanggungjawab yang diberikan tetapi pencapaian atau keberkesanan pengurusan masih belum menyeluruh.",
+        "1": "Belum menunjukkan tahap kepimpinan dan pengurusan yang diperlukan atau pelaksanaan tanggungjawab masih memerlukan penambahbaikan."
+      },
+      "minimum": 5,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "J3-B",
+      "title": "Pembangunan & Penambahbaikan Institusi",
+      "group": "J3",
+      "method": "avg",
+      "weights": [
+        15,
+        15,
+        20,
+        25,
+        25
+      ],
+      "help": "Pembangunan program, sistem, proses, perkhidmatan atau amalan organisasi.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "scope",
+          "label": "Peringkat / penerima manfaat",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Menghasilkan pembangunan atau penambahbaikan yang jelas, signifikan dan memberi nilai tambah yang luas kepada fakulti atau universiti serta menunjukkan keberkesanan yang tinggi.",
+        "4": "Menghasilkan pembangunan atau penambahbaikan yang jelas dan berkesan serta memberi nilai tambah kepada fakulti atau universiti.",
+        "3": "Melaksanakan pembangunan atau penambahbaikan yang memenuhi keperluan dan memberi nilai tambah kepada fungsi atau proses yang dipertanggungjawabkan.",
+        "2": "Melaksanakan sebahagian pembangunan atau penambahbaikan, tetapi hasil atau nilai tambah masih belum menyeluruh.",
+        "1": "Pembangunan atau penambahbaikan masih belum mencapai tahap yang diperlukan dan memerlukan penambahbaikan lanjut."
+      },
+      "minimum": 3,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "J4-A",
+      "title": "Jaringan Industri & Profesional",
+      "group": "J4",
+      "method": "avg",
+      "weights": [
+        15,
+        15,
+        15,
+        15,
+        10
+      ],
+      "help": "Hubungan strategik, peluang dan manfaat kepada institusi.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "scope",
+          "label": "Peringkat / penerima manfaat",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Membina dan mengembangkan jaringan strategik yang luas dan kukuh serta menghasilkan nilai tambah atau peluang yang jelas di   peringkat antarabangsa",
+        "4": "Membina dan mengembangkan jaringan strategik yang luas dan kukuh serta menghasilkan nilai tambah atau peluang yang jelas di peringkat kebangsaan",
+        "3": "Membina dan mengembangkan jaringan strategik yang luas dan kukuh serta menghasilkan nilai tambah atau peluang yang jelas di peringkat negeri",
+        "2": "Membina dan mengembangkan jaringan strategik yang luas dan kukuh serta menghasilkan nilai tambah atau peluang yang jelas di peringkat Industri",
+        "1": "Membina dan mengembangkan jaringan strategik yang luas dan kukuh serta menghasilkan nilai tambah atau peluang yang jelas peringkat Universiti"
+      },
+      "minimum": 2,
+      "criteria": [],
+      "share": null,
+      "grade_indicators": {
+        "DK41": "Melibatkan diri dalam aktiviti jaringan dengan pihak industri atau profesional melalui penyertaan dalam program, pertemuan dan aktiviti kerjasama yang bersesuaian.",
+        "DK45": "Membina dan mengekalkan hubungan profesional dengan pihak industri atau organisasi luar serta menyumbang kepada pelaksanaan aktiviti kerjasama.",
+        "DK52": "Mengembangkan jaringan strategik dan mengusahakan kerjasama profesional yang memberi manfaat kepada bidang kepakaran, program akademik atau institusi.",
+        "DK54": "Menerajui pembangunan jaringan dan kerjasama strategik serta memperkukuh hubungan institusi dengan industri dan organisasi profesional.",
+        "JUSA": "Menjadi peneraju jaringan strategik pada peringkat lebih luas serta membangunkan hubungan kerjasama yang memberi manfaat jangka panjang kepada institusi dan bidang kepakaran."
+      }
+    },
+    {
+      "id": "J4-B",
+      "title": "Konsultansi, Perkhidmatan & Pemindahan Kepakaran",
+      "group": "J4",
+      "method": "avg",
+      "weights": [
+        10,
+        10,
+        15,
+        15,
+        20
+      ],
+      "help": "Aplikasi dan pemindahan kepakaran kepada pihak luar.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "scope",
+          "label": "Peringkat / penerima manfaat",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Menghasilkan konsultansi, perkhidmatan atau pemindahan kepakaran yang sangat berkesan, mempunyai nilai tambah yang jelas serta memberi manfaat yang ketara kepada pihak luar dan/atau universiti.",
+        "4": "Melaksanakan konsultansi, perkhidmatan atau pemindahan kepakaran dengan berkesan serta menghasilkan manfaat yang jelas kepada pihak luar.",
+        "3": "Melaksanakan konsultansi, perkhidmatan atau pemindahan kepakaran yang relevan dengan bidang kepakaran dan memenuhi keperluan yang ditetapkan.",
+        "2": "Melaksanakan sebahagian konsultansi, perkhidmatan atau pemindahan kepakaran tetapi hasil atau manfaat masih belum menyeluruh.",
+        "1": "Belum menunjukkan tahap konsultansi, perkhidmatan atau pemindahan kepakaran yang diperlukan dan memerlukan penambahbaikan."
+      },
+      "minimum": 3,
+      "criteria": [],
+      "share": null,
+      "grade_indicators": {
+        "DK41": "Memberikan khidmat kepakaran atau menyumbang kepada aktiviti perundingan dan pemindahan ilmu berdasarkan bidang kepakaran serta keupayaan yang dimiliki.",
+        "DK45": "Melaksanakan perkhidmatan profesional dan pemindahan ilmu secara lebih aktif serta menyumbang kepakaran kepada pihak luar.",
+        "DK52": "Mengendalikan atau mengetuai tugasan perundingan dan perkhidmatan profesional serta membangunkan inisiatif pemindahan ilmu yang memberi manfaat kepada pihak berkepentingan.",
+        "DK54": "Menerajui projek perundingan atau perkhidmatan profesional yang lebih kompleks serta menjadi rujukan dalam bidang kepakaran.",
+        "JUSA": "Menerajui perkhidmatan perundingan dan pemindahan ilmu pada peringkat strategik serta mengukuhkan pengiktirafan kepakaran institusi dalam bidang berkaitan."
+      }
+    },
+    {
+      "id": "J4-C",
+      "title": "Khidmat Masyarakat & Sumbangan Sosial",
+      "group": "J4",
+      "method": "avg",
+      "weights": [
+        15,
+        15,
+        10,
+        10,
+        10
+      ],
+      "help": "Manfaat dan perubahan kepada komuniti atau kumpulan sasaran.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "role",
+          "label": "Peranan",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "scope",
+          "label": "Peringkat / penerima manfaat",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {
+        "5": "Memberikan sumbangan yang signifikan dan berimpak kepada masyarakat melalui kepakaran, dengan manfaat yang jelas, berterusan atau melibatkan skop penerima yang luas.",
+        "4": "Memberikan sumbangan yang berkesan dan konsisten kepada masyarakat dengan hasil dan manfaat yang jelas kepada kumpulan sasaran.",
+        "3": "Melaksanakan khidmat masyarakat yang relevan dengan kepakaran dan memberikan manfaat yang jelas kepada kumpulan sasaran.",
+        "2": "Terlibat dalam aktiviti khidmat masyarakat tetapi hasil, keberkesanan atau manfaat kepada masyarakat masih terhad.",
+        "1": "Penglibatan dalam khidmat masyarakat tidak mencukupi atau tidak menunjukkan hasil/manfaat yang jelas."
+      },
+      "minimum": 3,
+      "criteria": [],
+      "share": null,
+      "grade_indicators": {
+        "DK41": "Melibatkan diri dalam aktiviti khidmat masyarakat dan menyumbang kepakaran dalam program yang memberi manfaat kepada komuniti.",
+        "DK45": "Melaksanakan aktiviti khidmat masyarakat secara aktif dan berterusan berdasarkan keperluan serta isu komuniti.",
+        "DK52": "Merancang dan membangunkan inisiatif khidmat masyarakat yang memanfaatkan kepakaran akademik serta menangani keperluan komuniti.",
+        "DK54": "Menerajui atau menyelaras program khidmat masyarakat yang lebih meluas serta membangunkan kerjasama dengan agensi dan organisasi berkaitan.",
+        "JUSA": "Menerajui inisiatif strategik yang memberi impak sosial lebih luas serta memperkukuh peranan dan pengiktirafan institusi dalam pembangunan masyarakat."
+      }
+    },
+    {
+      "id": "B-I",
+      "title": "Bonus Bahagian I",
+      "group": "B",
+      "method": "bonus",
+      "weights": [
+        3.6,
+        3.6,
+        3.6,
+        3.6,
+        3.6
+      ],
+      "help": "Pencapaian tambahan yang layak. Rubrik bonus khusus belum ditetapkan dalam sumber; markah perlu pengesahan dan kelulusan admin.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "B-II",
+      "title": "Bonus Bahagian II",
+      "group": "B",
+      "method": "bonus",
+      "weights": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "help": "Pencapaian tambahan yang layak. Rubrik bonus khusus belum ditetapkan dalam sumber; markah perlu pengesahan dan kelulusan admin.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "B-III",
+      "title": "Bonus Bahagian III",
+      "group": "B",
+      "method": "bonus",
+      "weights": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "help": "Pencapaian tambahan yang layak. Rubrik bonus khusus belum ditetapkan dalam sumber; markah perlu pengesahan dan kelulusan admin.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "B-IV",
+      "title": "Bonus Bahagian IV",
+      "group": "B",
+      "method": "bonus",
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "help": "Pencapaian tambahan yang layak. Rubrik bonus khusus belum ditetapkan dalam sumber; markah perlu pengesahan dan kelulusan admin.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    },
+    {
+      "id": "B-V",
+      "title": "Bonus Bahagian V",
+      "group": "B",
+      "method": "bonus",
+      "weights": [
+        2.4,
+        2.4,
+        2.4,
+        2.4,
+        2.4
+      ],
+      "help": "Pencapaian tambahan yang layak. Rubrik bonus khusus belum ditetapkan dalam sumber; markah perlu pengesahan dan kelulusan admin.",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tajuk / nama",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "date",
+          "label": "Tarikh / tahun",
+          "kind": "text",
+          "options": []
+        },
+        {
+          "key": "outcome",
+          "label": "Hasil, impak atau kemajuan",
+          "kind": "textarea",
+          "options": []
+        }
+      ],
+      "rubric": {},
+      "minimum": 0,
+      "criteria": [],
+      "share": null
+    }
+  ],
+  "levels": [
+    "PhD",
+    "Sarjana (Penyelidikan)",
+    "Sarjana (Campuran)",
+    "Sarjana (Kerja Kursus)",
+    "Projek Tahun Akhir",
+    "Latihan Industri",
+    "Praktikum",
+    "Program Khidmat Ummah / Latihan Bina Insan"
+  ],
+  "units": [
+    [
+      3,
+      2
+    ],
+    [
+      2,
+      1.5
+    ],
+    [
+      1.5,
+      1
+    ],
+    [
+      1,
+      0.5
+    ],
+    [
+      1,
+      0.5
+    ],
+    [
+      0.5,
+      0.3
+    ],
+    [
+      1.5,
+      1
+    ],
+    [
+      1,
+      0.5
+    ]
+  ],
+  "paths": {
+    "A": {
+      "1": "Individu atau kumpulan sasaran — Hasil penyelidikan memberikan manfaat atau digunakan oleh individu atau kumpulan sasaran tertentu. — Laporan penggunaan, maklum balas pengguna, bahan atau panduan yang digunakan.",
+      "2": "Komuniti — Hasil penyelidikan memberikan manfaat atau digunakan oleh komuniti, kumpulan masyarakat atau organisasi komuniti. — Laporan program, pengesahan komuniti, rekod penggunaan atau laporan impak.",
+      "3": "Organisasi, institusi atau agensi di peringkat negeri — Hasil penyelidikan digunakan atau diterima pakai oleh organisasi, institusi atau agensi yang menunjukkan impak pada peringkat negeri. — Surat pengesahan penggunaan, laporan pelaksanaan, dokumen penerimaan pakai.",
+      "4": "Peringkat nasional — Hasil penyelidikan digunakan atau diterima pakai oleh agensi, kementerian, institusi, organisasi atau pihak berkepentingan di peringkat nasional. — Surat penerimaan pakai, laporan pelaksanaan nasional, dokumen rasmi atau laporan impak.",
+      "5": "Peringkat antarabangsa — Hasil penyelidikan digunakan, diterima pakai atau memberikan manfaat merentas negara, atau memperoleh bukti penggunaan dan impak yang signifikan di peringkat antarabangsa. — Pengesahan penggunaan antarabangsa, laporan kerjasama, dokumen penerimaan pakai atau laporan impak merentas negara."
+    },
+    "B": {
+      "1": "Penemuan awal — Menghasilkan dapatan, idea, kerangka, pendekatan atau konsep penyelidikan yang mempunyai rasional dan sumbangan yang dapat dikenal pasti. — Laporan penyelidikan, analisis dapatan, kerangka konsep atau dokumentasi idea.",
+      "2": "Pembangunan hasil penyelidikan — Menghasilkan model, kaedah, reka bentuk, instrumen, algoritma, set data, prototaip atau produk penyelidikan yang boleh dikenal pasti dan didokumentasikan. — Dokumentasi model, instrumen, algoritma, prototaip, produk atau set data.",
+      "3": "Pengesahan dan pengujian — Hasil penyelidikan telah diuji atau disahkan menggunakan kaedah yang sesuai, dengan bukti prestasi, kesahan, kebolehgunaan atau ketepatan yang relevan. — Laporan eksperimen, keputusan pengujian, pengesahan pakar, penilaian prestasi atau laporan validasi.",
+      "4": "Pengesahan lanjutan dan sumbangan signifikan — Hasil penyelidikan menunjukkan sumbangan yang signifikan serta disokong oleh pengesahan bebas, penilaian profesional atau pengiktirafan yang relevan dengan bidang. — Laporan pengesahan bebas, penilaian teknikal, bukti perlindungan harta intelek bersama bukti sumbangan, atau pengiktirafan profesional yang berkaitan.",
+      "5": "Kecemerlangan hasil penyelidikan — Hasil penyelidikan menunjukkan sumbangan ilmiah, teknikal atau inovatif yang luar biasa, disokong oleh bukti kukuh tentang kebaharuan, pencapaian, pengesahan bebas atau pengiktirafan yang signifikan. — Penilaian pakar bebas, pengesahan teknikal yang kukuh, pengiktirafan berprestij yang relevan atau bukti sumbangan luar biasa kepada bidang."
+    }
+  },
+  "targets": {
+    "teach": {
+      "J1": [
+        30,
+        36
+      ],
+      "J2": [
+        24,
+        30
+      ],
+      "J3": [
+        12,
+        24
+      ],
+      "J4": [
+        24,
+        30
+      ]
+    },
+    "ubp": [
+      2,
+      4,
+      6,
+      8,
+      8
+    ],
+    "output": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pubquality": [
+      1,
+      1,
+      2,
+      3,
+      4
+    ],
+    "grant": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pubcount": [
+      1,
+      2,
+      2,
+      3,
+      4
+    ],
+    "pubindex": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "impactA": [
+      "1",
+      "1",
+      "2",
+      "2–3",
+      "4–5"
+    ],
+    "impactB": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
+  }
+}

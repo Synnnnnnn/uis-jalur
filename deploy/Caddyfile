@@ -1,0 +1,36 @@
+# HTTPS with automatic Let's Encrypt certificates, security headers, and the proxy to the app.
+# {$APP_DOMAIN} and {$ACME_EMAIL} come from compose (/opt/elnpt/.env).
+
+{
+	email {$ACME_EMAIL}
+}
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		# Browsers must use HTTPS for a year. Add "preload" only once you are sure.
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		# No other site may put e-LNPT in a frame (clickjacking).
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		# A prototype holding staff data should not appear in search engines.
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+		-X-Powered-By
+	}
+
+	# Optional second gate for the prototype: only allow UIS networks (and your home IP).
+	# Fill in real ranges, then uncomment. Everyone else gets 403 before reaching Laravel.
+	# @outside not remote_ip 203.0.113.0/24 198.51.100.7/32
+	# respond @outside "Akses terhad." 403
+
+	request_body {
+		max_size 25MB
+	}
+
+	reverse_proxy app:8080
+}

@@ -1,0 +1,35 @@
+---
+# Hardens an Ubuntu 24.04 server and prepares it for the e-LNPT Docker stack.
+#
+#   ansible-galaxy collection install -r requirements.yml
+#   ansible-playbook site.yml -e ansible_user=root --ask-vault-pass   # first run, fresh Droplet
+#   ansible-playbook site.yml --ask-vault-pass                         # every run after
+#   ansible-playbook site.yml --ask-vault-pass --check --diff           # dry run: what would change
+#
+# Order matters: the admin user and its key exist before SSH stops accepting root.
+- name: Harden the server and prepare it for e-LNPT
+  hosts: elnpt
+  become: true
+  pre_tasks:
+    - name: Stop if settings or secrets still hold placeholders
+      ansible.builtin.assert:
+        that:
+          - vault_app_key is defined
+          - "'REPLACE' not in (admin_ssh_public_key ~ deploy_ssh_public_key)"
+          - >-
+            'REPLACE' not in (vault_app_key ~ vault_db_password ~ vault_db_root_password
+            ~ vault_demo_password ~ vault_backup_age_recipient ~ vault_ghcr_token)
+          - vault_demo_password | length >= 12
+        fail_msg: >-
+          Fill in group_vars/elnpt/vars.yml and create group_vars/elnpt/vault.yml from
+          vault.example.yml (then ansible-vault encrypt it) before running the playbook.
+        quiet: true
+      no_log: true
+  roles:
+    - role: base
+    - role: users
+    - role: ssh
+    - role: firewall
+    - role: fail2ban
+    - role: docker
+    - role: elnpt

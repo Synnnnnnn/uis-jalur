@@ -1,0 +1,10 @@
+---
+# Copy to inventory.yml (git-ignored) and fill in the Droplet's address.
+elnpt:
+  hosts:
+    elnpt-prod:
+      ansible_host: 203.0.113.10
+      # First run (fresh Droplet): ansible-playbook site.yml -e ansible_user=root
+      # Every run after that connects as your admin user (root login is then disabled).
+      ansible_user: firdaus
+      ansible_become: true

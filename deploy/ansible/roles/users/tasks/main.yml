@@ -1,0 +1,41 @@
+---
+# Two accounts, both key-only (no passwords):
+#   - the admin (you): sudo, for maintenance;
+#   - deploy: runs docker compose; its only key is GitHub Actions', locked to the deploy script.
+
+- name: Create the admin user
+  ansible.builtin.user:
+    name: "{{ admin_user }}"
+    groups: sudo
+    append: true
+    shell: /bin/bash
+    password_lock: true
+
+- name: Install the admin's SSH key
+  ansible.posix.authorized_key:
+    user: "{{ admin_user }}"
+    key: "{{ admin_ssh_public_key }}"
+    state: present
+
+- name: Let the admin use sudo without a password (the account has none; the SSH key is the secret)
+  ansible.builtin.copy:
+    dest: "/etc/sudoers.d/90-{{ admin_user }}"
+    content: "{{ admin_user }} ALL=(ALL) NOPASSWD:ALL\n"
+    owner: root
+    group: root
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s
+
+- name: Create the deploy user
+  ansible.builtin.user:
+    name: deploy
+    shell: /bin/bash
+    password_lock: true
+
+- name: Install the CI key for deploy, locked to the deploy script
+  ansible.posix.authorized_key:
+    user: deploy
+    key: "{{ deploy_ssh_public_key }}"
+    key_options: 'command="/usr/local/sbin/elnpt-deploy",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty'
+    exclusive: true
+    state: present

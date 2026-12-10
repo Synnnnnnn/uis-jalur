@@ -1,0 +1,22 @@
+---
+- name: Ban IPs that keep failing SSH logins
+  ansible.builtin.copy:
+    dest: /etc/fail2ban/jail.d/sshd.local
+    content: |
+      # Managed by Ansible (role: fail2ban).
+      [sshd]
+      enabled = true
+      backend = systemd
+      maxretry = 4
+      findtime = 10m
+      bantime = 1h
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart fail2ban
+
+- name: Start fail2ban on boot
+  ansible.builtin.service:
+    name: fail2ban
+    state: started
+    enabled: true

@@ -1,0 +1,17 @@
+---
+# Runs after the users role, so the admin key is already in place when root login closes.
+- name: Check that the admin can log in with a key before locking SSH down
+  ansible.builtin.stat:
+    path: "/home/{{ admin_user }}/.ssh/authorized_keys"
+  register: ssh_admin_keys
+  failed_when: not ssh_admin_keys.stat.exists or ssh_admin_keys.stat.size == 0
+
+- name: Harden the SSH server
+  ansible.builtin.template:
+    src: 10-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/10-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Restart ssh

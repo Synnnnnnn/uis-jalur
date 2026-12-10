@@ -1,0 +1,138 @@
+#cloud-config
+#
+# Paste into DigitalOcean > Create Droplet > Advanced options > "Add Initialization scripts"
+# (user data). Ubuntu 24.04 LTS. Replace the two ssh-ed25519 keys and "firdaus" first.
+#
+# What this does on first boot:
+#   - an admin user (sudo) that signs in with your SSH key only; root login and passwords off
+#   - a "deploy" user for GitHub Actions, whose key can only run /usr/local/sbin/elnpt-deploy
+#   - UFW (22, 80, 443 only), fail2ban for SSH, automatic security updates, 2 GB swap
+#   - Docker from Docker's own apt repository, with log rotation and no-new-privileges
+#   - Malaysia time zone
+# Check progress after boot with: sudo cloud-init status --long
+
+users:
+  - name: firdaus
+    groups: [sudo]
+    shell: /bin/bash
+    # Key-only login; sudo without a password because the account has none. Protect the key.
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAA_REPLACE_WITH_YOUR_OWN_PUBLIC_KEY you@your-laptop
+  - name: deploy
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      # The GitHub Actions key: forced to the deploy script, no shell, no tunnels.
+      - command="/usr/local/sbin/elnpt-deploy",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-ed25519 AAAA_REPLACE_WITH_THE_CI_PUBLIC_KEY github-actions-deploy
+
+package_update: true
+package_upgrade: true
+packages:
+  - ufw
+  - fail2ban
+  - unattended-upgrades
+  - ca-certificates
+  - curl
+  - gnupg
+  - age
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/10-hardening.conf
+    permissions: "0644"
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PubkeyAuthentication yes
+      AuthenticationMethods publickey
+      AllowUsers firdaus deploy
+      MaxAuthTries 3
+      LoginGraceTime 20
+      X11Forwarding no
+      AllowAgentForwarding no
+      AllowTcpForwarding no
+      ClientAliveInterval 300
+      ClientAliveCountMax 2
+
+  - path: /etc/fail2ban/jail.d/sshd.local
+    permissions: "0644"
+    content: |
+      [sshd]
+      enabled = true
+      backend = systemd
+      maxretry = 4
+      findtime = 10m
+      bantime = 1h
+
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    permissions: "0644"
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+      APT::Periodic::AutocleanInterval "7";
+
+  - path: /etc/apt/apt.conf.d/52unattended-upgrades-local
+    permissions: "0644"
+    content: |
+      // Security updates install by themselves; reboot at 03:30 if a kernel update needs it.
+      Unattended-Upgrade::Automatic-Reboot "true";
+      Unattended-Upgrade::Automatic-Reboot-Time "03:30";
+      Unattended-Upgrade::Remove-Unused-Dependencies "true";
+
+  - path: /etc/docker/daemon.json
+    permissions: "0644"
+    content: |
+      {
+        "log-driver": "json-file",
+        "log-opts": { "max-size": "10m", "max-file": "5" },
+        "no-new-privileges": true,
+        "live-restore": true
+      }
+
+  - path: /etc/sysctl.d/90-elnpt.conf
+    permissions: "0644"
+    content: |
+      net.ipv4.conf.all.rp_filter = 1
+      net.ipv4.conf.all.accept_redirects = 0
+      net.ipv6.conf.all.accept_redirects = 0
+      net.ipv4.conf.all.send_redirects = 0
+      net.ipv4.tcp_syncookies = 1
+      kernel.kptr_restrict = 2
+      kernel.dmesg_restrict = 1
+      vm.swappiness = 10
+
+runcmd:
+  # Time zone (logs, cron) and a 2 GB swap file for small Droplets.
+  - timedatectl set-timezone Asia/Kuala_Lumpur
+  - fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  - echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  - sysctl --system
+
+  # Firewall: SSH, HTTP (for Let's Encrypt and the redirect) and HTTPS only.
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw limit OpenSSH
+  - ufw allow 80/tcp
+  - ufw allow 443/tcp
+  - ufw allow 443/udp
+  - ufw --force enable
+
+  # Docker Engine + Compose plugin from Docker's apt repository.
+  - install -m 0755 -d /etc/apt/keyrings
+  - curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+  - chmod a+r /etc/apt/keyrings/docker.asc
+  - sh -c 'echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" > /etc/apt/sources.list.d/docker.list'
+  - apt-get update
+  - apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  - systemctl enable --now docker
+
+  # The deploy user runs docker compose (docker group = root-equivalent: its key is locked
+  # to the deploy script above, and it has no password).
+  - usermod -aG docker deploy
+  - install -d -o deploy -g deploy -m 0750 /opt/elnpt
+  - install -d -o root -g root -m 0700 /var/backups/elnpt
+
+  - systemctl enable --now fail2ban
+  - systemctl restart ssh

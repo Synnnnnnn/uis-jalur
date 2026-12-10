@@ -1,0 +1,18 @@
+---
+# Secrets. Copy to group_vars/elnpt/vault.yml (git-ignored), fill in, then encrypt it:
+#   cp vault.example.yml group_vars/elnpt/vault.yml && ansible-vault encrypt group_vars/elnpt/vault.yml
+#   ansible-vault edit group_vars/elnpt/vault.yml   # to change it later
+# Generate passwords with: openssl rand -base64 33
+# Generate APP_KEY with:   echo "base64:$(openssl rand -base64 32)"
+
+vault_app_key: "base64:REPLACE"
+vault_db_password: "REPLACE"
+vault_db_root_password: "REPLACE"
+vault_mail_username: ""
+vault_mail_password: ""
+# Password for the fictional sample accounts (12+ characters). Share it only with testers.
+vault_demo_password: "REPLACE-with-12-plus-chars"
+# age public key for backups (age-keygen). The PRIVATE key never goes on the server.
+vault_backup_age_recipient: "age1REPLACE"
+# GitHub classic token with ONLY read:packages, with an expiry date (lets the server pull the image).
+vault_ghcr_token: "REPLACE"

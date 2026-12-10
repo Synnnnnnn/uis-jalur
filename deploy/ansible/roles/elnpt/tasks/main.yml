@@ -1,0 +1,90 @@
+---
+# Prepares /opt/elnpt for the Docker stack. Ansible owns the server and the settings files;
+# GitHub Actions owns which image version runs (APP_TAG in .env, written by elnpt-deploy).
+
+- name: App folder (owned by deploy, who runs docker compose)
+  ansible.builtin.file:
+    path: "{{ elnpt_dir }}"
+    state: directory
+    owner: deploy
+    group: deploy
+    mode: "0750"
+
+- name: Backup folder (root only)
+  ansible.builtin.file:
+    path: "{{ elnpt_backup_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Stack files
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../{{ item }}"
+    dest: "{{ elnpt_dir }}/{{ item }}"
+    owner: deploy
+    group: deploy
+    mode: "0640"
+  loop:
+    - compose.yml
+    - Caddyfile
+
+# In a root-owned folder, so the deploy user (and its CI key) cannot change what they run.
+- name: Deploy and backup scripts
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../{{ item.src }}"
+    dest: "/usr/local/sbin/{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - { src: deploy.sh, dest: elnpt-deploy }
+    - { src: backup.sh, dest: elnpt-backup }
+
+# Keep the version GitHub Actions deployed last, so re-running Ansible doesn't roll it back.
+- name: Read the current compose settings (for the deployed image tag)
+  ansible.builtin.slurp:
+    src: "{{ elnpt_dir }}/.env"
+  register: elnpt_env_file
+  failed_when: false
+  no_log: true
+
+- name: Compose settings (.env)
+  ansible.builtin.template:
+    src: compose.env.j2
+    dest: "{{ elnpt_dir }}/.env"
+    owner: deploy
+    group: deploy
+    mode: "0600"
+  vars:
+    elnpt_app_tag: >-
+      {{ (elnpt_env_file.content | default('') | b64decode).splitlines()
+         | select('match', 'APP_TAG=') | map('regex_replace', '^APP_TAG=', '')
+         | first | default('initial', true) }}
+  no_log: true
+
+- name: Laravel settings (app.env)
+  ansible.builtin.template:
+    src: app.env.j2
+    dest: "{{ elnpt_dir }}/app.env"
+    owner: deploy
+    group: deploy
+    mode: "0600"
+  no_log: true
+
+- name: Let the server pull the private image from GHCR (read-only token)
+  ansible.builtin.command:
+    cmd: "docker login ghcr.io --username {{ ghcr_username }} --password-stdin"
+    stdin: "{{ vault_ghcr_token }}"
+  become: true
+  become_user: deploy
+  changed_when: false
+  no_log: true
+
+- name: Nightly encrypted backup
+  ansible.builtin.cron:
+    name: elnpt backup
+    user: root
+    hour: "{{ backup_cron_hour }}"
+    minute: "{{ backup_cron_minute }}"
+    job: /usr/local/sbin/elnpt-backup >> /var/log/elnpt-backup.log 2>&1

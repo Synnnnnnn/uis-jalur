@@ -1,0 +1,68 @@
+# What must NEVER go into the image. The image is pushed to a registry, so anything listed
+# here missing would leak: local secrets, real staff data, uploads, old databases.
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+auth.json
+deploy/*.env
+deploy/.env
+
+# Real data on this machine: uploads, the SP3 staff export, logs, sessions, old databases
+storage
+uis_jalur
+*.sqlite
+*.sqlite3
+*.sql.gz
+*.age
+database/*.sqlite
+
+# Cached config/routes from this machine (config.php contains the local APP_KEY and DB password)
+bootstrap/cache/*.php
+
+# Rebuilt inside the image
+vendor
+node_modules
+public/build
+public/hot
+public/storage
+public/css/filament
+public/js/filament
+public/fonts/filament
+public/fonts-manifest.dev.json
+
+# Not needed to run the app
+.git
+.github
+tests
+docs
+deploy
+Dockerfile
+.dockerignore
+.phpunit.cache
+.phpunit.result.cache
+phpunit.xml
+phpstan.neon
+pint.json
+.editorconfig
+boost.json
+*.md
+
+# Editors and AI tools
+.idea
+.vscode
+.zed
+.fleet
+.nova
+.claude
+.agents
+.amp
+.codex
+.cursor
+.factory
+.grok
+.junie
+.kiro
+.pi
+.mcp.json

@@ -1,0 +1,46 @@
+---
+# Docker Engine and the Compose plugin from Docker's own apt repository.
+- name: Add Docker's apt repository (signed)
+  ansible.builtin.deb822_repository:
+    name: docker
+    types: [deb]
+    uris: https://download.docker.com/linux/ubuntu
+    suites: ["{{ ansible_facts['distribution_release'] }}"]
+    components: [stable]
+    architectures: ["{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"]
+    signed_by: https://download.docker.com/linux/ubuntu/gpg
+    state: present
+
+- name: Install Docker
+  ansible.builtin.apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-buildx-plugin
+      - docker-compose-plugin
+    state: present
+    update_cache: true
+
+- name: Docker daemon settings (log rotation, no privilege escalation in containers)
+  ansible.builtin.copy:
+    src: daemon.json
+    dest: /etc/docker/daemon.json
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart docker
+
+- name: Start Docker on boot
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+# The docker group is root-equivalent. deploy has no password and its only key runs the
+# deploy script, so this is the narrowest way to let CI restart the stack.
+- name: Let the deploy user run docker compose
+  ansible.builtin.user:
+    name: deploy
+    groups: docker
+    append: true

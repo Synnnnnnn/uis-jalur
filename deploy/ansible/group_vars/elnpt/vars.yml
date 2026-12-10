@@ -1,0 +1,32 @@
+---
+# Settings for the e-LNPT server (not secret). Secrets are in vault.yml (see vault.example.yml).
+
+# --- People and keys -------------------------------------------------------------------
+admin_user: firdaus
+# Your own public key (contents of ~/.ssh/id_ed25519.pub).
+admin_ssh_public_key: "ssh-ed25519 AAAA_REPLACE_WITH_YOUR_PUBLIC_KEY you@laptop"
+# The GitHub Actions deploy key (elnpt_ci.pub). It can only run the deploy script.
+deploy_ssh_public_key: "ssh-ed25519 AAAA_REPLACE_WITH_THE_CI_PUBLIC_KEY github-actions-deploy"
+
+# --- Server ----------------------------------------------------------------------------
+server_timezone: Asia/Kuala_Lumpur
+swap_size_mb: 2048
+# Reboot at this time when a security update needs it.
+auto_reboot_time: "03:30"
+
+# --- App -------------------------------------------------------------------------------
+elnpt_dir: /opt/elnpt
+elnpt_backup_dir: /var/backups/elnpt
+app_domain: elnpt.example.com
+acme_email: you@example.com
+# Lower-case ghcr.io/<owner>/<repo>
+app_image: ghcr.io/your-github-user/uis-jalur
+ghcr_username: your-github-user
+db_database: elnpt
+db_username: elnpt
+mail_host: smtp.example.com
+mail_port: 587
+mail_from_address: no-reply@example.com
+# Nightly encrypted backup at 02:15.
+backup_cron_hour: "2"
+backup_cron_minute: "15"

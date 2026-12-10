@@ -1,0 +1,101 @@
+# e-LNPT UIS production stack (one DigitalOcean Droplet). Lives in /opt/elnpt on the server.
+#
+#   internet ──443──> caddy ──8080──> app ──3306──> db
+#                    (edge network)        (backend network: internal, no internet access)
+#
+# Only Caddy publishes ports. The app and the database are not reachable from outside the
+# Droplet, so Docker's habit of bypassing UFW for published ports doesn't expose them.
+#
+# Values in ${...} come from /opt/elnpt/.env; the app's own settings come from
+# /opt/elnpt/app.env. Ansible writes both (deploy/ansible/roles/elnpt/templates); neither is in git.
+
+name: elnpt
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"         # redirects to HTTPS, and Let's Encrypt's HTTP check
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set APP_DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data        # certificates: keep this volume
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [edge]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+
+  app:
+    image: ${APP_IMAGE:?Set APP_IMAGE in .env}:${APP_TAG:?Set APP_TAG in .env}
+    restart: unless-stopped
+    env_file: [app.env]
+    environment:
+      # Database settings are shared with the db service below, so they live in .env once.
+      DB_CONNECTION: mariadb
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: ${DB_DATABASE:?}
+      DB_USERNAME: ${DB_USERNAME:?}
+      DB_PASSWORD: ${DB_PASSWORD:?}
+      # On start: wait for the database, migrate, then cache config/routes/views.
+      AUTORUN_ENABLED: "true"
+      AUTORUN_LARAVEL_STORAGE_LINK: "false"
+    volumes:
+      # Only uploads (evidence files) are kept between deploys; caches and logs are not.
+      - app_storage:/var/www/html/storage/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [edge, backend]
+    # The image already runs as www-data on port 8080: it needs no Linux capabilities.
+    # If the container ever fails to start after an image update, try removing cap_drop first.
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    pids_limit: 256
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE:?}
+      MARIADB_USER: ${DB_USERNAME:?}          # has rights on this one database only
+      MARIADB_PASSWORD: ${DB_PASSWORD:?}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?}
+      MARIADB_AUTO_UPGRADE: "1"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-name-resolve
+      - --local-infile=0
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks: [backend]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+
+networks:
+  edge: {}
+  backend:
+    internal: true    # no route to the internet
+
+volumes:
+  app_storage: {}
+  db_data: {}
+  caddy_data: {}
+  caddy_config: {}
