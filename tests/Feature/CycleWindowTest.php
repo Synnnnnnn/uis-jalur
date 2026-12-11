@@ -74,6 +74,22 @@ it('stops the lecturer from editing after the PYD period has closed', function (
         ->assertForbidden();
 });
 
+it('tells the lecturer why their LNPT is read-only, with the dates', function () {
+    $this->seed(ComponentSeeder::class);
+    $pyd = User::factory()->create(['grade' => Grade::DK45]);
+
+    $closed = windowCycle(['pyd_opens_at' => '2026-01-01', 'pyd_closes_at' => '2026-03-31']);
+    $this->travelTo('2026-04-15 10:00');
+    $this->actingAs($pyd)->get(route('lnpt.fill', app(OpenEvaluation::class)->open($closed, $pyd)))
+        ->assertOk()
+        ->assertSee('Tempoh penghantaran LNPT telah ditutup pada 31/03/2026');
+
+    $later = windowCycle(['title' => 'LNPT 2027', 'period_start' => '2027-01-01', 'period_end' => '2027-12-31', 'pyd_opens_at' => '2027-02-01']);
+    $this->actingAs($pyd)->get(route('lnpt.fill', app(OpenEvaluation::class)->open($later, $pyd)))
+        ->assertOk()
+        ->assertSee('Tempoh pengisian LNPT bermula pada 01/02/2027');
+});
+
 it('ignores the old on/off switches left in a cycle\'s settings', function () {
     $cycle = windowCycle(['settings' => ['pyd_open' => false, 'min_policy' => 'warn']]); // saved before the switches were removed
 

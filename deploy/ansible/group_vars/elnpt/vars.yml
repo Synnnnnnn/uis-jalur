@@ -20,8 +20,8 @@ auto_reboot_time: "03:30"
 # --- App -------------------------------------------------------------------------------
 elnpt_dir: /opt/elnpt
 elnpt_backup_dir: /var/backups/elnpt
-app_domain: 143-198-202-72.sslip.io
-acme_email: you@example.com
+app_domain: elnpt.campuslearn.site
+acme_email: muhammadfirdaus6334@gmail.com
 # Lower-case ghcr.io/<owner>/<repo>
 app_image: ghcr.io/muhammadfirdaus98/uis-jalur
 ghcr_username: muhammadfirdaus98

@@ -50,9 +50,6 @@ class AppServiceProvider extends ServiceProvider
                 || ($stage !== null && $evaluation->status !== EvaluationStatus::Draft);
         });
 
-        // Reports such as the 2019 gap analysis: HR and admins.
-        Gate::define('view-reports', fn (User $user): bool => $user->managesLnpt());
-
         // The result slip: only once published, and only for the PYD themselves or HR / admin.
         Gate::define('view-result-slip', fn (User $user, Evaluation $evaluation): bool => $evaluation->status === EvaluationStatus::Published
             && $evaluation->result()->exists()

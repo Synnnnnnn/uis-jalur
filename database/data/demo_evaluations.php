@@ -4,8 +4,8 @@
 |--------------------------------------------------------------------------
 | Dummy LNPT data for local testing and demos (DemoEvaluationSeeder)
 |--------------------------------------------------------------------------
-| One profile per lecturer. The seeder gives every lecturer who has a grade (except the Dekan
-| and university leadership) one profile:
+| One profile per lecturer. The seeder gives every lecturer who has a grade (except the Dekan,
+| who gets an empty LNPT to fill by hand, and university leadership) one profile:
 |   position  the profile goes to the holder of that post (e.g. your Ketua Jabatan);
 |   grade     otherwise to a lecturer of that grade;
 |   then any profile left goes to anyone left, in staff order.

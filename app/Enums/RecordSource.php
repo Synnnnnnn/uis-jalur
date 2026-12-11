@@ -12,7 +12,6 @@ enum RecordSource: string
     case Hr = 'hr';
     case Sp3 = 'sp3';
     case Rms = 'rms';
-    case Import2019 = 'import_2019';
 
     public function label(): string
     {
@@ -21,7 +20,6 @@ enum RecordSource: string
             self::Hr => 'Sistem HR',
             self::Sp3 => 'SP3',
             self::Rms => 'RMS',
-            self::Import2019 => 'Import LNPT 2019',
         };
     }
 }

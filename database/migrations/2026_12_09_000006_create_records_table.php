@@ -24,7 +24,7 @@ return new class extends Migration
             $table->json('data')->nullable();
             $table->text('evidence')->nullable();            // description or link to evidence
 
-            $table->string('source', 20)->default('manual'); // manual, hr, sp3, rms, import_2019
+            $table->string('source', 20)->default('manual'); // manual, hr, sp3, rms
             $table->string('source_ref')->nullable();        // id in the source system, makes re-imports idempotent
             $table->timestamps();
 

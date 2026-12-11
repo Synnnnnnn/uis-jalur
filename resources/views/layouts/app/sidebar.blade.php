@@ -10,32 +10,25 @@
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
-            <flux:sidebar.nav>
-                <flux:sidebar.group class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        Utama
-                    </flux:sidebar.item>
-                    <flux:sidebar.item icon="clipboard-document-list" :href="route('lnpt.mine')" :current="request()->routeIs('lnpt.*')" wire:navigate>
-                        LNPT saya
-                    </flux:sidebar.item>
-                    {{-- Only for people who are PP1 or PP2 for someone. --}}
-                    @if (\App\Models\Evaluation::assignedTo(auth()->user())->exists())
-                        <flux:sidebar.item icon="clipboard-document-check" :href="route('review.index')" :current="request()->routeIs('review.*')" wire:navigate>
-                            Penilaian PYD
-                        </flux:sidebar.item>
-                    @endif
-                </flux:sidebar.group>
-            </flux:sidebar.nav>
-
-            @can('view-reports')
+            {{-- HR and admins work in the panel; they only come here for their account settings. --}}
+            @unless (auth()->user()->managesLnpt())
                 <flux:sidebar.nav>
-                    <flux:sidebar.group heading="Laporan" class="grid">
-                        <flux:sidebar.item icon="chart-bar" :href="route('reports.gap')" :current="request()->routeIs('reports.gap*')" wire:navigate>
-                            Analisis jurang 2019
+                    <flux:sidebar.group class="grid">
+                        <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                            Utama
                         </flux:sidebar.item>
+                        <flux:sidebar.item icon="clipboard-document-list" :href="route('lnpt.mine')" :current="request()->routeIs('lnpt.*')" wire:navigate>
+                            LNPT saya
+                        </flux:sidebar.item>
+                        {{-- Only for people who are PP1 or PP2 for someone. --}}
+                        @if (\App\Models\Evaluation::assignedTo(auth()->user())->exists())
+                            <flux:sidebar.item icon="clipboard-document-check" :href="route('review.index')" :current="request()->routeIs('review.*')" wire:navigate>
+                                Penilaian PYD
+                            </flux:sidebar.item>
+                        @endif
                     </flux:sidebar.group>
                 </flux:sidebar.nav>
-            @endcan
+            @endunless
 
             <flux:spacer />
 

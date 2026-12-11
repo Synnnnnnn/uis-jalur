@@ -12,3 +12,7 @@ parameters:
         - routes/
 
     level: 7
+
+    # The baseline lists known errors to fix over time. Don't fail when one of them disappears
+    # (code fixed or deleted); new errors still fail.
+    reportUnmatchedIgnoredErrors: false

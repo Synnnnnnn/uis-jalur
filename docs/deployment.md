@@ -175,7 +175,7 @@ alias dc='sudo docker compose -f /opt/elnpt/compose.yml'
 ## 7. Data
 
 ```bash
-# Rubric, 2019 mapping, placeholder NC/TNC (random passwords in production).
+# Rubric and placeholder NC/TNC (random passwords in production).
 dc exec app php artisan db:seed --force
 
 # Your admin account, with a strong password (typed, or --generate to show one once).

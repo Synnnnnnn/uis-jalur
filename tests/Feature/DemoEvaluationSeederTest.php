@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Hash;
 
 /*
 | A faculty shaped like the real FMKK data: a Ketua Jabatan and a Ketua Program (both PYD),
-| a Dekan and a TNC (evaluators only), seven DK45 and two DK54 lecturers.
+| a Dekan (empty LNPT, fills it by hand), a TNC (evaluator only), seven DK45 and two DK54 lecturers.
 | Expected marks were worked out by running database/data/demo_evaluations.php through the
 | scoring engine outside Laravel. If you change the demo data, update these numbers.
 */
@@ -53,14 +53,21 @@ function demoEvaluation(User $lecturer): Evaluation
         ->sole();
 }
 
-it('gives every graded lecturer one profile, except the Dekan and the TNC', function () {
+it('gives every graded lecturer one profile, and the Dekan an empty LNPT', function () {
     $this->seed(DemoEvaluationSeeder::class);
 
-    expect(Evaluation::count())->toBe(11)
-        ->and($this->dean->evaluations()->count())->toBe(0)
+    expect(Evaluation::count())->toBe(12)
         ->and($this->tnc->evaluations()->count())->toBe(0)
         ->and(Evaluation::pluck('status')->countBy(fn ($s) => $s->value)->all())
-        ->toEqual(['pp2_done' => 4, 'pp1_done' => 3, 'submitted' => 2, 'draft' => 2]);
+        ->toEqual(['pp2_done' => 4, 'pp1_done' => 3, 'submitted' => 2, 'draft' => 3]);
+
+    // The Dekan's own LNPT: open, nothing filled in, evaluated by the TNC (no NC in this faculty).
+    $dean = demoEvaluation($this->dean);
+    expect($dean->status)->toBe(EvaluationStatus::Draft)
+        ->and($dean->records()->whereNull('criterion_key')->count())->toBe(0)
+        ->and($dean->pp1_id)->toBe($this->tnc->id)
+        ->and($dean->pp2_id)->toBeNull()
+        ->and(Hash::check('password', $this->tnc->fresh()->password))->toBeTrue();
 
     // Profiles go by position first, then grade.
     $hod = demoEvaluation($this->hod);
@@ -195,7 +202,7 @@ it('starts clean when run again', function () {
 
     $this->seed(DemoEvaluationSeeder::class);
 
-    expect(Evaluation::count())->toBe(11)
+    expect(Evaluation::count())->toBe(12)
         ->and(Record::count())->toBe($records)
         ->and(RecordReview::count())->toBe($reviews)
         ->and(Cycle::where('title', DemoEvaluationSeeder::CYCLE_TITLE)->count())->toBe(1);

@@ -8,9 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * Frozen marks written when admin publishes an evaluation.
- * `legacy_total` holds the official old-scheme mark (e-Appraisal) for the comparison report.
  */
-#[Fillable(['evaluation_id', 'teras', 'jalur', 'bonus', 'total', 'breakdown', 'legacy_total', 'calculated_at'])]
+#[Fillable(['evaluation_id', 'teras', 'jalur', 'bonus', 'total', 'breakdown', 'calculated_at'])]
 class EvaluationResult extends Model
 {
     protected function casts(): array
@@ -20,7 +19,6 @@ class EvaluationResult extends Model
             'jalur' => 'decimal:2',
             'bonus' => 'decimal:2',
             'total' => 'decimal:2',
-            'legacy_total' => 'decimal:2',
             'breakdown' => 'array',
             'calculated_at' => 'datetime',
         ];

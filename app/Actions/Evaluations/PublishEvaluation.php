@@ -93,7 +93,6 @@ class PublishEvaluation
                         'final_mark_cap' => $cap,
                         'uncapped_total' => round($uncapped, 2),
                     ],
-                    'legacy_total' => $evaluation->legacy_mark,
                     'calculated_at' => now(),
                 ],
             );

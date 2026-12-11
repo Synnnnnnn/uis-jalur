@@ -41,12 +41,14 @@ use Illuminate\Support\Facades\DB;
  * What it changes:
  *  - creates the cycle "Demo LNPT 2026" (open), and empties it first, so every run starts clean;
  *  - takes every active staff member who has a grade, except the Dekan and university
- *    leadership (they only evaluate here), gives each one profile (matched by position, then
+ *    leadership, gives each one profile (matched by position, then
  *    grade) and sets their password to "password" so you can log in as them;
  *  - uses the imported SP3 courses and session codes where they exist, so records read like
  *    the real thing;
  *  - PP1/PP2 are the real Ketua Jabatan and Dekan, found from staff positions
  *    (App\Support\EvaluatorChain); their password is also set to "password";
+ *  - opens an EMPTY LNPT for the Dekan (PP1 TNC, PP2 NC), so she can try filling one in by
+ *    hand while also acting as PP1 / PP2 for her staff;
  *  - removes the placeholder evaluators 90011/90012 that earlier versions of this seeder made.
  *
  * Needs a Ketua Jabatan in the lecturers' department and a Dekan in their faculty: set the
@@ -96,9 +98,11 @@ class DemoEvaluationSeeder extends Seeder
         }
 
         $lecturers = collect($assignments)->pluck('user');
+        $deans = $this->pickDeans($lecturers);
 
         // Real evaluators from positions. Check them all before changing anything.
         $chains = $lecturers->map(fn (User $lecturer) => EvaluatorChain::for($lecturer));
+        $deanChains = $deans->map(fn (User $dean) => EvaluatorChain::for($dean));
         $missing = [];
 
         foreach ($lecturers as $i => $lecturer) {
@@ -122,6 +126,7 @@ class DemoEvaluationSeeder extends Seeder
         // On a real server, never change a real person's password or LNPT.
         if (app()->isProduction()) {
             $real = $lecturers->concat($chains->pluck('pp1'))->concat($chains->pluck('pp2'))
+                ->concat($deans)->concat($deanChains->pluck('pp1'))->concat($deanChains->pluck('pp2'))
                 ->filter()->unique('id')->reject(fn (User $user) => DemoData::isSample($user));
 
             if ($real->isNotEmpty()) {
@@ -131,7 +136,7 @@ class DemoEvaluationSeeder extends Seeder
             }
         }
 
-        $summary = DB::transaction(function () use ($assignments, $chains, $password) {
+        $summary = DB::transaction(function () use ($assignments, $chains, $deans, $deanChains, $password) {
             $cycle = $this->cycle();
             $sessions = $this->sessionCodes($cycle);
             $rows = [];
@@ -152,6 +157,21 @@ class DemoEvaluationSeeder extends Seeder
 
                 $evaluation = $this->seedProfile($cycle, $lecturer, $pp1, $pp2, $profile, $vars, $sessions);
                 $rows[] = $this->summaryRow($evaluation, $profile);
+            }
+
+            // The Dekan fills her own LNPT by hand: open it empty, with her evaluators from positions.
+            foreach ($deans as $i => $dean) {
+                ['pp1' => $pp1, 'pp2' => $pp2] = $deanChains[$i];
+
+                foreach (array_filter([$dean, $pp1, $pp2]) as $user) {
+                    $user->forceFill([
+                        'password' => $password,
+                        'email_verified_at' => $user->email_verified_at ?? now(),
+                    ])->save();
+                }
+
+                $evaluation = $this->opener->open($cycle, $dean, $pp1, $pp2);
+                $rows[] = ['Kosong (isi sendiri)', $dean->name, $dean->staff_no, $pp1?->name, $pp2?->name, $evaluation->status->label(), '—', '—', '—'];
             }
 
             $this->removeOldPlaceholders();
@@ -186,9 +206,10 @@ class DemoEvaluationSeeder extends Seeder
     }
 
     /**
-     * Everyone evaluated in the demo: active staff with a grade, except the Dekan and university
-     * leadership (TNC, NC), who only act as evaluators here. A Ketua Jabatan is included: they
-     * are PYD on their own LNPT and PP1 on their lecturers'.
+     * Everyone given a filled-in profile: active staff with a grade, except the Dekan (who gets
+     * an empty LNPT instead, see pickDeans) and university leadership (TNC, NC, evaluators
+     * only). A Ketua Jabatan is included: they are PYD on their own LNPT and PP1 on their
+     * lecturers'.
      */
     private function pickLecturers(): Collection
     {
@@ -205,6 +226,28 @@ class DemoEvaluationSeeder extends Seeder
             // On a real server: only the fictional sample staff, never imported people.
             ->when(app()->isProduction(), fn ($q) => $q->where('email', 'like', '%@'.DemoData::EMAIL_DOMAIN))
             ->where(fn ($q) => $q->whereNull('position')->orWhereNotIn('position', $evaluatorsOnly))
+            ->orderBy('id')
+            ->get()
+            ->values();
+    }
+
+    /**
+     * The Dekan of each faculty in the demo. She evaluates her staff and fills her own LNPT by
+     * hand, so she gets an empty LNPT rather than a profile.
+     *
+     * @param  Collection<int, User>  $lecturers
+     * @return Collection<int, User>
+     */
+    private function pickDeans(Collection $lecturers): Collection
+    {
+        return User::query()
+            ->where('is_active', true)
+            ->where('role', Role::Staff)
+            ->where('position', Position::Dekan->value)
+            ->whereNotNull('grade')
+            ->whereIn('faculty_id', $lecturers->pluck('faculty_id')->filter()->unique())
+            // On a real server: only the fictional sample staff, never imported people.
+            ->when(app()->isProduction(), fn ($q) => $q->where('email', 'like', '%@'.DemoData::EMAIL_DOMAIN))
             ->orderBy('id')
             ->get()
             ->values();

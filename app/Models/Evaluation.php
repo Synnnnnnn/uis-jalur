@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 #[Fillable([
     'cycle_id', 'user_id', 'pp1_id', 'pp2_id', 'grade', 'position', 'jalur', 'teaching_target',
     'impact_path', 'status', 'declared_at', 'submitted_at', 'pp1_submitted_at', 'pp2_submitted_at',
-    'published_at', 'published_by', 'legacy_mod', 'legacy_mark', 'legacy_unmapped',
+    'published_at', 'published_by',
 ])]
 class Evaluation extends Model
 {
@@ -36,8 +36,6 @@ class Evaluation extends Model
             'pp1_submitted_at' => 'datetime',
             'pp2_submitted_at' => 'datetime',
             'published_at' => 'datetime',
-            'legacy_mark' => 'decimal:2',
-            'legacy_unmapped' => 'array',
         ];
     }
 

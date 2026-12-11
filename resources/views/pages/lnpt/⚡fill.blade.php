@@ -448,10 +448,24 @@ new #[Title('LNPT saya')] class extends Component {
     @unless ($this->canEdit)
         <flux:callout icon="lock-closed" :color="$evaluation->status === \App\Enums\EvaluationStatus::Draft ? 'amber' : 'zinc'">
             @if ($evaluation->status === \App\Enums\EvaluationStatus::Draft)
-                <flux:callout.heading>Tempoh pengisian tidak dibuka</flux:callout.heading>
+                {{-- Say exactly why: not this user's LNPT, cycle not open, period not started or ended. --}}
+                @php($cycle = $evaluation->cycle)
+                @php($opens = $cycle->opensOn('pyd'))
+                @php($closes = $cycle->closesOn('pyd'))
+                <flux:callout.heading>
+                    @if ($cycle->windowIsOpen('pyd'))
+                        LNPT ini hanya boleh diisi oleh PYD
+                    @elseif ($cycle->status !== \App\Enums\CycleStatus::Open)
+                        Kitaran {{ $cycle->title }} tidak dibuka
+                    @elseif ($opens !== null && now()->lt($opens))
+                        Tempoh pengisian LNPT bermula pada {{ $opens->format('d/m/Y') }}
+                    @else
+                        Tempoh penghantaran LNPT telah ditutup{{ $closes ? ' pada '.$closes->format('d/m/Y') : '' }}
+                    @endif
+                </flux:callout.heading>
                 <flux:callout.text>
-                    Anda boleh melihat LNPT ini, tetapi tidak boleh mengubahnya di luar tempoh pengisian PYD.
-                    @if ($notice = $evaluation->cycle->windowNotice('pyd'))
+                    Anda boleh melihat LNPT ini, tetapi tidak boleh mengubah atau menghantarnya.
+                    @if ($notice = $cycle->windowNotice('pyd'))
                         <br>{{ $notice }}
                     @endif
                 </flux:callout.text>

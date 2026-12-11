@@ -24,7 +24,9 @@
     dest: "{{ elnpt_dir }}/{{ item }}"
     owner: deploy
     group: deploy
-    mode: "0640"
+    # Readable by everyone: Caddy runs with no capabilities, so even its root user can only read
+    # files that allow it. Neither file holds secrets (those are in .env and app.env, 0600).
+    mode: "0644"
   loop:
     - compose.yml
     - Caddyfile

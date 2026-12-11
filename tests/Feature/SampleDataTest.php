@@ -23,7 +23,8 @@ beforeEach(function () {
 it('creates a fictional faculty whose evaluator chain is complete', function () {
     $this->seed(SampleFacultySeeder::class);
 
-    $staff = User::where('email', 'like', '%@'.DemoData::EMAIL_DOMAIN)->get();
+    $staffNumbers = array_column(SampleFacultySeeder::STAFF, 0);
+    $staff = User::whereIn('staff_no', $staffNumbers)->get();
 
     expect($staff)->toHaveCount(count(SampleFacultySeeder::STAFF))
         ->and($staff->every(fn (User $u) => DemoData::isSample($u)))->toBeTrue();
@@ -40,7 +41,14 @@ it('creates a fictional faculty whose evaluator chain is complete', function () 
 
     // Running it again changes nothing.
     $this->seed(SampleFacultySeeder::class);
-    expect(User::where('email', 'like', '%@'.DemoData::EMAIL_DOMAIN)->count())->toBe(count(SampleFacultySeeder::STAFF));
+    expect(User::where('email', 'like', '%@'.DemoData::EMAIL_DOMAIN)->whereIn('staff_no', $staffNumbers)->count())
+        ->toBe(count(SampleFacultySeeder::STAFF));
+});
+
+it('marks the placeholder leadership as sample accounts too', function () {
+    expect(User::whereIn('staff_no', array_column(LeadershipSeeder::PEOPLE, 'staff_no'))->get())
+        ->toHaveCount(2)
+        ->each(fn ($user) => $user->email->toEndWith('@'.DemoData::EMAIL_DOMAIN));
 });
 
 it('never takes over a real account that uses a sample staff number', function () {
@@ -54,7 +62,8 @@ it('never takes over a real account that uses a sample staff number', function (
 it('lets the demo LNPT seeder fill the sample faculty', function () {
     $this->seed([SampleFacultySeeder::class, DemoEvaluationSeeder::class]);
 
-    expect(Evaluation::count())->toBe(count(SampleFacultySeeder::STAFF) - 1); // all but the Dekan
+    // Everyone: 14 with demo data, and the Dekan with an empty LNPT to fill by hand.
+    expect(Evaluation::count())->toBe(count(SampleFacultySeeder::STAFF));
 });
 
 it('in production uses the demo password and only touches sample staff', function () {
@@ -64,7 +73,7 @@ it('in production uses the demo password and only touches sample staff', functio
     // No demo password set: refuses before changing anything.
     config(['lnpt.demo.password' => null]);
     expect(fn () => app(SampleFacultySeeder::class)->run())->toThrow(RuntimeException::class, 'LNPT_DEMO_PASSWORD');
-    expect(User::where('email', 'like', '%@'.DemoData::EMAIL_DOMAIN)->exists())->toBeFalse();
+    expect(User::whereIn('staff_no', array_column(SampleFacultySeeder::STAFF, 0))->exists())->toBeFalse();
 
     // As on the server: in production db:seed only runs with --force.
     config(['lnpt.demo.password' => 'Demo-Prototaip-2026']);

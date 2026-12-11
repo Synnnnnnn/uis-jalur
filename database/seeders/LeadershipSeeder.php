@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Support\DemoData;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -12,13 +13,14 @@ use Illuminate\Support\Str;
  *
  * They have no grade, so "Buka penilaian" does not open an LNPT for them.
  * Staff numbers 90000+ are not real. Replace with real people when HR data arrives.
+ * Their emails use the sample domain, so the demo seeders treat them as fictional too.
  * Safe to run again (matched by staff number).
  */
 class LeadershipSeeder extends Seeder
 {
     public const PEOPLE = [
-        ['staff_no' => '90001', 'name' => 'Naib Canselor (Contoh)', 'email' => 'nc@example.test', 'position' => 'Naib Canselor'],
-        ['staff_no' => '90002', 'name' => 'Timbalan Naib Canselor Akademik (Contoh)', 'email' => 'tnc.akademik@example.test', 'position' => 'Timbalan Naib Canselor'],
+        ['staff_no' => '90001', 'name' => 'Naib Canselor (Contoh)', 'email' => 'nc@'.DemoData::EMAIL_DOMAIN, 'position' => 'Naib Canselor'],
+        ['staff_no' => '90002', 'name' => 'Timbalan Naib Canselor Akademik (Contoh)', 'email' => 'tnc.akademik@'.DemoData::EMAIL_DOMAIN, 'position' => 'Timbalan Naib Canselor'],
     ];
 
     public function run(): void

@@ -19,7 +19,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             ComponentSeeder::class,
-            Lnpt2019MappingSeeder::class, // crosswalk 2019 rubric -> TERAS + JALUR
             LeadershipSeeder::class, // dummy VC and DVC (random passwords in production)
         ]);
 
@@ -38,5 +37,8 @@ class DatabaseSeeder extends Seeder
             'grade' => null,
             'position' => 'Pentadbir sistem',
         ]);
+
+        // Sample sessions and courses until the real SP3 export is imported.
+        $this->call(AcademicSampleSeeder::class);
     }
 }

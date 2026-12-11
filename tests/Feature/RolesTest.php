@@ -36,6 +36,13 @@ it('sends HR and admins to the panel after login, and everyone else to the dashb
     login($this, User::factory()->create())->assertRedirect(route('dashboard'));
 });
 
+it('sends HR and admins from the staff dashboard to the panel', function () {
+    $this->actingAs(User::factory()->admin()->create())->get(route('dashboard'))->assertRedirect(url('/admin'));
+    $this->actingAs(User::factory()->hr()->create())->get(route('dashboard'))->assertRedirect(url('/admin'));
+
+    $this->actingAs(User::factory()->create())->get(route('dashboard'))->assertOk();
+});
+
 it('still returns to the page the user asked for, unless it is a panel they cannot use', function () {
     $lecturer = User::factory()->create();
     login($this, $lecturer, ['url.intended' => url('/admin/cycles')])->assertRedirect(route('dashboard'));

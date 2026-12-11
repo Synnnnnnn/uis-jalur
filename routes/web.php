@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\ResultSlipController;
-use App\Models\Evaluation;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -16,17 +15,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Home: the user's own LNPT for each cycle.
     Route::livewire('dashboard', 'pages::dashboard')->name('dashboard');
 
-    // "LNPT saya": straight to the user's own LNPT in the newest cycle, or home if none.
-    Route::get('lnpt-saya', function () {
-        $evaluation = Evaluation::query()
-            ->where('user_id', Auth::id())
-            ->join('cycles', 'cycles.id', '=', 'evaluations.cycle_id')
-            ->orderByDesc('cycles.period_start')
-            ->select('evaluations.*')
-            ->first();
-
-        return $evaluation ? redirect()->route('lnpt.fill', $evaluation) : redirect()->route('dashboard');
-    })->name('lnpt.mine');
+    // "LNPT saya": the user's own LNPT in the newest cycle, or a page saying HR hasn't opened it.
+    Route::livewire('lnpt-saya', 'pages::lnpt.mine')->name('lnpt.mine');
 
     // The PYD fills in their LNPT (access checked inside the page).
     Route::livewire('lnpt/{evaluation}', 'pages::lnpt.fill')->name('lnpt.fill');
@@ -40,12 +30,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Evidence files (private disk), served only to people allowed to see the evaluation.
     Route::get('attachments/{attachment}', AttachmentController::class)->name('attachments.download');
-
-    // 2019 -> TERAS + JALUR gap analysis (admins).
-    Route::middleware('can:view-reports')->group(function () {
-        Route::livewire('laporan/jurang-2019', 'pages::reports.gap')->name('reports.gap');
-        Route::livewire('laporan/jurang-2019/{evaluation}', 'pages::reports.gap-detail')->name('reports.gap.detail');
-    });
 });
 
 require __DIR__.'/settings.php';

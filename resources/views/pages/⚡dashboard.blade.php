@@ -24,6 +24,14 @@ new #[Title('Utama')] class extends Component {
     /** How many waiting PYD the dashboard lists; the rest are on Penilaian PYD. */
     public const ACTION_LIMIT = 5;
 
+    /** HR and admins work in the admin panel; this page is for PYD and evaluators. */
+    public function mount(): void
+    {
+        if (Auth::user()->managesLnpt()) {
+            $this->redirect(Auth::user()->homeUrl());
+        }
+    }
+
     #[Computed]
     public function user(): User
     {
@@ -214,7 +222,7 @@ new #[Title('Utama')] class extends Component {
         <flux:card class="p-4!">
             <flux:text size="sm">LNPT saya</flux:text>
             <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span class="text-lg font-semibold text-zinc-800 dark:text-white">{{ $mine?->status->label() ?? 'Belum dibuka' }}</span>
+                <span class="text-lg font-semibold text-zinc-800 dark:text-white">{{ $mine?->status->label() ?? 'Belum dibuka oleh HR' }}</span>
                 @if ($mine?->jalur)
                     <flux:badge size="sm" color="zinc" :title="$mine->jalur->label()">{{ $mine->jalur->value }}</flux:badge>
                 @endif

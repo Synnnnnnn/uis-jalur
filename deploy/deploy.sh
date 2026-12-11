@@ -27,8 +27,11 @@ echo "Deploying ${tag} (currently ${previous:-none})"
 
 set_tag() { sed -i "s/^APP_TAG=.*/APP_TAG=$1/" .env; }
 
+# Pull before touching .env: if the image can't be fetched (bad tag, registry login), the
+# server is left exactly as it was. Compose prefers this variable over the one in .env.
+APP_TAG="${tag}" docker compose pull --quiet app
+
 set_tag "${tag}"
-docker compose pull --quiet app
 
 # --wait: only succeed once the new app container reports healthy (/up answers).
 if ! docker compose up -d --wait --wait-timeout 240 app caddy; then

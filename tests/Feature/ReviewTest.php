@@ -178,7 +178,7 @@ it('keeps a draft private from its evaluators', function () {
 
 it('takes "LNPT saya" to the user\'s own LNPT, or home if they have none', function () {
     $this->actingAs($this->pyd)->get(route('lnpt.mine'))->assertRedirect(route('lnpt.fill', $this->evaluation));
-    $this->actingAs($this->pp1)->get(route('lnpt.mine'))->assertRedirect(route('dashboard'));
+    $this->actingAs($this->pp1)->get(route('lnpt.mine'))->assertOk()->assertSee('LNPT anda belum dibuka');
 });
 
 it('shows the evaluator\'s tasks and the stage periods on the dashboard', function () {
