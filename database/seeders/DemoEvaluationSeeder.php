@@ -170,8 +170,8 @@ class DemoEvaluationSeeder extends Seeder
                     ])->save();
                 }
 
-                $evaluation = $this->opener->open($cycle, $dean, $pp1, $pp2);
-                $rows[] = ['Kosong (isi sendiri)', $dean->name, $dean->staff_no, $pp1?->name, $pp2?->name, $evaluation->status->label(), '—', '—', '—'];
+                $this->opener->open($cycle, $dean, $pp1, $pp2); // the cycle was emptied above, so a new draft
+                $rows[] = ['Kosong (isi sendiri)', $dean->name, $dean->staff_no, $pp1?->name, $pp2?->name, EvaluationStatus::Draft->label(), '—', '—', '—'];
             }
 
             $this->removeOldPlaceholders();
