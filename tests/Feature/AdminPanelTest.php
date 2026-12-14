@@ -16,6 +16,7 @@ use App\Models\Record;
 use App\Models\User;
 use Database\Seeders\ComponentSeeder;
 use Filament\Actions\Testing\TestAction;
+use Filament\Navigation\NavigationManager;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -150,7 +151,7 @@ it('keeps setup links visible and disables them until their prerequisites exist'
     $this->actingAs(User::factory()->admin()->create());
 
     $sidebar = function (): DOMXPath {
-        $this->app->forgetInstance(\Filament\Navigation\NavigationManager::class);
+        $this->app->forgetInstance(NavigationManager::class);
         $response = $this->get('/admin/cycles/create')->assertOk();
         $document = new DOMDocument;
         @$document->loadHTML($response->getContent());

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Cycles\Pages;
 
+use App\Filament\Actions\ImportSetupAction;
 use App\Filament\Resources\Cycles\CycleResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
@@ -14,6 +15,7 @@ class ListCycles extends ListRecords
     {
         return [
             CreateAction::make(),
+            ImportSetupAction::make(),
         ];
     }
 }
