@@ -39,6 +39,7 @@ class AdminPanelProvider extends PanelProvider
             ->topbar(false)
             // A border and soft shadow on the sidebar's edge (see resources/views/filament/styles.blade.php).
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.styles'))
+            ->renderHook(PanelsRenderHook::PAGE_START, fn () => app()->isLocal() ? view('filament.admin-mode') : '')
             // HR and admins land here after login; this takes them to the lecturer-side pages.
             ->userMenuItems([
                 Action::make('lnpt')

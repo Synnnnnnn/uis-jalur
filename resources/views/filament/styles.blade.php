@@ -31,4 +31,41 @@
         opacity: 0.55;
         pointer-events: none;
     }
+    .uis-admin-modes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+
+    .uis-demo-stages {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: 1rem;
+    }
+
+    .uis-demo-stage {
+        display: grid;
+        gap: .35rem;
+        padding: 1rem;
+        border: 1px solid var(--gray-300);
+        border-radius: .75rem;
+    }
+
+    .dark .uis-demo-stage {
+        border-color: var(--gray-700);
+    }
+
+    .uis-demo-stage strong {
+        font-size: 1.75rem;
+        color: var(--primary-600);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .dark .uis-demo-stage strong {
+        color: var(--primary-400);
+    }
+
+    .uis-demo-control {
+        margin-top: 1rem;
+    }
 </style>

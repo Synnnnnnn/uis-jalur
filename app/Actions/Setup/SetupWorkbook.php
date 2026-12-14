@@ -452,7 +452,13 @@ class SetupWorkbook
             };
         }
 
-        return Cycle::firstOrCreate($data, [
+        $existing = Cycle::where('title', $data['title'])
+            ->whereDate('period_start', $data['period_start'])
+            ->whereDate('period_end', $data['period_end'])
+            ->first();
+
+        return $existing ?? Cycle::create([
+            ...$data,
             ...array_diff_key($optional, $settings),
             'scheme' => $optional['scheme'] ?? 'teras_jalur_2026',
             'status' => $optional['status'] ?? CycleStatus::Draft,
