@@ -2,10 +2,10 @@
     <div
         aria-hidden="true"
         class="pointer-events-none fixed inset-0 z-50"
+        data-endpoint="{{ route('simulation.cursors', request()->route()->getName(), absolute: false) }}"
         x-data="{
             cursors: [],
             timer: null,
-            endpoint: @js(route('simulation.cursors', request()->route()->getName())),
             init() {
                 this.refresh();
                 this.timer = setInterval(() => this.refresh(), 5000);
@@ -16,7 +16,7 @@
             async refresh() {
                 if (document.hidden) return;
                 try {
-                    const response = await fetch(this.endpoint, { cache: 'no-store' });
+                    const response = await fetch(this.$el.dataset.endpoint, { cache: 'no-store' });
                     this.cursors = response.ok ? await response.json() : [];
                 } catch {
                     this.cursors = [];
