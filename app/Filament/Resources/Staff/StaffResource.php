@@ -2,11 +2,13 @@
 
 namespace App\Filament\Resources\Staff;
 
+use App\Filament\Navigation\SetupNavigation;
 use App\Filament\Resources\Staff\Pages\CreateStaff;
 use App\Filament\Resources\Staff\Pages\EditStaff;
 use App\Filament\Resources\Staff\Pages\ListStaff;
 use App\Filament\Resources\Staff\Schemas\StaffForm;
 use App\Filament\Resources\Staff\Tables\StaffTable;
+use App\Models\Department;
 use App\Models\User;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -35,6 +37,20 @@ class StaffResource extends Resource
     protected static ?string $pluralModelLabel = 'kakitangan';
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function canCreate(): bool
+    {
+        return parent::canCreate() && Department::query()->exists();
+    }
+
+    public static function getNavigationItems(): array
+    {
+        $items = parent::getNavigationItems();
+
+        return Department::query()->exists()
+            ? $items
+            : SetupNavigation::disable($items, 'Tambah jabatan terlebih dahulu.');
+    }
 
     public static function form(Schema $schema): Schema
     {

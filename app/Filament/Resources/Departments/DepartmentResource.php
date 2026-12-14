@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Departments;
 
+use App\Filament\Navigation\SetupNavigation;
 use App\Filament\Resources\Departments\Pages\ManageDepartments;
 use App\Models\Department;
+use App\Models\Faculty;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -34,6 +36,20 @@ class DepartmentResource extends Resource
     protected static ?string $pluralModelLabel = 'jabatan';
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function canCreate(): bool
+    {
+        return parent::canCreate() && Faculty::query()->exists();
+    }
+
+    public static function getNavigationItems(): array
+    {
+        $items = parent::getNavigationItems();
+
+        return Faculty::query()->exists()
+            ? $items
+            : SetupNavigation::disable($items, 'Tambah fakulti terlebih dahulu.');
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -72,7 +88,8 @@ class DepartmentResource extends Resource
             ])
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(), // staff in it just lose their department (nullOnDelete)
+                DeleteAction::make()
+                    ->after(fn (ManageDepartments $livewire) => $livewire->dispatch('refresh-sidebar')), // staff keep their records
             ]);
     }
 

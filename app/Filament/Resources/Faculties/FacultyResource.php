@@ -60,7 +60,8 @@ class FacultyResource extends Resource
                 EditAction::make(),
                 // A faculty that still has departments or staff can't be deleted.
                 DeleteAction::make()
-                    ->hidden(fn (Faculty $record): bool => $record->departments()->exists() || $record->staff()->exists()),
+                    ->hidden(fn (Faculty $record): bool => $record->departments()->exists() || $record->staff()->exists())
+                    ->after(fn (ManageFaculties $livewire) => $livewire->dispatch('refresh-sidebar')),
             ]);
     }
 

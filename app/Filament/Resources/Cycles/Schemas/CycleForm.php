@@ -86,18 +86,24 @@ class CycleForm
                         ->helperText('Keputusan tidak boleh diterbitkan selagi belum disahkan.'),
                     self::setting(Select::make('settings.min_policy'))
                         ->label('Aktiviti JALUR di bawah minimum')
+                        ->native(false)
+                        ->selectablePlaceholder(false)
                         ->options([
-                            'warn' => 'Amaran sahaja (markah tidak dikurangkan)',
-                            'factor' => 'Kurangkan markah mengikut bilangan sah / minimum',
+                            'warn' => 'Amaran sahaja',
+                            'factor' => 'Kurangkan markah',
                         ])
-                        ->required(),
+                        ->required()
+                        ->helperText('Amaran mengekalkan markah. Pengurangan menggunakan nisbah bilangan sah kepada minimum.'),
                     self::setting(Select::make('settings.index_policy'))
                         ->label('J2-B2 syarat indeksasi')
+                        ->native(false)
+                        ->selectablePlaceholder(false)
                         ->options([
-                            'count' => 'Nisbah bilangan (formula asal)',
-                            'category' => 'Had kategori, lebihan Scopus/WoS/ERA dikira ×2',
+                            'count' => 'Nisbah bilangan',
+                            'category' => 'Had kategori',
                         ])
-                        ->required(),
+                        ->required()
+                        ->helperText('Nisbah bilangan menggunakan formula asal. Had kategori mengira lebihan Scopus/WoS/ERA ×2.'),
                     self::setting(Toggle::make('settings.bonus_enabled'))
                         ->label('Aktifkan bonus')
                         ->helperText('Tiada rubrik bonus rasmi yang lengkap. Jika dimatikan, cadangan bonus penilai tidak dikira.'),
