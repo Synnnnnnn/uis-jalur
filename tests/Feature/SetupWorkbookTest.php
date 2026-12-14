@@ -4,6 +4,7 @@ use App\Actions\Setup\SetupWorkbook;
 use App\Enums\CycleStatus;
 use App\Enums\Role;
 use App\Filament\Resources\Cycles\Pages\CreateCycle;
+use App\Filament\Resources\Faculties\Pages\ManageFaculties;
 use App\Models\AcademicSession;
 use App\Models\Course;
 use App\Models\Cycle;
@@ -14,6 +15,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 use OpenSpout\Common\Entity\Cell;
+use OpenSpout\Common\Entity\Cell\StringCell;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Common\Entity\Style\Style;
 use OpenSpout\Reader\XLSX\Reader;
@@ -135,6 +137,53 @@ it('downloads the setup workbook template with a guide and all six data sheets',
         }
 
         expect($sheets)->toBe(['Panduan', 'Fakulti', 'Jabatan', 'Sesi Akademik', 'Kursus', 'Kakitangan', 'Kitaran']);
+    } finally {
+        $reader->close();
+        unlink($path);
+    }
+});
+
+it('offers Excel actions on every setup page to administrators only', function () {
+    $this->actingAs(User::factory()->admin()->create());
+
+    foreach (['academic-sessions', 'courses', 'faculties', 'departments', 'staff'] as $page) {
+        $this->get('/admin/'.$page)->assertOk()->assertSee('Import Excel')->assertSee('Export Excel');
+    }
+
+    $this->actingAs(User::factory()->hr()->create());
+    $this->get('/admin/faculties')->assertOk()->assertDontSee('importSetupWorkbook')->assertDontSee('exportSetupWorkbook');
+});
+
+it('exports a scoped Excel download with formula-like text written as literal text', function () {
+    $this->actingAs(User::factory()->admin()->create());
+    Faculty::create(['code' => 'F01', 'name' => '=1+2']);
+
+    Livewire::test(ManageFaculties::class)
+        ->callAction('exportSetupWorkbook')
+        ->assertFileDownloaded('Fakulti.xlsx');
+
+    $path = tempnam(sys_get_temp_dir(), 'uis-export-');
+    $reader = new Reader;
+
+    try {
+        app(SetupWorkbook::class)->writeExport($path, 'Fakulti');
+        $reader->open($path);
+        $names = [];
+
+        foreach ($reader->getSheetIterator() as $sheet) {
+            $names[] = $sheet->getName();
+            if ($sheet->getName() === 'Fakulti') {
+                foreach ($sheet->getRowIterator() as $line => $row) {
+                    if ($line === 2) {
+                        $cell = $row->getCells()[1];
+                        expect($cell)->toBeInstanceOf(StringCell::class)
+                            ->and($cell->getValue())->toBe('=1+2');
+                    }
+                }
+            }
+        }
+
+        expect($names)->toBe(['Panduan', 'Fakulti']);
     } finally {
         $reader->close();
         unlink($path);

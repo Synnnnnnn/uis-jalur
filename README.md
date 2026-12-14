@@ -32,7 +32,8 @@ Open the [local login page](http://localhost:8000/login). For a fresh database, 
 
 - The admin home first opens Kitaran setup when there is no cycle.
 - Add Fakulti before Jabatan, Jabatan before Kakitangan, and Sesi Akademik before Kursus. Blocked menu items are visible with their prerequisite.
-- From Kitaran, an administrator can choose **Import data Excel** and download the .xlsx template. Leave unneeded tabs empty. Use the template headings and enter dates as Excel dates or YYYY-MM-DD. The workbook adds Faculties, Departments, Academic Sessions, Courses, Staff, and draft Cycles. Existing records are preserved. A workbook with a row error is rolled back.
+- Fakulti, Jabatan, Sesi Akademik, Kursus and Kakitangan each have administrator-only **Import Excel** and **Export Excel** actions. Kitaran offers the combined workbook. Download the template and use the Panduan worksheet to find the fields. Use Excel dates or YYYY-MM-DD. Imports add records, preserve existing data and roll back when a row is invalid.
+- On a local instance, use **Live** for the regular admin panel and **Demo** to see 300 simulated users move through the application. Demo runs in the browser without sending simulated traffic.
 - The login footer links to Terms and Privacy. These drafts need UIS review before publication.
 
 ## Tests and deployment

@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import laravel from 'laravel-vite-plugin';
-import { google } from 'laravel-vite-plugin/fonts';
+import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
@@ -13,8 +13,8 @@ export default defineConfig({
             ],
             refresh: true,
             fonts: [
-                google('Instrument Sans', {
-                    weights: ['400..600'],
+                bunny('Instrument Sans', {
+                    weights: [400, 500, 600],
                 }),
             ],
         }),
