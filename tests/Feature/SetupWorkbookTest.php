@@ -139,7 +139,8 @@ it('downloads the setup workbook template with a guide and all six data sheets',
         expect($sheets)->toBe(['Panduan', 'Fakulti', 'Jabatan', 'Sesi Akademik', 'Kursus', 'Kakitangan', 'Kitaran']);
     } finally {
         $reader->close();
-        unlink($path);
+        unset($sheet, $row, $reader);
+        @unlink($path);
     }
 });
 
@@ -186,6 +187,7 @@ it('exports a scoped Excel download with formula-like text written as literal te
         expect($names)->toBe(['Panduan', 'Fakulti']);
     } finally {
         $reader->close();
-        unlink($path);
+        unset($sheet, $row, $reader);
+        @unlink($path);
     }
 });
