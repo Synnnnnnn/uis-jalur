@@ -33,7 +33,7 @@
             },
         }"
     >
-        <span class="fixed bottom-3 start-3 rounded-md bg-emerald-950 px-2 py-1 text-xs text-white">Simulasi</span>
+        <span x-show="cursors.length" class="fixed bottom-3 start-3 rounded-md bg-emerald-950 px-2 py-1 text-xs text-white">Simulasi</span>
 
         <template x-for="cursor in cursors" :key="cursor.id">
             <div class="absolute motion-safe:transition-all motion-safe:duration-700" :style="location(cursor)">
