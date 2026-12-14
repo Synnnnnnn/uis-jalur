@@ -74,7 +74,7 @@ it('shows only synthetic cursors for the current screen and keeps a synthetic ac
     $this->get('/login')->assertOk()->assertSee('/simulation/cursors/login');
     $this->actingAs($admin);
 
-    Livewire::test(Demo::class)->callAction('toggleData');
+    Livewire::test(Demo::class)->callAction('toggleDemoData');
 
     $this->getJson('/simulation/cursors/login')->assertExactJson([]);
     expect(User::count())->toBe(1);

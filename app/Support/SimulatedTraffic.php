@@ -113,7 +113,7 @@ class SimulatedTraffic
         return $this->frameAt($this->state());
     }
 
-    /** @return array{events: list<Event&array{time: int}>, older: bool} */
+    /** @return array{events: list<array{id: int, name: string, screen: string, page: string, action: string, target: string|null, x: int, y: int, time: int}>, older: bool} */
     public function log(int $offset = 0): array
     {
         $state = $this->state();
