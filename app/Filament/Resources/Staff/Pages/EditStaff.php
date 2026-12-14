@@ -18,14 +18,14 @@ class EditStaff extends EditRecord
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
         $selectedRole = $data['role'] ?? null;
+        $role = $selectedRole instanceof Role ? $selectedRole : (is_string($selectedRole) ? Role::tryFrom($selectedRole) : null);
         unset($data['role']);
 
-        if (! $record instanceof User || ! auth()->user()?->isAdmin() || $record->is(auth()->user()) || ! is_string($selectedRole)) {
+        if (! $record instanceof User || ! auth()->user()?->isAdmin() || $record->is(auth()->user()) || $role === null) {
             return parent::handleRecordUpdate($record, $data);
         }
 
         $previous = $record->role;
-        $role = Role::from($selectedRole);
 
         return DB::transaction(function () use ($record, $data, $previous, $role): Model {
             $record->role = $role;
