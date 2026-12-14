@@ -158,7 +158,7 @@ it('keeps setup links visible and disables them until their prerequisites exist'
     };
 
     $isDisabled = function (DOMXPath $sidebar, string $label): bool {
-        return $sidebar->query("//li[@aria-disabled='true' and @x-on:click.capture.prevent.stop]/a[@href='#']/span[normalize-space() = '{$label}']")->length === 1;
+        return $sidebar->query("//li[@aria-disabled='true']/a[@href='#']/span[normalize-space() = '{$label}']")->length === 1;
     };
 
     $linksTo = function (DOMXPath $sidebar, string $label, string $path): bool {

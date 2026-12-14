@@ -30,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             // No ->login(): the panel has no login page of its own. Guests are sent to the
             // starter kit's /login (one login for everyone) and come back here afterwards.
-            ->brandName('e-LNPT UIS')
+            ->brandName('UIS Jalur')
             // Same structure as the staff (Flux) side: logo and name at the top of the sidebar,
             // search under it, the user menu at the bottom of the sidebar, and no top bar.
             ->brandLogo(fn () => view('filament.brand'))
