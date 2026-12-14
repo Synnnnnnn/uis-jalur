@@ -1,67 +1,56 @@
 <x-filament-panels::page>
-    <div
-        x-data="{
-            users: Array.from({ length: 300 }, (_, index) => index % 4),
-            timer: null,
-            tick: 0,
-            labels: ['PYD mengisi LNPT', 'PP1 menilai', 'PP2 menilai', 'Semak keputusan'],
-            init() {
-                this.start();
-            },
-            start() {
-                if (this.timer !== null) return;
+    @php
+        $traffic = app(\App\Support\SimulatedTraffic::class);
+        $activity = $traffic->activity();
+        $log = $traffic->log($this->logOffset);
+    @endphp
 
-                this.timer = setInterval(() => {
-                    const start = (this.tick * 17) % this.users.length;
-
-                    for (let offset = 0; offset < 13; offset++) {
-                        const index = (start + offset) % this.users.length;
-                        this.users[index] = (this.users[index] + 1) % this.labels.length;
-                    }
-
-                    this.tick++;
-                }, 1800);
-            },
-            pause() {
-                clearInterval(this.timer);
-                this.timer = null;
-            },
-            destroy() {
-                this.pause();
-            },
-            total(stage) {
-                return this.users.filter(value => value === stage).length;
-            },
-        }"
-        class="uis-demo"
-    >
-        <x-filament::section>
-            <x-slot name="heading">
-                300 pengguna simulasi aktif
-            </x-slot>
-            <x-slot name="description">
-                Pengguna maya bergerak antara pengisian, penilaian dan semakan keputusan. Angka ini ialah hasil simulasi.
-            </x-slot>
-
+    <div @if ($this->logOffset === 0 && $activity['active'] > 0) wire:poll.5s @endif>
+        <x-filament::section heading="Data dan aktiviti simulasi">
             <div class="uis-demo-stages">
-                <template x-for="(label, stage) in labels" :key="stage">
-                    <div class="uis-demo-stage">
-                        <span x-text="label"></span>
-                        <strong x-text="total(stage)"></strong>
-                    </div>
-                </template>
+                <div class="uis-demo-stage">
+                    <span>Profil demo berdaftar</span>
+                    <strong>{{ \App\Support\SimulatedTraffic::PROFILES }}</strong>
+                </div>
+                <div class="uis-demo-stage">
+                    <span>Pengguna demo aktif</span>
+                    <strong>{{ $activity['active'] }}</strong>
+                </div>
             </div>
 
-            <div class="uis-demo-control">
-                <x-filament::button
-                    type="button"
-                    color="gray"
-                    x-on:click="timer === null ? start() : pause()"
-                    x-text="timer === null ? 'Sambung simulasi' : 'Jeda simulasi'"
-                >
-                    Jeda simulasi
-                </x-filament::button>
+            <p class="uis-demo-control">
+                Kursor rekaan dipaparkan pada halaman pengguna yang sedang anda lihat. Buka halaman log masuk dalam tetingkap berasingan untuk melihatnya.
+            </p>
+
+            <div class="uis-sim-log">
+                @if ($log['events'] !== [])
+                    <table>
+                        <caption>Log aktiviti demo</caption>
+                        <thead>
+                            <tr><th scope="col">Masa</th><th scope="col">Nama</th><th scope="col">Halaman</th><th scope="col">Tindakan</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($log['events'] as $event)
+                                <tr>
+                                    <td>{{ date('H:i:s', $event['time']) }}</td>
+                                    <td>{{ $event['name'] }}</td>
+                                    <td>{{ $event['page'] }}</td>
+                                    <td>{{ $event['action'] }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @else
+                    <p>Aktifkan data demo untuk memulakan log.</p>
+                @endif
             </div>
+
+            @if ($log['older'] || $this->logOffset > 0)
+                <div class="uis-demo-control">
+                    <x-filament::button color="gray" wire:click="viewLatest" :disabled="$this->logOffset === 0">Terkini</x-filament::button>
+                    <x-filament::button color="gray" wire:click="viewOlder" :disabled="! $log['older']">Aktiviti terdahulu</x-filament::button>
+                </div>
+            @endif
         </x-filament::section>
     </div>
 </x-filament-panels::page>

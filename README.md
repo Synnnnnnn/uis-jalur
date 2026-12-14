@@ -33,7 +33,7 @@ Open the [local login page](http://localhost:8000/login). For a fresh database, 
 - The admin home first opens Kitaran setup when there is no cycle.
 - Add Fakulti before Jabatan, Jabatan before Kakitangan, and Sesi Akademik before Kursus. Blocked menu items are visible with their prerequisite.
 - Fakulti, Jabatan, Sesi Akademik, Kursus and Kakitangan each have administrator-only **Import Excel** and **Export Excel** actions. Kitaran offers the combined workbook. Download the template and use the Panduan worksheet to find the fields. Use Excel dates or YYYY-MM-DD. Imports add records, preserve existing data and roll back when a row is invalid.
-- On a local instance, use **Live** for the regular admin panel and **Demo** to see 300 simulated users move through the application. Demo runs in the browser without sending simulated traffic.
+- On a local instance, administrators can open **Simulate** to enable 300 fictional profiles, turn on page-specific cursor overlays, and view a paged activity log. A small subset is active at a time. The simulator animates cursors without submitting forms or recording real input.
 - The login footer links to Terms and Privacy. These drafts need UIS review before publication.
 
 ## Tests and deployment

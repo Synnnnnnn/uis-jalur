@@ -79,6 +79,7 @@
             </flux:toast.group>
         @endpersist
 
+        @include('partials.simulation-cursors')
         @fluxScripts
     </body>
 </html>

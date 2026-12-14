@@ -31,12 +31,6 @@
         opacity: 0.55;
         pointer-events: none;
     }
-    .uis-admin-modes {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .5rem;
-    }
-
     .uis-demo-stages {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
@@ -67,5 +61,31 @@
 
     .uis-demo-control {
         margin-top: 1rem;
+    }
+    .uis-sim-log {
+        margin-top: 1.5rem;
+        overflow-x: auto;
+    }
+
+    .uis-sim-log table {
+        width: 100%;
+        text-align: start;
+        border-collapse: collapse;
+    }
+
+    .uis-sim-log caption {
+        margin-bottom: .5rem;
+        font-weight: 600;
+        text-align: start;
+    }
+
+    .uis-sim-log :is(th, td) {
+        padding: .55rem .5rem;
+        border-bottom: 1px solid var(--gray-300);
+        text-align: start;
+    }
+
+    .dark .uis-sim-log :is(th, td) {
+        border-bottom-color: var(--gray-700);
     }
 </style>

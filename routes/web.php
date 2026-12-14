@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\ResultSlipController;
+use App\Support\SimulatedTraffic;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -10,6 +11,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', fn () => Auth::check()
     ? redirect(Auth::user()->homeUrl())
     : redirect()->route('login'))->name('home');
+
+Route::get('/simulation/cursors/{screen}', function (string $screen, SimulatedTraffic $traffic) {
+    abort_unless(app()->isLocal(), 404);
+
+    return response()->json($traffic->cursors($screen), 200, ['Cache-Control' => 'no-store']);
+})->where('screen', '[a-z.]+')->name('simulation.cursors');
 
 Route::view('/terms', 'legal.terms')->name('terms');
 Route::view('/privacy', 'legal.privacy')->name('privacy');
@@ -25,6 +32,7 @@ Route::get('/robots.txt', function () {
         'Disallow: /lnpt',
         'Disallow: /penilaian',
         'Disallow: /settings',
+        'Disallow: /simulation',
         'Disallow: /reset-password',
         '',
         'Sitemap: '.$sitemap,
