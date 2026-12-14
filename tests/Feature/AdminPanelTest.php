@@ -8,8 +8,10 @@ use App\Enums\Jalur;
 use App\Filament\Resources\Evaluations\Pages\CreateEvaluation;
 use App\Filament\Resources\Evaluations\Pages\ListEvaluations;
 use App\Filament\Resources\Staff\Pages\ListStaff;
+use App\Models\AcademicSession;
 use App\Models\Cycle;
 use App\Models\Evaluation;
+use App\Models\Faculty;
 use App\Models\Record;
 use App\Models\User;
 use Database\Seeders\ComponentSeeder;
@@ -141,6 +143,60 @@ it('lets HR set the jalur for several drafts at once, and labels it J1–J4', fu
         ->and((float) $draft->fresh()->teaching_target)->toBe(32.0)
         ->and($submitted->fresh()->jalur)->toBeNull()                       // already submitted: left alone
         ->and(Jalur::J3->getLabel())->toBe('J3 · Kepimpinan & Pengurusan');
+});
+
+it('keeps setup links visible and disables them until their prerequisites exist', function () {
+    $this->cycle->delete();
+    $this->actingAs(User::factory()->admin()->create());
+
+    $sidebar = function (): DOMXPath {
+        $response = $this->get('/admin/cycles/create')->assertOk();
+        $document = new DOMDocument;
+        @$document->loadHTML($response->getContent());
+
+        return new DOMXPath($document);
+    };
+
+    $isDisabled = function (DOMXPath $sidebar, string $label): bool {
+        return $sidebar->query("//li[@aria-disabled='true' and @x-on:click.capture.prevent.stop]/a[@href='#']/span[normalize-space() = '{$label}']")->length === 1;
+    };
+
+    $linksTo = function (DOMXPath $sidebar, string $label, string $path): bool {
+        return $sidebar->query("//li[not(@aria-disabled)]/a[@href='".url($path)."']/span[normalize-space() = '{$label}']")->length === 1;
+    };
+
+    $initial = $sidebar();
+    expect($isDisabled($initial, 'Dashboard'))->toBeTrue()
+        ->and($isDisabled($initial, 'Jabatan'))->toBeTrue()
+        ->and($isDisabled($initial, 'Kakitangan'))->toBeTrue()
+        ->and($isDisabled($initial, 'Kursus'))->toBeTrue()
+        ->and($linksTo($initial, 'Fakulti', '/admin/faculties'))->toBeTrue()
+        ->and($linksTo($initial, 'Sesi Akademik', '/admin/academic-sessions'))->toBeTrue();
+
+    $this->get('/admin/staff/create')->assertForbidden();
+    $faculty = Faculty::create(['code' => 'TEST', 'name' => 'Fakulti Ujian']);
+
+    $withFaculty = $sidebar();
+    expect($linksTo($withFaculty, 'Jabatan', '/admin/departments'))->toBeTrue()
+        ->and($isDisabled($withFaculty, 'Kakitangan'))->toBeTrue()
+        ->and($isDisabled($withFaculty, 'Kursus'))->toBeTrue();
+
+    $faculty->departments()->create(['code' => 'TEST', 'name' => 'Jabatan Ujian']);
+    AcademicSession::create([
+        'code' => '261',
+        'programme_type' => '',
+        'start_date' => '2026-01-01',
+        'end_date' => '2026-05-31',
+    ]);
+
+    $this->cycle->replicate()->save();
+    $complete = $sidebar();
+    expect($linksTo($complete, 'Dashboard', '/admin'))->toBeTrue()
+        ->and($linksTo($complete, 'Kakitangan', '/admin/staff'))->toBeTrue()
+        ->and($linksTo($complete, 'Kursus', '/admin/courses'))->toBeTrue();
+
+    $this->get('/admin')->assertOk();
+    $this->get('/admin/staff/create')->assertOk();
 });
 
 it('shows the admin panel with the user menu in the sidebar and the cycle stats', function () {

@@ -80,7 +80,7 @@ class AcademicSessionResource extends Resource
             ])
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
+                DeleteAction::make()->after(fn (ManageAcademicSessions $livewire) => $livewire->dispatch('refresh-sidebar')),
             ]);
     }
 

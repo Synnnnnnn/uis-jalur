@@ -13,9 +13,14 @@ class SetupNavigation
     public static function disable(array $items, string $reason): array
     {
         foreach ($items as $item) {
-            $item->url(null)
-                ->activeWhen(null)
-                ->extraAttributes(['aria-disabled' => 'true', 'title' => $reason], merge: true);
+            // Filament drops navigation items without a URL, even when they are visible.
+            $item->url('#')
+                ->activeWhen(fn (): bool => false)
+                ->extraAttributes([
+                    'aria-disabled' => 'true',
+                    'title' => $reason,
+                    'x-on:click.capture.prevent.stop' => 'null',
+                ], merge: true);
         }
 
         return $items;

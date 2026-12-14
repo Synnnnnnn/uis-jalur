@@ -13,7 +13,7 @@ class ManageAcademicSessions extends ManageRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()->after(fn (ManageRecords $livewire) => $livewire->dispatch('refresh-sidebar')),
         ];
     }
 }

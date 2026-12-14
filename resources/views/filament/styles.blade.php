@@ -16,8 +16,12 @@
             box-shadow: 4px 0 20px -6px rgb(0 0 0 / 0.6);
         }
     }
-    .fi-sidebar-item[aria-disabled="true"] .fi-sidebar-item-btn {
+    .fi-sidebar-item[aria-disabled="true"] {
         cursor: not-allowed;
+    }
+
+    .fi-sidebar-item[aria-disabled="true"] .fi-sidebar-item-btn {
         opacity: 0.55;
+        pointer-events: none;
     }
 </style>

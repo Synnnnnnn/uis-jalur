@@ -19,8 +19,11 @@ function login(TestCase $test, User $user, array $session = [])
 }
 
 it('lets HR and admins into the panel, and keeps staff and inactive accounts out', function () {
-    $this->actingAs(User::factory()->hr()->create())->get('/admin')->assertOk();
-    $this->actingAs(User::factory()->admin()->create())->get('/admin')->assertOk();
+    $this->actingAs(User::factory()->hr()->create())->get('/admin')->assertRedirect('/admin/cycles/create');
+    $this->get('/admin/cycles/create')->assertOk();
+
+    $this->actingAs(User::factory()->admin()->create())->get('/admin')->assertRedirect('/admin/cycles/create');
+    $this->get('/admin/cycles/create')->assertOk();
 
     $this->actingAs(User::factory()->create())->get('/admin')->assertForbidden();
     $this->actingAs(User::factory()->hr()->create(['is_active' => false]))->get('/admin')->assertForbidden();
