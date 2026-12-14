@@ -10,6 +10,34 @@
 
         <x-passkey-verify />
 
+        @php($demoAccounts = \App\Support\DemoDataset::active() ? \App\Support\DemoGenerator::availableAccounts() : [])
+
+        @if ($demoAccounts !== [])
+            {{-- Demo mode (local only): pick a role to fill in its sample account. --}}
+            <div class="flex flex-col gap-2 rounded-lg border border-dashed border-emerald-600/50 p-3" data-test="demo-accounts">
+                <flux:text size="sm" class="font-medium">Mod demo: log masuk sebagai</flux:text>
+                <div class="flex flex-wrap gap-2">
+                    @foreach ($demoAccounts as $role => [$label, $email])
+                        <flux:button
+                            size="sm"
+                            type="button"
+                            data-demo-email="{{ $email }}"
+                            x-data
+                            x-on:click="
+                                const form = $el.closest('[data-test=demo-accounts]').parentElement.querySelector('form');
+                                for (const [name, value] of [['email', $el.dataset.demoEmail], ['password', 'password']]) {
+                                    const input = form.querySelector(`input[name=${name}]`);
+                                    input.value = value;
+                                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                                }
+                                form.querySelector('[data-test=login-button]').focus();
+                            "
+                        >{{ $label }}</flux:button>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
         <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
             @csrf
 

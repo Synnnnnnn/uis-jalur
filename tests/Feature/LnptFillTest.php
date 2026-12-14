@@ -185,7 +185,7 @@ it('shows one section at a time and moves between them', function () {
 });
 
 it('has no public registration', function () {
-    $this->get('/register')->assertNotFound();
+    $this->get('/register')->assertRedirect(route('home'));
 });
 
 it('sends guests who open the admin panel to the single login page', function () {

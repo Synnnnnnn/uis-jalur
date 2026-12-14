@@ -57,11 +57,6 @@
                 <div class="flex flex-1 items-center justify-center px-6 py-12 sm:px-12">
                     <div class="flex w-full max-w-sm flex-col gap-6">
                         {{ $slot }}
-
-                        <nav aria-label="Maklumat undang-undang" class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-zinc-600 dark:text-zinc-400">
-                            <a href="{{ route('terms') }}" class="hover:underline">Terma dan Syarat</a>
-                            <a href="{{ route('privacy') }}" class="hover:underline">Dasar Privasi</a>
-                        </nav>
                     </div>
                 </div>
             </main>

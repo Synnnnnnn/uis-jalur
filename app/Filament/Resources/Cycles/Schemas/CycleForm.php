@@ -10,9 +10,11 @@ use Filament\Forms\Components\Field;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Icon;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class CycleForm
 {
@@ -45,17 +47,18 @@ class CycleForm
                     self::date(DatePicker::make('period_end'))
                         ->label('Tempoh pencapaian tamat')
                         ->required()
-                        ->afterOrEqual('period_start'),
+                        ->afterOrEqual('period_start')
+                        ->validationMessages(['after_or_equal' => 'Tarikh tamat tidak boleh sebelum tarikh mula atau 1/1/2026.']),
                     Select::make('status')
                         ->label('Status')
                         ->options(CycleStatus::class)
                         ->default(CycleStatus::Draft)
                         ->required()
-                        ->helperText('PYD, PP1 dan PP2 hanya boleh mengisi atau menilai apabila kitaran Dibuka dan dalam tempoh masing-masing.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'PYD, PP1 dan PP2 hanya boleh mengisi atau menilai apabila kitaran Dibuka dan dalam tempoh masing-masing.'),
                 ]),
 
             Section::make('Tempoh pengisian dan penilaian')
-                ->description('Setiap peringkat boleh bertindak dari awal tarikh dibuka hingga akhir tarikh ditutup (waktu Malaysia). Kosongkan tarikh jika tiada had. Untuk menutup awal, tukar tarikh ditutup; untuk menghentikan semua peringkat, tukar status kitaran kepada Ditutup. Tempoh boleh bertindih; bagi setiap PYD, PP2 tetap menunggu PP1 menghantar.')
+                ->afterHeader([self::tip('Setiap peringkat boleh bertindak dari awal tarikh dibuka hingga akhir tarikh ditutup (waktu Malaysia). Kosongkan tarikh jika tiada had. Untuk menutup awal, tukar tarikh ditutup; untuk menghentikan semua peringkat, tukar status kitaran kepada Ditutup. Tempoh boleh bertindih; bagi setiap PYD, PP2 tetap menunggu PP1 menghantar. Tarikh tidak boleh sebelum 2026.')])
                 ->columns(3)
                 ->schema([
                     // Grid fills row by row: opening dates, then closing dates. Whole days:
@@ -69,7 +72,7 @@ class CycleForm
                 ]),
 
             Section::make('Dasar pemarkahan')
-                ->description('Andaian prototaip yang belum disahkan secara rasmi oleh UIS. Tidak boleh diubah selepas sebarang keputusan diterbitkan.')
+                ->afterHeader([self::tip('Andaian prototaip yang belum disahkan secara rasmi oleh UIS. Tidak boleh diubah selepas sebarang keputusan diterbitkan.')])
                 ->columns(2)
                 ->disabled(fn (?Cycle $record): bool => (bool) $record?->evaluations()->where('status', EvaluationStatus::Published)->exists())
                 ->schema([
@@ -80,10 +83,10 @@ class CycleForm
                         ->maxValue(100)
                         ->suffix('%')
                         ->required()
-                        ->helperText(fn (Get $get): string => 'PP2: '.(100 - (int) $get('settings.pp1_weight')).'%. Markah akhir setiap komponen = PP1 × wajaran + PP2 × baki. Dokumen rasmi belum menetapkan nisbah; lalai 50:50.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, fn (Get $get): string => 'PP2: '.(100 - (int) $get('settings.pp1_weight')).'%. Markah akhir setiap komponen = PP1 × wajaran + PP2 × baki. Dokumen rasmi belum menetapkan nisbah; lalai 50:50.'),
                     self::setting(Toggle::make('settings.combine_confirmed'))
                         ->label('Wajaran PP1/PP2 disahkan')
-                        ->helperText('Keputusan tidak boleh diterbitkan selagi belum disahkan.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'Keputusan tidak boleh diterbitkan selagi belum disahkan.'),
                     self::setting(Select::make('settings.min_policy'))
                         ->label('Aktiviti JALUR di bawah minimum')
                         ->native(false)
@@ -93,7 +96,7 @@ class CycleForm
                             'factor' => 'Kurangkan markah',
                         ])
                         ->required()
-                        ->helperText('Amaran mengekalkan markah. Pengurangan menggunakan nisbah bilangan sah kepada minimum.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'Amaran mengekalkan markah. Pengurangan menggunakan nisbah bilangan sah kepada minimum.'),
                     self::setting(Select::make('settings.index_policy'))
                         ->label('J2-B2 syarat indeksasi')
                         ->native(false)
@@ -103,15 +106,21 @@ class CycleForm
                             'category' => 'Had kategori',
                         ])
                         ->required()
-                        ->helperText('Nisbah bilangan menggunakan formula asal. Had kategori mengira lebihan Scopus/WoS/ERA ×2.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'Nisbah bilangan menggunakan formula asal. Had kategori mengira lebihan Scopus/WoS/ERA ×2.'),
                     self::setting(Toggle::make('settings.bonus_enabled'))
                         ->label('Aktifkan bonus')
-                        ->helperText('Tiada rubrik bonus rasmi yang lengkap. Jika dimatikan, cadangan bonus penilai tidak dikira.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'Tiada rubrik bonus rasmi yang lengkap. Jika dimatikan, cadangan bonus penilai tidak dikira.'),
                     self::setting(Toggle::make('settings.rules_confirmed'))
                         ->label('Dasar pemarkahan disahkan')
-                        ->helperText('Mengesahkan dasar di atas untuk kitaran ini. Keputusan tidak boleh diterbitkan selagi belum disahkan.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'Mengesahkan dasar di atas untuk kitaran ini. Keputusan tidak boleh diterbitkan selagi belum disahkan.'),
                 ]),
         ]);
+    }
+
+    /** A "?" icon that explains a section on hover, in place of a long description. */
+    private static function tip(string $text): Icon
+    {
+        return Icon::make(Heroicon::OutlinedQuestionMarkCircle)->tooltip($text)->color('gray');
     }
 
     /**
@@ -130,8 +139,11 @@ class CycleForm
     }
 
     /** Dates only, shown as dd/mm/yyyy whatever the browser's language. */
+    /** Nothing before 2026, when the TERAS + JALUR instrument starts. */
     private static function date(DatePicker $picker): DatePicker
     {
-        return $picker->native(false)->displayFormat('d/m/Y')->closeOnDateSelection();
+        return $picker->native(false)->displayFormat('d/m/Y')->closeOnDateSelection()
+            ->minDate(Cycle::EARLIEST_DATE)
+            ->validationMessages(['after_or_equal' => 'Tarikh tidak boleh sebelum 1/1/2026.']);
     }
 }

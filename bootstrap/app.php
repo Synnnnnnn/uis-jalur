@@ -4,6 +4,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -22,4 +23,17 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // 404: a page that does not exist sends people home (their dashboard, the admin panel or
+        // the login page). Files, JSON and form posts keep a plain 404.
+        $exceptions->render(function (NotFoundHttpException $e, Request $request) {
+            $isPage = $request->isMethod('GET')
+                && ! $request->expectsJson()
+                && ! $request->is('api/*', 'simulation/*', 'livewire*/*')
+                && ! preg_match('/\.[A-Za-z0-9]{1,8}$/', $request->path());
+
+            return $isPage
+                ? redirect()->route('home')->with('status', 'Halaman tidak dijumpai (404).')
+                : null;
+        });
     })->create();

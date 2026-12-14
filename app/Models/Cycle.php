@@ -22,6 +22,9 @@ class Cycle extends Model
      * Per-cycle settings, used when a cycle's own settings don't override them. Same keys and
      * defaults as the Python prototype (defaults() in LNPT_UIS/app.py).
      */
+    /** The TERAS + JALUR instrument starts in 2026: no cycle or PYD/PP1/PP2 date may be earlier. */
+    public const EARLIEST_DATE = '2026-01-01';
+
     public const DEFAULT_SETTINGS = [
         // Final mark = PP1 x pp1_weight% + PP2 x (100 - pp1_weight)%, per component.
         'pp1_weight' => 50,

@@ -10,10 +10,12 @@ use App\Models\Evaluation;
 use App\Models\User;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Icon;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\Rules\Unique;
 
@@ -52,7 +54,7 @@ class EvaluationForm
                         ->label('Gred (untuk kitaran ini)')
                         ->options(Grade::class)
                         ->required()
-                        ->helperText('Disalin daripada rekod kakitangan. Menentukan wajaran setiap komponen.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'Disalin daripada rekod kakitangan. Menentukan wajaran setiap komponen.'),
                     Select::make('position')
                         ->label('Jawatan (untuk kitaran ini)')
                         // Same list as the staff record; an older free-text value is kept selectable.
@@ -66,11 +68,11 @@ class EvaluationForm
 
                             return $options;
                         })
-                        ->helperText('Disalin daripada rekod kakitangan. Dipaparkan pada slip keputusan.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'Disalin daripada rekod kakitangan. Dipaparkan pada slip keputusan.'),
                 ]),
 
             Section::make('Jalur')
-                ->description('Ditetapkan oleh HR mengikut persetujuan awal tahun antara PYD dan PP1 (PPP). PYD tidak boleh menukarnya.')
+                ->afterHeader([Icon::make(Heroicon::OutlinedQuestionMarkCircle)->color('gray')->tooltip('Ditetapkan oleh HR mengikut persetujuan awal tahun antara PYD dan PP1 (PPP). PYD tidak boleh menukarnya.')])
                 ->columns(2)
                 // Like the evaluators: fixed once the PYD has submitted (reopen to PYD to change it).
                 ->disabled(fn (?Evaluation $record): bool => $record !== null && $record->status !== EvaluationStatus::Draft)
@@ -94,7 +96,7 @@ class EvaluationForm
                         ->numeric()
                         ->minValue(fn (Get $get): ?int => self::jalur($get('jalur'))?->teachingTargetRange()['min'])
                         ->maxValue(fn (Get $get): ?int => self::jalur($get('jalur'))?->teachingTargetRange()['max'])
-                        ->helperText(function (Get $get): string {
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, function (Get $get): string {
                             $range = self::jalur($get('jalur'))?->teachingTargetRange();
 
                             return $range ? "Julat bagi jalur ini: {$range['min']}–{$range['max']} jam." : 'Pilih jalur dahulu untuk melihat julat.';
@@ -102,7 +104,7 @@ class EvaluationForm
                 ]),
 
             Section::make('Pegawai penilai')
-                ->description('Ditetapkan oleh HR (pentadbir buat masa ini). Contoh: pensyarah → PP1 Ketua Jabatan, PP2 Dekan.')
+                ->afterHeader([Icon::make(Heroicon::OutlinedQuestionMarkCircle)->color('gray')->tooltip('Ditetapkan oleh HR (pentadbir buat masa ini). Contoh: pensyarah → PP1 Ketua Jabatan, PP2 Dekan.')])
                 ->columns(2)
                 // The prototype rule: evaluators can only change while the evaluation is still a draft.
                 ->disabled(fn (?Evaluation $record): bool => $record !== null && $record->status !== EvaluationStatus::Draft)

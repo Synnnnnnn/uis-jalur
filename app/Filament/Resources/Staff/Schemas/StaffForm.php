@@ -9,10 +9,12 @@ use App\Models\User;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Icon;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\Rule;
 
@@ -29,7 +31,7 @@ class StaffForm
                         ->required()
                         ->maxLength(20)
                         ->unique(ignoreRecord: true)
-                        ->helperText('Tanpa sifar di hadapan, contoh 132 (bukan 0132), supaya sepadan dengan data HR.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'Tanpa sifar di hadapan, contoh 132 (bukan 0132), supaya sepadan dengan data HR.'),
                     TextInput::make('name')
                         ->label('Nama')
                         ->required()
@@ -47,11 +49,11 @@ class StaffForm
                         ->minLength(8)
                         ->required(fn (string $operation): bool => $operation === 'create')
                         ->dehydrated(fn (?string $state): bool => filled($state))
-                        ->helperText(fn (string $operation): ?string => $operation === 'edit' ? 'Biarkan kosong untuk mengekalkan kata laluan semasa.' : null),
+                        ->hintIcon(fn (string $operation) => $operation === 'edit' ? Heroicon::OutlinedQuestionMarkCircle : null, 'Biarkan kosong untuk mengekalkan kata laluan semasa.'),
                 ]),
 
             Section::make('Jawatan')
-                ->description('Gred menentukan wajaran TERAS dan JALUR. Kakitangan tanpa gred tidak akan dibuka penilaian LNPT.')
+                ->afterHeader([Icon::make(Heroicon::OutlinedQuestionMarkCircle)->color('gray')->tooltip('Gred menentukan wajaran TERAS dan JALUR. Kakitangan tanpa gred tidak akan dibuka penilaian LNPT.')])
                 ->columns(2)
                 ->schema([
                     Select::make('faculty_id')
@@ -77,7 +79,7 @@ class StaffForm
                         ->label('Jawatan')
                         ->options(Position::class)
                         ->default(Position::Pensyarah->value)
-                        ->helperText('Ketua Jabatan dan Dekan menentukan PP1/PP2: pensyarah dinilai oleh Ketua Jabatan dan Dekan, Ketua Jabatan oleh Dekan dan TNC, Dekan oleh TNC dan NC.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'Ketua Jabatan dan Dekan menentukan PP1/PP2: pensyarah dinilai oleh Ketua Jabatan dan Dekan, Ketua Jabatan oleh Dekan dan TNC, Dekan oleh TNC dan NC.'),
                     Select::make('role')
                         ->label('Peranan')
                         ->options(Role::class)
@@ -87,7 +89,7 @@ class StaffForm
                     Toggle::make('is_active')
                         ->label('Aktif')
                         ->default(true)
-                        ->helperText('Kakitangan tidak aktif tidak boleh log masuk ke panel dan tidak dibuka penilaian baharu.'),
+                        ->hintIcon(Heroicon::OutlinedQuestionMarkCircle, 'Kakitangan tidak aktif tidak boleh log masuk ke panel dan tidak dibuka penilaian baharu.'),
                 ]),
         ]);
     }

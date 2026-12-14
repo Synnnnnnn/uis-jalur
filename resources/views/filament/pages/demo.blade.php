@@ -12,6 +12,7 @@
         </x-slot>
 
         {{ $this->toggleDemoDataAction }}
+        {{ $this->generateDemoDataAction }}
         {{ $this->toggleCursorsAction }}
 
         @if ($totals !== [])

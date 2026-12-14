@@ -1,7 +1,9 @@
 <?php
 
+use App\Filament\Pages\Demo;
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\ResultSlipController;
+use App\Support\DemoDataset;
 use App\Support\SimulatedTraffic;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -18,8 +20,15 @@ Route::get('/simulation/cursors/{screen}', function (string $screen, SimulatedTr
     return response()->json($traffic->cursors($screen), 200, ['Cache-Control' => 'no-store']);
 })->where('screen', '[a-z.]+')->name('simulation.cursors');
 
-Route::view('/terms', 'legal.terms')->name('terms');
-Route::view('/privacy', 'legal.privacy')->name('privacy');
+// Simulate: switch demo mode on or off (sidebar button). Local admins only.
+Route::post('/simulation/demo-mode', function (SimulatedTraffic $traffic, DemoDataset $dataset) {
+    abort_unless(Demo::canAccess(), 403);
+    $traffic->toggleData($dataset);
+
+    return back();
+})->middleware('auth')->name('simulation.demo-mode');
+
+// Terms and Privacy are on hold until the rest is finished (views kept in resources/views/legal).
 
 Route::get('/robots.txt', function () {
     $sitemap = rtrim(config('app.url'), '/').route('sitemap', absolute: false);

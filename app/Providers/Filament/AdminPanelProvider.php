@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Demo;
 use App\Filament\Resources\Evaluations\Widgets\EvaluationStats;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
@@ -39,6 +40,8 @@ class AdminPanelProvider extends PanelProvider
             ->topbar(false)
             // A border and soft shadow on the sidebar's edge (see resources/views/filament/styles.blade.php).
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.styles'))
+            // Local admins: a demo mode switch right under the Simulate group (the last one).
+            ->renderHook(PanelsRenderHook::SIDEBAR_NAV_END, fn () => Demo::canAccess() ? view('filament.demo-mode-toggle') : '')
             // HR and admins land here after login; this takes them to the lecturer-side pages.
             ->userMenuItems([
                 Action::make('lnpt')

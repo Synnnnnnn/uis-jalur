@@ -3,9 +3,12 @@
 namespace App\Filament\Pages;
 
 use App\Support\DemoDataset;
+use App\Support\DemoGenerator;
 use App\Support\SimulatedTraffic;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Select;
+use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use UnitEnum;
@@ -36,6 +39,37 @@ class Demo extends Page
                 $traffic->toggleData($dataset);
                 $this->dispatch('refresh-sidebar');
                 $this->logOffset = 0;
+            });
+    }
+
+    /** Fills the local database with many fictional lecturers, role accounts and their LNPTs. */
+    public function generateDemoDataAction(): Action
+    {
+        return Action::make('generateDemoData')
+            ->label('Jana data demo')
+            ->icon(Heroicon::OutlinedSparkles)
+            ->color('gray')
+            ->modalHeading('Jana data demo')
+            ->modalDescription('Menambah kakitangan contoh (@sampel.uis.test), akaun bagi setiap peranan dan kitaran "Demo LNPT 2026" dalam pangkalan data tempatan. Kakitangan sebenar tidak diubah. Kata laluan: password.')
+            ->modalSubmitActionLabel('Jana')
+            ->schema([
+                Select::make('size')
+                    ->label('Pensyarah tambahan')
+                    ->options(array_combine(DemoGenerator::SIZES, DemoGenerator::SIZES))
+                    ->default(DemoGenerator::SIZES[0])
+                    ->selectablePlaceholder(false)
+                    ->required(),
+            ])
+            ->action(function (array $data, DemoGenerator $generator): void {
+                abort_unless(static::canAccess(), 403);
+                $result = $generator->generate((int) $data['size']);
+                $this->dispatch('refresh-sidebar');
+
+                Notification::make()
+                    ->success()
+                    ->title('Data demo sedia')
+                    ->body("{$result['lecturers']} kakitangan contoh · {$result['evaluations']} LNPT dalam kitaran demo.")
+                    ->send();
             });
     }
 

@@ -88,4 +88,51 @@
     .dark .uis-sim-log :is(th, td) {
         border-bottom-color: var(--gray-700);
     }
+
+    /* "?" help icons sit right beside their label or section heading, not at the far edge. */
+    .fi-fo-field .fi-fo-field-label-ctn:has(> .fi-fo-field-label + .fi-sc) {
+        column-gap: .375rem;
+        justify-content: flex-start;
+    }
+
+    .fi-fo-field .fi-fo-field-label-ctn > .fi-fo-field-label + .fi-sc {
+        flex-grow: 0;
+        width: auto;
+    }
+
+    .fi-section .fi-section-header-content:has(> .fi-section-header-after-ctn) .fi-section-header-text-ctn {
+        flex: 0 1 auto;
+    }
+
+    .fi-section .fi-section-header-content:has(> .fi-section-header-after-ctn) {
+        justify-content: flex-start;
+        column-gap: .375rem;
+    }
+
+    .uis-demo-mode { margin-top: -1rem; padding-inline: .5rem; }
+
+    .uis-demo-mode-btn {
+        display: flex;
+        align-items: center;
+        gap: .625rem;
+        width: 100%;
+        padding: .5rem .75rem;
+        border-radius: .5rem;
+        font-size: .875rem;
+        font-weight: 500;
+        color: var(--gray-700);
+    }
+
+    .dark .uis-demo-mode-btn { color: var(--gray-200); }
+    .uis-demo-mode-btn:hover { background: var(--gray-100); }
+    .dark .uis-demo-mode-btn:hover { background: rgb(255 255 255 / .05); }
+
+    .uis-demo-mode-dot {
+        width: .5rem;
+        height: .5rem;
+        border-radius: 999px;
+        background: var(--gray-400);
+    }
+
+    .uis-demo-mode-dot.is-on { background: var(--primary-500); box-shadow: 0 0 0 3px rgb(16 185 129 / .2); }
 </style>

@@ -33,14 +33,17 @@ Open the [local login page](http://localhost:8000/login). For a fresh database, 
 - The admin home first opens Kitaran setup when there is no cycle.
 - Add Fakulti before Jabatan, Jabatan before Kakitangan, and Sesi Akademik before Kursus. Blocked menu items are visible with their prerequisite.
 - Fakulti, Jabatan, Sesi Akademik, Kursus and Kakitangan each have administrator-only **Import Excel** and **Export Excel** actions. Kitaran offers the combined workbook. Download the template and use the Panduan worksheet to find the fields. Use Excel dates or YYYY-MM-DD. Imports add records, preserve existing data and roll back when a row is invalid.
-- On a local instance, administrators can open **Simulate** to enable 300 fictional profiles, turn on page-specific cursor overlays, and view a paged activity log. A small subset is active at a time. The simulator animates cursors without submitting forms or recording real input.
-- The login footer links to Terms and Privacy. These drafts need UIS review before publication.
+- On a local instance, administrators can open **Simulate** to enable 300 fictional profiles, turn on page-specific cursor overlays, and view a paged activity log. A small subset is active at a time. The simulator animates cursors without submitting forms or recording real input. Cursors show only people on the current page, not people who switched to another tab.
+- **Mod demo** under the Simulate group in the sidebar switches demo mode on or off. **Jana data demo** on the Simulate page adds many fictional lecturers, one account per role and the "Demo LNPT 2026" cycle to the local database. Only `@sampel.uis.test` accounts are created or changed. In demo mode, the login page lists the roles and fills in their email and the password `password`.
+- Cycle dates, including the PYD, PP1 and PP2 periods, cannot be earlier than 1 January 2026.
+- A page that does not exist redirects to the user's home page.
+- Terms and Privacy are on hold. The drafts remain in `resources/views/legal` and are not linked or routed.
 
 ## Tests and deployment
 
 Run `php artisan test` with PHP 8.4. The automated tests use in-memory SQLite.
 
-For the existing Docker deployment, see [deployment](docs/deployment.md). The Firebase Hosting configuration is in [deploy/firebase/firebase.json](deploy/firebase/firebase.json). It targets a Cloud Run service and requires project billing and a persistent backend database. The Firebase staging configuration is separate from the local SQLite setup.
+For the existing Docker deployment, see [deployment](docs/deployment.md).
 
 Set `APP_URL` to the canonical HTTPS address in a deployed environment. The app generates `/robots.txt` and `/sitemap.xml` from this setting.
 

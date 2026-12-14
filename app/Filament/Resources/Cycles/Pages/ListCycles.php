@@ -15,9 +15,9 @@ class ListCycles extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
             ImportSetupAction::make(),
             ExportSetupAction::make(),
+            CreateAction::make(),
         ];
     }
 }

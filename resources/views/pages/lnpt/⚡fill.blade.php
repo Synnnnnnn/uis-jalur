@@ -684,7 +684,7 @@ new #[Title('LNPT saya')] class extends Component {
                         </div>
 
                         @if ($this->canEdit && $component->shares_records_of === null && ! $component->criteria)
-                            <flux:button variant="primary" size="sm" icon="plus" wire:click="openRecord({{ $component->id }})">Tambah rekod</flux:button>
+                            <flux:button variant="primary" size="sm" icon="plus" wire:click="openRecord({{ $component->id }})">Create new</flux:button>
                         @endif
                     </div>
 
@@ -782,7 +782,7 @@ new #[Title('LNPT saya')] class extends Component {
                                     <flux:icon.document-plus class="text-zinc-400" />
                                     <flux:text>Belum ada rekod untuk komponen ini.</flux:text>
                                     @if ($this->canEdit)
-                                        <flux:button size="sm" icon="plus" wire:click="openRecord({{ $component->id }})">Tambah rekod pertama</flux:button>
+                                        <flux:button size="sm" icon="plus" wire:click="openRecord({{ $component->id }})">Create new</flux:button>
                                     @endif
                                 </div>
                             @endforelse

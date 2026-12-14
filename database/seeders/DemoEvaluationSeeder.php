@@ -27,6 +27,7 @@ use App\Support\EvaluatorChain;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * Fills a "Demo LNPT 2026" cycle with dummy TERAS + JALUR data for every lecturer, using the
@@ -75,12 +76,17 @@ class DemoEvaluationSeeder extends Seeder
         'TDCS3163 IT PROJECT MANAGEMENT',
     ];
 
+    /** Only the fictional sample staff, as on a real server (used by the Simulate generator). */
+    public bool $sampleOnly = false;
+
     public function __construct(private readonly OpenEvaluation $opener) {}
 
     public function run(): void
     {
         // Fails early (before anything changes) if production has no LNPT_DEMO_PASSWORD.
         $password = DemoData::password();
+        // Hash once: the 'hashed' cast keeps a hash as it is, and hashing per account is slow.
+        $password = Hash::make($password);
 
         if (! Component::where('scheme', ComponentSeeder::SCHEME)->exists()) {
             $this->command?->error('Rubrik belum dimuatkan. Jalankan dahulu: php artisan db:seed --class=ComponentSeeder');
@@ -224,7 +230,7 @@ class DemoEvaluationSeeder extends Seeder
             ->whereNotNull('staff_no')
             ->whereNotIn('staff_no', $reserved)
             // On a real server: only the fictional sample staff, never imported people.
-            ->when(app()->isProduction(), fn ($q) => $q->where('email', 'like', '%@'.DemoData::EMAIL_DOMAIN))
+            ->when(app()->isProduction() || $this->sampleOnly, fn ($q) => $q->where('email', 'like', '%@'.DemoData::EMAIL_DOMAIN))
             ->where(fn ($q) => $q->whereNull('position')->orWhereNotIn('position', $evaluatorsOnly))
             ->orderBy('id')
             ->get()
@@ -247,7 +253,7 @@ class DemoEvaluationSeeder extends Seeder
             ->whereNotNull('grade')
             ->whereIn('faculty_id', $lecturers->pluck('faculty_id')->filter()->unique())
             // On a real server: only the fictional sample staff, never imported people.
-            ->when(app()->isProduction(), fn ($q) => $q->where('email', 'like', '%@'.DemoData::EMAIL_DOMAIN))
+            ->when(app()->isProduction() || $this->sampleOnly, fn ($q) => $q->where('email', 'like', '%@'.DemoData::EMAIL_DOMAIN))
             ->orderBy('id')
             ->get()
             ->values();

@@ -9,6 +9,7 @@ use App\Models\Faculty;
 use App\Models\User;
 use App\Support\DemoData;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * FICTIONAL staff for demos and the online prototype: one faculty, two departments and 15
@@ -58,7 +59,7 @@ class SampleFacultySeeder extends Seeder
 
     public function run(): void
     {
-        $password = DemoData::password();
+        $password = Hash::make(DemoData::password()); // once, not per account
 
         $faculty = Faculty::updateOrCreate(['code' => self::FACULTY['code']], ['name' => self::FACULTY['name']]);
 

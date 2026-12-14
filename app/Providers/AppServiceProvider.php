@@ -8,6 +8,7 @@ use App\Models\Evaluation;
 use App\Models\User;
 use App\Scoring\ScoringEngine;
 use Carbon\CarbonImmutable;
+use Filament\Actions\CreateAction;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -77,6 +78,9 @@ class AppServiceProvider extends ServiceProvider
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
+
+        // One label for every "add" button in the admin panel, always the last header action.
+        CreateAction::configureUsing(fn (CreateAction $action) => $action->label('Create new'));
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),

@@ -30,7 +30,7 @@ class ListEvaluations extends ListRecords
     {
         return [
             self::reportAction(),
-            CreateAction::make()->label('Buka penilaian seorang PYD'),
+            CreateAction::make(),
         ];
     }
 

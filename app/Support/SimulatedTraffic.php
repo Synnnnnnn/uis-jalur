@@ -15,6 +15,8 @@ class SimulatedTraffic
 
     private const INTERVAL = 5;
 
+    public const OTHER_TAB = 'Beralih tab';
+
     private const CACHE_KEY = 'uis-jalur.simulated-traffic';
 
     private const SCREENS = [
@@ -113,7 +115,12 @@ class SimulatedTraffic
 
         $frame = $this->frameAt($state);
 
-        return array_values(array_filter($frame['events'], fn (array $event): bool => $event['screen'] === $screen));
+        // Only people looking at this page right now: someone who switched to another browser
+        // tab is still on the site but is not looking here, so their cursor is not shown.
+        return array_values(array_filter(
+            $frame['events'],
+            fn (array $event): bool => $event['screen'] === $screen && $event['action'] !== self::OTHER_TAB,
+        ));
     }
 
     /** @return Frame */
@@ -183,7 +190,7 @@ class SimulatedTraffic
             $phase = ($tick + $slot * 3) % 8;
             [$action, $target] = match ($phase) {
                 0, 1 => ['AFK', null],
-                2 => ['Beralih tab', null],
+                2 => [self::OTHER_TAB, null],
                 3 => ['Menatal halaman', null],
                 4 => ['Melihat halaman', null],
                 default => $actions[($tick + $slot) % count($actions)],

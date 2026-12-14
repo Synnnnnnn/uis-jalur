@@ -441,19 +441,19 @@ class SetupWorkbook
     {
         $data = Validator::make($values, [
             'title' => self::NAME,
-            'period_start' => ['required', 'date_format:Y-m-d'],
+            'period_start' => ['required', 'date_format:Y-m-d', 'after_or_equal:'.Cycle::EARLIEST_DATE],
             'period_end' => ['required', 'date_format:Y-m-d', 'after_or_equal:period_start'],
         ])->validate();
 
         $optional = Validator::make($values, [
             'scheme' => ['nullable', Rule::in(['teras_jalur_2026'])],
             'status' => ['nullable', Rule::enum(CycleStatus::class)],
-            'pyd_opens_at' => ['nullable', 'date_format:Y-m-d'],
-            'pyd_closes_at' => ['nullable', 'date_format:Y-m-d', Rule::when(filled($values['pyd_opens_at'] ?? null), 'after_or_equal:pyd_opens_at')],
-            'pp1_opens_at' => ['nullable', 'date_format:Y-m-d'],
-            'pp1_closes_at' => ['nullable', 'date_format:Y-m-d', Rule::when(filled($values['pp1_opens_at'] ?? null), 'after_or_equal:pp1_opens_at')],
-            'pp2_opens_at' => ['nullable', 'date_format:Y-m-d'],
-            'pp2_closes_at' => ['nullable', 'date_format:Y-m-d', Rule::when(filled($values['pp2_opens_at'] ?? null), 'after_or_equal:pp2_opens_at')],
+            'pyd_opens_at' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:'.Cycle::EARLIEST_DATE],
+            'pyd_closes_at' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:'.Cycle::EARLIEST_DATE, Rule::when(filled($values['pyd_opens_at'] ?? null), 'after_or_equal:pyd_opens_at')],
+            'pp1_opens_at' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:'.Cycle::EARLIEST_DATE],
+            'pp1_closes_at' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:'.Cycle::EARLIEST_DATE, Rule::when(filled($values['pp1_opens_at'] ?? null), 'after_or_equal:pp1_opens_at')],
+            'pp2_opens_at' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:'.Cycle::EARLIEST_DATE],
+            'pp2_closes_at' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:'.Cycle::EARLIEST_DATE, Rule::when(filled($values['pp2_opens_at'] ?? null), 'after_or_equal:pp2_opens_at')],
             'pp1_weight' => ['nullable', 'integer', 'between:0,100'],
             'combine_confirmed' => ['nullable', 'boolean'],
             'rules_confirmed' => ['nullable', 'boolean'],
