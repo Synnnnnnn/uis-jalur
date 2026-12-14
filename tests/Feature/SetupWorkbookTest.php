@@ -15,7 +15,6 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 use OpenSpout\Common\Entity\Cell;
-use OpenSpout\Common\Entity\Cell\StringCell;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Common\Entity\Style\Style;
 use OpenSpout\Reader\XLSX\Reader;
@@ -164,30 +163,21 @@ it('exports a scoped Excel download with formula-like text written as literal te
         ->assertFileDownloaded('Fakulti.xlsx');
 
     $path = tempnam(sys_get_temp_dir(), 'uis-export-');
-    $reader = new Reader;
+    $zip = new ZipArchive;
 
     try {
         app(SetupWorkbook::class)->writeExport($path, 'Fakulti');
-        $reader->open($path);
-        $names = [];
+        expect($zip->open($path, ZipArchive::RDONLY))->toBeTrue();
 
-        foreach ($reader->getSheetIterator() as $sheet) {
-            $names[] = $sheet->getName();
-            if ($sheet->getName() === 'Fakulti') {
-                foreach ($sheet->getRowIterator() as $line => $row) {
-                    if ($line === 2) {
-                        $cell = $row->getCells()[1];
-                        expect($cell)->toBeInstanceOf(StringCell::class)
-                            ->and($cell->getValue())->toBe('=1+2');
-                    }
-                }
-            }
-        }
+        $header = $zip->getFromName('xl/workbook.xml');
+        $faculty = $zip->getFromName('xl/worksheets/sheet2.xml');
 
-        expect($names)->toBe(['Panduan', 'Fakulti']);
+        expect($header)->toContain('name="Panduan"', 'name="Fakulti"')
+            ->not->toContain('name="Jabatan"')
+            ->and($faculty)->toContain('t="inlineStr"', '=1+2')
+            ->not->toContain('<f>');
     } finally {
-        $reader->close();
-        unset($sheet, $row, $reader);
-        @unlink($path);
+        $zip->close();
+        unlink($path);
     }
 });
