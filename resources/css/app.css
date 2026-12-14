@@ -1,6 +1,8 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
 @import '../../vendor/livewire/flux/dist/flux.css';
 
+@source '../../app';
+@source '../js';
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
