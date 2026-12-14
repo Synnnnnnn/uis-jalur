@@ -1,4 +1,4 @@
-<x-layouts.legal title="Terma dan Syarat">
+<x-layouts::legal title="Terma dan Syarat">
     <section>
         <h2>Penggunaan sistem</h2>
         <p>UIS Jalur menyokong pengisian, penilaian dan penerbitan keputusan LNPT akademik. Gunakan sistem untuk tugasan rasmi yang dibenarkan oleh UIS mengikut peranan yang diberikan.</p>
@@ -20,4 +20,4 @@
         <p>Use UIS Jalur only for authorised academic appraisal duties. Use your own account, protect your credentials, and report suspected unauthorised access to HR or an administrator.</p>
         <p>Submit accurate information and relevant evidence you are authorised to share. Review your record before final submission. The application can lock submitted records. Contact HR to request a review or correction. Official results are governed by the UIS review and publication process.</p>
     </section>
-</x-layouts.legal>
+</x-layouts::legal>

@@ -1,4 +1,4 @@
-<x-layouts.legal title="Dasar Privasi">
+<x-layouts::legal title="Dasar Privasi">
     <section>
         <h2>Data yang diproses</h2>
         <p>Aplikasi memproses maklumat akaun dan pekerjaan seperti nama, e-mel, nombor staf, jawatan, gred, fakulti dan jabatan. Ia juga menyimpan rekod LNPT, bukti yang dimuat naik, markah, ulasan penilai dan maklumat audit seperti pengguna, masa tindakan dan alamat IP apabila direkodkan.</p>
@@ -21,4 +21,4 @@
         <p>Access to records and evidence depends on roles and evaluation assignments. Session cookies support sign-in and form security.</p>
         <p>Use the official UIS HR channel to ask about your records or request access or correction. UIS must confirm the official privacy contact, data recipients and retention periods before issuing this policy.</p>
     </section>
-</x-layouts.legal>
+</x-layouts::legal>

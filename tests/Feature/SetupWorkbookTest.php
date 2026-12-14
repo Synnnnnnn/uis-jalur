@@ -13,7 +13,9 @@ use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
+use OpenSpout\Common\Entity\Cell;
 use OpenSpout\Common\Entity\Row;
+use OpenSpout\Common\Entity\Style\Style;
 use OpenSpout\Reader\XLSX\Reader;
 use OpenSpout\Writer\XLSX\Writer;
 
@@ -31,7 +33,11 @@ function writeSetupWorkbook(array $sheets): string
             $sheet->setName($name);
 
             foreach ($rows as $row) {
-                $writer->addRow(Row::fromValues($row));
+                $cells = array_map(fn ($value) => Cell::fromValue(
+                    $value,
+                    $value instanceof DateTimeInterface ? (new Style)->setFormat('yyyy-mm-dd') : null,
+                ), $row);
+                $writer->addRow(new Row($cells));
             }
         }
     } finally {
