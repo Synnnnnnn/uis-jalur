@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Staff;
 
 use App\Filament\Navigation\SetupNavigation;
+use App\Filament\Resources\Concerns\PreviewsDemoDataset;
 use App\Filament\Resources\Staff\Pages\CreateStaff;
 use App\Filament\Resources\Staff\Pages\EditStaff;
 use App\Filament\Resources\Staff\Pages\ListStaff;
@@ -10,6 +11,7 @@ use App\Filament\Resources\Staff\Schemas\StaffForm;
 use App\Filament\Resources\Staff\Tables\StaffTable;
 use App\Models\Department;
 use App\Models\User;
+use App\Support\DemoDataset;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -22,6 +24,8 @@ use UnitEnum;
  */
 class StaffResource extends Resource
 {
+    use PreviewsDemoDataset;
+
     protected static ?string $model = User::class;
 
     protected static ?string $slug = 'staff';
@@ -40,14 +44,14 @@ class StaffResource extends Resource
 
     public static function canCreate(): bool
     {
-        return parent::canCreate() && Department::query()->exists();
+        return ! DemoDataset::active() && parent::canCreate() && Department::query()->exists();
     }
 
     public static function getNavigationItems(): array
     {
         $items = parent::getNavigationItems();
 
-        return Department::query()->exists()
+        return DemoDataset::query(Department::class)->exists()
             ? $items
             : SetupNavigation::disable($items, 'Tambah jabatan terlebih dahulu.');
     }

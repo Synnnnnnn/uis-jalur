@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\AcademicSessions;
 
 use App\Filament\Resources\AcademicSessions\Pages\ManageAcademicSessions;
+use App\Filament\Resources\Concerns\PreviewsDemoDataset;
 use App\Models\AcademicSession;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -25,6 +26,8 @@ use UnitEnum;
  */
 class AcademicSessionResource extends Resource
 {
+    use PreviewsDemoDataset;
+
     protected static ?string $model = AcademicSession::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;

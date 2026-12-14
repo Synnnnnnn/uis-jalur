@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Faculties;
 
+use App\Filament\Resources\Concerns\PreviewsDemoDataset;
 use App\Filament\Resources\Faculties\Pages\ManageFaculties;
 use App\Models\Faculty;
 use BackedEnum;
@@ -17,6 +18,8 @@ use UnitEnum;
 
 class FacultyResource extends Resource
 {
+    use PreviewsDemoDataset;
+
     protected static ?string $model = Faculty::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingLibrary;

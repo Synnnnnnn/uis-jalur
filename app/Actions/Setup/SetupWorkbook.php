@@ -13,6 +13,7 @@ use App\Models\Cycle;
 use App\Models\Department;
 use App\Models\Faculty;
 use App\Models\User;
+use App\Support\DemoDataset;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -111,12 +112,12 @@ class SetupWorkbook
     private function exportRows(string $sheet): iterable
     {
         $query = match ($sheet) {
-            'Fakulti' => Faculty::query(),
-            'Jabatan' => Department::with('faculty'),
-            'Sesi Akademik' => AcademicSession::query(),
-            'Kursus' => Course::with('faculty'),
-            'Kakitangan' => User::with(['faculty', 'department'])->whereNotNull('staff_no'),
-            'Kitaran' => Cycle::query(),
+            'Fakulti' => DemoDataset::query(Faculty::class),
+            'Jabatan' => DemoDataset::query(Department::class)->with('faculty'),
+            'Sesi Akademik' => DemoDataset::query(AcademicSession::class),
+            'Kursus' => DemoDataset::query(Course::class)->with('faculty'),
+            'Kakitangan' => DemoDataset::query(User::class)->with(['faculty', 'department'])->whereNotNull('staff_no'),
+            'Kitaran' => DemoDataset::query(Cycle::class),
             default => throw new InvalidArgumentException('Invalid setup sheet.'),
         };
 

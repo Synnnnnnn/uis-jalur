@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Cache;
 
 /**
  * @phpstan-type Event array{id: int, name: string, screen: string, page: string, action: string, target: string|null, x: int, y: int}
- * @phpstan-type State array{started: int|null, stopped: int|null, cursors: bool}
+ * @phpstan-type State array{started: int|null, stopped: int|null, cursors: bool, dataset?: bool}
  * @phpstan-type Frame array{active: int, events: list<Event>, latest: int}
  */
 class SimulatedTraffic
@@ -56,14 +56,23 @@ class SimulatedTraffic
         return Cache::get(self::CACHE_KEY, ['started' => null, 'stopped' => null, 'cursors' => false]);
     }
 
-    public function toggleData(): void
+    public function hasDataset(): bool
     {
-        Cache::lock(self::CACHE_KEY.'.lock', 5)->block(3, function (): void {
+        $state = $this->state();
+
+        return ($state['dataset'] ?? false) && $this->running($state);
+    }
+
+    public function toggleData(DemoDataset $dataset): void
+    {
+        Cache::lock(self::CACHE_KEY.'.lock', 30)->block(5, function () use ($dataset): void {
             $state = $this->state();
 
-            if ($this->running($state)) {
+            if ($this->running($state) && ($state['dataset'] ?? false)) {
                 $state['stopped'] = now()->getTimestamp();
             } else {
+                $dataset->prepare();
+                $state['dataset'] = true;
                 $state['started'] = now()->getTimestamp();
                 $state['stopped'] = null;
             }
@@ -74,7 +83,7 @@ class SimulatedTraffic
 
     public function toggleCursors(): void
     {
-        Cache::lock(self::CACHE_KEY.'.lock', 5)->block(3, function (): void {
+        Cache::lock(self::CACHE_KEY.'.lock', 30)->block(5, function (): void {
             $state = $this->state();
             $state['cursors'] = ! $state['cursors'];
             Cache::forever(self::CACHE_KEY, $state);
@@ -152,16 +161,23 @@ class SimulatedTraffic
     }
 
     /** @return list<array{id: int, name: string, screen: string, page: string, action: string, target: string|null, x: int, y: int}> */
-    private function events(int $tick): array
+    public static function profileName(int $id): string
     {
         $names = ['Aina', 'Amir', 'Balqis', 'Danish', 'Farah', 'Faris', 'Hana', 'Hariz', 'Idris', 'Iman', 'Jannah', 'Kamal', 'Laila', 'Mira', 'Nadia', 'Naufal', 'Rania', 'Rayyan', 'Sara', 'Sofea', 'Taufik', 'Umairah', 'Wafi', 'Yasmin', 'Zara'];
         $initials = ['A', 'B', 'D', 'F', 'H', 'I', 'K', 'M', 'N', 'R', 'S', 'Z'];
+
+        return $names[$id % count($names)].' '.$initials[intdiv($id, count($names))].'.';
+    }
+
+    /** @return list<Event> */
+    private function events(int $tick): array
+    {
         $screens = ['login', 'login', ...array_keys(self::SCREENS)];
         $events = [];
         $active = 9 + (intdiv($tick, 5) % 5);
 
         for ($slot = 0; $slot < $active; $slot++) {
-            $id = (intdiv($tick, 9) * 19 + $slot * 23) % self::PROFILES;
+            $id = (intdiv($tick + $slot * 2, 9) * 19 + $slot * 23) % self::PROFILES;
             $screen = $screens[($slot + intdiv($tick + $slot % 4, 4)) % count($screens)];
             [$page, $actions] = self::SCREENS[$screen];
             $phase = ($tick + $slot * 3) % 8;
@@ -176,7 +192,7 @@ class SimulatedTraffic
 
             $events[] = [
                 'id' => $id,
-                'name' => $names[$id % count($names)].' '.$initials[intdiv($id, count($names))].'.',
+                'name' => self::profileName($id),
                 'screen' => $screen,
                 'page' => $page,
                 'action' => $action,

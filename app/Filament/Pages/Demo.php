@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Support\DemoDataset;
 use App\Support\SimulatedTraffic;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -30,16 +31,17 @@ class Demo extends Page
     {
         return [
             Action::make('toggleDemoData')
-                ->label(fn (): string => app(SimulatedTraffic::class)->activity()['active'] > 0 ? 'Henti data demo' : 'Aktifkan data demo')
-                ->action(function (SimulatedTraffic $traffic): void {
+                ->label(fn (): string => DemoDataset::active() ? 'Henti data demo' : 'Aktifkan data demo')
+                ->action(function (SimulatedTraffic $traffic, DemoDataset $dataset): void {
                     abort_unless(static::canAccess(), 403);
-                    $traffic->toggleData();
+                    $traffic->toggleData($dataset);
+                    $this->dispatch('refresh-sidebar');
                     $this->logOffset = 0;
                 }),
             Action::make('toggleCursors')
                 ->label(fn (): string => app(SimulatedTraffic::class)->state()['cursors'] ? 'Sembunyikan kursor' : 'Paparkan kursor')
                 ->color('gray')
-                ->action(function (SimulatedTraffic $traffic): void {
+                ->action(function (SimulatedTraffic $traffic, DemoDataset $dataset): void {
                     abort_unless(static::canAccess(), 403);
                     $traffic->toggleCursors();
                 }),

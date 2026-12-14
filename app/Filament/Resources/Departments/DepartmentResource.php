@@ -3,9 +3,11 @@
 namespace App\Filament\Resources\Departments;
 
 use App\Filament\Navigation\SetupNavigation;
+use App\Filament\Resources\Concerns\PreviewsDemoDataset;
 use App\Filament\Resources\Departments\Pages\ManageDepartments;
 use App\Models\Department;
 use App\Models\Faculty;
+use App\Support\DemoDataset;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -23,6 +25,8 @@ use UnitEnum;
 
 class DepartmentResource extends Resource
 {
+    use PreviewsDemoDataset;
+
     protected static ?string $model = Department::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice2;
@@ -39,14 +43,14 @@ class DepartmentResource extends Resource
 
     public static function canCreate(): bool
     {
-        return parent::canCreate() && Faculty::query()->exists();
+        return ! DemoDataset::active() && parent::canCreate() && Faculty::query()->exists();
     }
 
     public static function getNavigationItems(): array
     {
         $items = parent::getNavigationItems();
 
-        return Faculty::query()->exists()
+        return DemoDataset::query(Faculty::class)->exists()
             ? $items
             : SetupNavigation::disable($items, 'Tambah fakulti terlebih dahulu.');
     }

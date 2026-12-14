@@ -3,9 +3,11 @@
 namespace App\Filament\Resources\Courses;
 
 use App\Filament\Navigation\SetupNavigation;
+use App\Filament\Resources\Concerns\PreviewsDemoDataset;
 use App\Filament\Resources\Courses\Pages\ManageCourses;
 use App\Models\AcademicSession;
 use App\Models\Course;
+use App\Support\DemoDataset;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -24,6 +26,8 @@ use UnitEnum;
  */
 class CourseResource extends Resource
 {
+    use PreviewsDemoDataset;
+
     protected static ?string $model = Course::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
@@ -40,14 +44,14 @@ class CourseResource extends Resource
 
     public static function canCreate(): bool
     {
-        return parent::canCreate() && AcademicSession::query()->exists();
+        return ! DemoDataset::active() && parent::canCreate() && AcademicSession::query()->exists();
     }
 
     public static function getNavigationItems(): array
     {
         $items = parent::getNavigationItems();
 
-        return AcademicSession::query()->exists()
+        return DemoDataset::query(AcademicSession::class)->exists()
             ? $items
             : SetupNavigation::disable($items, 'Tambah sesi akademik terlebih dahulu.');
     }

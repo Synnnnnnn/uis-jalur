@@ -8,6 +8,7 @@ use App\Enums\Role;
 use App\Models\AuditLog;
 use App\Models\Cycle;
 use App\Models\User;
+use App\Support\DemoDataset;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -24,7 +25,7 @@ class StaffTable
     public static function configure(Table $table): Table
     {
         // Jalur is chosen per evaluation (it can change every cycle), so show the newest cycle's.
-        $cycle = Cycle::query()->latest('period_start')->first();
+        $cycle = DemoDataset::query(Cycle::class)->latest('period_start')->first();
 
         return $table
             // Load only each lecturer's evaluation in that cycle, in one query for the whole page.
@@ -80,7 +81,7 @@ class StaffTable
                     ->label('Tukar peranan')
                     ->icon(Heroicon::OutlinedShieldCheck)
                     ->color('gray')
-                    ->visible(fn (User $record): bool => auth()->user()?->isAdmin() && ! $record->is(auth()->user()))
+                    ->visible(fn (User $record): bool => ! DemoDataset::active() && auth()->user()?->isAdmin() && ! $record->is(auth()->user()))
                     ->fillForm(fn (User $record): array => ['role' => $record->role])
                     ->schema([
                         Select::make('role')
@@ -91,6 +92,7 @@ class StaffTable
                     ])
                     ->modalSubmitActionLabel('Simpan')
                     ->action(function (User $record, array $data): void {
+                        abort_if(DemoDataset::active(), 403);
                         $old = $record->role;
                         $record->role = Role::from($data['role'] instanceof Role ? $data['role']->value : $data['role']);
                         $record->save();
