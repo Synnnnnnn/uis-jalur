@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "site": "uis-jalur-2026",
+    "public": "public",
+    "ignore": ["**/.*"],
+    "rewrites": [
+      {
+        "source": "**",
+        "run": {
+          "serviceId": "uis-jalur-laravel",
+          "region": "asia-southeast1",
+          "pinTag": true
+        }
+      }
+    ]
+  }
+}
