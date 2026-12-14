@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 use OpenSpout\Common\Entity\Cell;
 use OpenSpout\Common\Entity\Cell\FormulaCell;
 use OpenSpout\Common\Entity\Cell\StringCell;
@@ -116,6 +117,7 @@ class SetupWorkbook
             'Kursus' => Course::with('faculty'),
             'Kakitangan' => User::with(['faculty', 'department'])->whereNotNull('staff_no'),
             'Kitaran' => Cycle::query(),
+            default => throw new InvalidArgumentException('Invalid setup sheet.'),
         };
 
         foreach ($query->lazyById() as $record) {
@@ -124,7 +126,7 @@ class SetupWorkbook
                 $record instanceof Department => [$record->faculty?->code, $record->code, $record->name],
                 $record instanceof AcademicSession => [
                     $record->code, $record->programme_type, $record->academic_year, $record->term,
-                    $record->start_date?->format('Y-m-d'), $record->end_date?->format('Y-m-d'),
+                    $this->exportDate($record->getAttribute('start_date')), $this->exportDate($record->getAttribute('end_date')),
                 ],
                 $record instanceof Course => [$record->code, $record->name, $record->credit_hours, $record->faculty?->code],
                 $record instanceof User => [
@@ -132,8 +134,8 @@ class SetupWorkbook
                     $record->grade?->value, $record->position, (int) $record->is_active,
                 ],
                 $record instanceof Cycle => [
-                    $record->title, $record->period_start?->format('Y-m-d'), $record->period_end?->format('Y-m-d'),
-                    $record->scheme, $record->status->value,
+                    $record->title, $this->exportDate($record->getAttribute('period_start')), $this->exportDate($record->getAttribute('period_end')),
+                    $record->scheme, (string) $record->getRawOriginal('status'),
                     $record->opensOn('pyd')?->format('Y-m-d'), $record->closesOn('pyd')?->format('Y-m-d'),
                     $record->opensOn('pp1')?->format('Y-m-d'), $record->closesOn('pp1')?->format('Y-m-d'),
                     $record->opensOn('pp2')?->format('Y-m-d'), $record->closesOn('pp2')?->format('Y-m-d'),
@@ -143,6 +145,15 @@ class SetupWorkbook
                 ],
             };
         }
+    }
+
+    private function exportDate(mixed $date): ?string
+    {
+        if ($date instanceof DateTimeInterface) {
+            return $date->format('Y-m-d');
+        }
+
+        return is_string($date) && $date !== '' ? substr($date, 0, 10) : null;
     }
 
     /** @return array{added: int, existing: int} */
@@ -277,7 +288,11 @@ class SetupWorkbook
                 $this->invalid("Helaian {$sheet} baris {$line} mesti mengandungi nilai biasa atau tarikh, tanpa formula.");
             }
 
-            $value = $value instanceof DateTimeInterface ? $value->format('Y-m-d') : trim((string) $value);
+            $value = match (true) {
+                $value instanceof DateTimeInterface => $value->format('Y-m-d'),
+                is_bool($value) => $value ? '1' : '0',
+                default => trim((string) $value),
+            };
             $values[] = $value === '' ? null : $value;
         }
 
@@ -304,9 +319,11 @@ class SetupWorkbook
             'Kursus' => $this->course($values),
             'Kakitangan' => $this->staff($values),
             'Kitaran' => $this->cycle($values),
+            default => throw new InvalidArgumentException('Invalid setup sheet.'),
         };
     }
 
+    /** @param array<string, string|null> $values */
     private function faculty(array $values): Faculty
     {
         $data = Validator::make($values, ['code' => self::CODE, 'name' => self::NAME])->validate();
@@ -314,6 +331,7 @@ class SetupWorkbook
         return Faculty::firstOrCreate(['code' => $data['code']], ['name' => $data['name']]);
     }
 
+    /** @param array<string, string|null> $values */
     private function department(array $values): Model
     {
         $data = Validator::make($values, ['code' => self::CODE, 'name' => self::NAME, 'faculty_code' => self::CODE])->validate();
@@ -322,6 +340,7 @@ class SetupWorkbook
             ->firstOrCreate(['code' => $data['code']], ['name' => $data['name']]);
     }
 
+    /** @param array<string, string|null> $values */
     private function academicSession(array $values): AcademicSession
     {
         $data = Validator::make($values, [
@@ -341,6 +360,7 @@ class SetupWorkbook
         );
     }
 
+    /** @param array<string, string|null> $values */
     private function course(array $values): Course
     {
         $data = Validator::make($values, [
@@ -361,6 +381,7 @@ class SetupWorkbook
         ]);
     }
 
+    /** @param array<string, string|null> $values */
     private function staff(array $values): User
     {
         $values['staff_no'] = ImportStaff::normalizeStaffNo($values['staff_no'] ?? null);
@@ -408,12 +429,13 @@ class SetupWorkbook
             'password' => Str::password(32),
             'is_active' => isset($data['is_active']) ? (bool) $data['is_active'] : true,
         ]);
-        $staff->email_verified_at = now();
+        $staff->forceFill(['email_verified_at' => now()]);
         $staff->save();
 
         return $staff;
     }
 
+    /** @param array<string, string|null> $values */
     private function cycle(array $values): Cycle
     {
         $data = Validator::make($values, [

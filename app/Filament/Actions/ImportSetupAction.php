@@ -4,8 +4,10 @@ namespace App\Filament\Actions;
 
 use App\Actions\Setup\SetupWorkbook;
 use Filament\Actions\Action;
+use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Components\FileUpload;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
@@ -41,7 +43,7 @@ class ImportSetupAction
                         ($sheet === null ? 'Templat UIS Jalur' : 'Templat '.$sheet).'.xlsx',
                     )),
             ])
-            ->action(function (array $data, SetupWorkbook $importer, Component $livewire) use ($sheet): void {
+            ->action(function (array $data, SetupWorkbook $importer, Component&HasActions&HasSchemas $livewire) use ($sheet): void {
                 abort_unless(auth()->user()?->isAdmin(), 403);
 
                 $file = $data['workbook'];
@@ -50,15 +52,14 @@ class ImportSetupAction
                 }
 
                 $path = $file->getRealPath();
-                if ($path === false) {
-                    throw ValidationException::withMessages(['workbook' => 'Fail sementara tidak dapat dibaca.']);
-                }
 
                 try {
                     $result = $importer->import($path, $sheet);
                 } catch (ValidationException $exception) {
                     // Filament prefixes the mounted action field state paths.
-                    $field = $livewire->getSchema($livewire->getMountedActionSchemaName())?->getStatePath().'.workbook';
+                    $schemaName = $livewire->getMountedActionSchemaName();
+                    $statePath = $schemaName === null ? null : $livewire->getSchema($schemaName)?->getStatePath();
+                    $field = $statePath === null ? 'workbook' : $statePath.'.workbook';
                     throw ValidationException::withMessages([$field => $exception->validator->errors()->first()]);
                 }
 

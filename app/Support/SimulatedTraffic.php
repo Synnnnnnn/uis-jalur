@@ -4,6 +4,11 @@ namespace App\Support;
 
 use Illuminate\Support\Facades\Cache;
 
+/**
+ * @phpstan-type Event array{id: int, name: string, screen: string, page: string, action: string, target: string|null, x: int, y: int}
+ * @phpstan-type State array{started: int|null, stopped: int|null, cursors: bool}
+ * @phpstan-type Frame array{active: int, events: list<Event>, latest: int}
+ */
 class SimulatedTraffic
 {
     public const PROFILES = 300;
@@ -45,7 +50,7 @@ class SimulatedTraffic
         ]],
     ];
 
-    /** @return array{started: int|null, stopped: int|null, cursors: bool} */
+    /** @return State */
     public function state(): array
     {
         return Cache::get(self::CACHE_KEY, ['started' => null, 'stopped' => null, 'cursors' => false]);
@@ -76,7 +81,7 @@ class SimulatedTraffic
         });
     }
 
-    /** @param array{started: int|null, stopped: int|null, cursors: bool} $state */
+    /** @param State $state */
     public function running(array $state): bool
     {
         return $state['started'] !== null && $state['stopped'] === null;
@@ -89,7 +94,7 @@ class SimulatedTraffic
         return isset(self::SCREENS[$screen]) && $state['cursors'] && $this->running($state);
     }
 
-    /** @return list<array{id: int, name: string, action: string, target: string|null, x: int, y: int}> */
+    /** @return list<Event> */
     public function cursors(string $screen): array
     {
         $state = $this->state();
@@ -102,13 +107,13 @@ class SimulatedTraffic
         return array_values(array_filter($frame['events'], fn (array $event): bool => $event['screen'] === $screen));
     }
 
-    /** @return array{active: int, events: array, latest: int} */
+    /** @return Frame */
     public function activity(): array
     {
         return $this->frameAt($this->state());
     }
 
-    /** @return array{events: list<array>, older: bool} */
+    /** @return array{events: list<Event&array{time: int}>, older: bool} */
     public function log(int $offset = 0): array
     {
         $state = $this->state();
@@ -130,7 +135,10 @@ class SimulatedTraffic
         return ['events' => $events, 'older' => $last > 0];
     }
 
-    /** @param array{started: int|null, stopped: int|null, cursors: bool} $state */
+    /**
+     * @param  State  $state
+     * @return Frame
+     */
     private function frameAt(array $state): array
     {
         if ($state['started'] === null) {
