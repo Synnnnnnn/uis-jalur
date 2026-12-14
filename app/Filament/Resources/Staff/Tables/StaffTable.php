@@ -6,6 +6,7 @@ use App\Enums\Grade;
 use App\Enums\Jalur;
 use App\Enums\Role;
 use App\Models\Cycle;
+use App\Models\Faculty;
 use App\Models\User;
 use App\Support\DemoDataset;
 use Filament\Actions\EditAction;
@@ -56,7 +57,9 @@ class StaffTable
             ])
             ->defaultSort('name')
             ->filters([
-                SelectFilter::make('faculty_id')->label('Fakulti')->relationship('faculty', 'name'),
+                SelectFilter::make('faculty_id')
+                    ->label('Fakulti')
+                    ->options(fn (): array => DemoDataset::query(Faculty::class)->orderBy('name')->pluck('name', 'id')->all()),
                 SelectFilter::make('grade')->label('Gred')->options(Grade::class),
                 SelectFilter::make('current_jalur')
                     ->label($cycle ? "Jalur ({$cycle->title})" : 'Jalur')

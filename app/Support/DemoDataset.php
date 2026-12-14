@@ -102,7 +102,6 @@ class DemoDataset
             $status = Artisan::call('migrate', [
                 '--database' => self::CONNECTION,
                 '--force' => true,
-                '--no-interaction' => true,
             ]);
 
             if ($status !== 0) {

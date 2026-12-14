@@ -7,6 +7,7 @@ use App\Filament\Resources\Concerns\PreviewsDemoDataset;
 use App\Filament\Resources\Courses\Pages\ManageCourses;
 use App\Models\AcademicSession;
 use App\Models\Course;
+use App\Models\Faculty;
 use App\Support\DemoDataset;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
@@ -82,7 +83,9 @@ class CourseResource extends Resource
             ])
             ->defaultSort('code')
             ->filters([
-                SelectFilter::make('faculty_id')->label('Fakulti')->relationship('faculty', 'name'),
+                SelectFilter::make('faculty_id')
+                    ->label('Fakulti')
+                    ->options(fn (): array => DemoDataset::query(Faculty::class)->orderBy('name')->pluck('name', 'id')->all()),
             ])
             ->recordActions([
                 EditAction::make(),

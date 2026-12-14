@@ -88,7 +88,9 @@ class DepartmentResource extends Resource
             ])
             ->defaultSort('code')
             ->filters([
-                SelectFilter::make('faculty_id')->label('Fakulti')->relationship('faculty', 'name'),
+                SelectFilter::make('faculty_id')
+                    ->label('Fakulti')
+                    ->options(fn (): array => DemoDataset::query(Faculty::class)->orderBy('name')->pluck('name', 'id')->all()),
             ])
             ->recordActions([
                 EditAction::make(),
