@@ -71,7 +71,7 @@ it('imports new setup rows from an Excel upload and leaves existing records inta
     ]);
 
     try {
-        $file = new UploadedFile($path, 'setup.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', UPLOAD_ERR_OK, true);
+        $file = UploadedFile::fake()->createWithContent('setup.xlsx', file_get_contents($path))->mimeType('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         Livewire::test(CreateCycle::class)
             ->callAction('importSetupWorkbook', data: ['workbook' => [$file]])
             ->assertHasNoActionErrors()

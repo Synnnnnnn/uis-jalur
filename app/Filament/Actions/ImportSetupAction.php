@@ -56,7 +56,7 @@ class ImportSetupAction
                     $result = $importer->import($path);
                 } catch (ValidationException $exception) {
                     // Filament prefixes the mounted action field state paths.
-                    $field = $livewire->getMountedActionSchema()?->getStatePath().'.workbook';
+                    $field = $livewire->getSchema($livewire->getMountedActionSchemaName())?->getStatePath().'.workbook';
                     throw ValidationException::withMessages([$field => $exception->validator->errors()->first()]);
                 }
 

@@ -11,6 +11,34 @@ Route::get('/', fn () => Auth::check()
     ? redirect(Auth::user()->homeUrl())
     : redirect()->route('login'))->name('home');
 
+Route::view('/terms', 'legal.terms')->name('terms');
+Route::view('/privacy', 'legal.privacy')->name('privacy');
+
+Route::get('/robots.txt', function () {
+    $sitemap = rtrim(config('app.url'), '/').route('sitemap', absolute: false);
+
+    return response(implode("\n", [
+        'User-agent: *',
+        'Disallow: /admin',
+        'Disallow: /attachments',
+        'Disallow: /dashboard',
+        'Disallow: /lnpt',
+        'Disallow: /penilaian',
+        'Disallow: /settings',
+        'Disallow: /reset-password',
+        '',
+        'Sitemap: '.$sitemap,
+        '',
+    ]), 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+})->name('robots');
+
+Route::get('/sitemap.xml', fn () => response()->view(
+    'sitemap',
+    ['baseUrl' => rtrim(config('app.url'), '/')],
+    200,
+    ['Content-Type' => 'application/xml; charset=UTF-8'],
+))->name('sitemap');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     // Home: the user's own LNPT for each cycle.
     Route::livewire('dashboard', 'pages::dashboard')->name('dashboard');
