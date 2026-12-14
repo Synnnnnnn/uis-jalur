@@ -150,6 +150,7 @@ it('keeps setup links visible and disables them until their prerequisites exist'
     $this->actingAs(User::factory()->admin()->create());
 
     $sidebar = function (): DOMXPath {
+        $this->app->forgetInstance(\Filament\Navigation\NavigationManager::class);
         $response = $this->get('/admin/cycles/create')->assertOk();
         $document = new DOMDocument;
         @$document->loadHTML($response->getContent());

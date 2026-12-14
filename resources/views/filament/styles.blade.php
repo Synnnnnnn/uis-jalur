@@ -3,6 +3,13 @@
 | so no custom Filament theme build is needed.
 --}}
 <style>
+    html.fi.dark {
+        --gray-700: #2c4538;
+        --gray-800: #1b3025;
+        --gray-900: #12221b;
+        --gray-950: #0b1713;
+    }
+
     /* A clear edge between the sidebar and the page, like the staff (Flux) sidebar. Desktop only:
        on phones the sidebar slides over the page and Filament already shades it. */
     @media (min-width: 64rem) {
