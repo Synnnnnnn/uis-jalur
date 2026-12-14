@@ -1,7 +1,9 @@
 <?php
 
 use App\Filament\Pages\Demo;
+use App\Models\Faculty;
 use App\Models\User;
+use App\Support\DemoDataset;
 use Livewire\Livewire;
 
 it('exposes the terms and privacy links and documents to guests', function () {
@@ -79,4 +81,45 @@ it('shows only synthetic cursors for the current screen and keeps a synthetic ac
 
     $this->getJson('/simulation/cursors/login')->assertExactJson([]);
     expect(User::count())->toBe(1);
+});
+
+it('switches all five setup lists between fictional demo data and existing local data', function () {
+    $this->app->detectEnvironment(fn () => 'local');
+    config(['database.connections.uis_demo.database' => ':memory:']);
+    $this->actingAs(User::factory()->admin()->create());
+    Faculty::create(['code' => 'REAL', 'name' => 'Fakulti Asal']);
+
+    $this->get('/admin/faculties')->assertOk()->assertSee('Fakulti Asal');
+
+    Livewire::test(Demo::class)->callAction('toggleDemoData')->assertSee('Tukar ke data biasa');
+
+    expect(app(DemoDataset::class)->totals())->toBe([
+        'Fakulti' => 6,
+        'Jabatan' => 19,
+        'Kakitangan' => 300,
+        'Kursus' => 57,
+        'Sesi Akademik' => 6,
+    ]);
+    expect(Faculty::count())->toBe(1)->and(User::count())->toBe(1);
+
+    foreach ([
+        'faculties' => 'Fakulti Pengajian Peradaban Islam',
+        'departments' => 'Jabatan Bahasa Arab',
+        'staff' => 'D0001',
+        'courses' => 'DEMO-',
+        'academic-sessions' => '2026/2027',
+    ] as $page => $fixture) {
+        $this->get('/admin/'.$page)->assertOk()->assertSee($fixture)->assertDontSee('Fakulti Asal');
+    }
+
+    $this->get('/admin/staff/create')->assertForbidden();
+    $this->get('/admin/faculties')->assertDontSee('importSetupWorkbook');
+
+    Livewire::test(Demo::class)->callAction('toggleDemoData')->assertSee('Tukar ke data demo');
+
+    $this->get('/admin/faculties')->assertSee('Fakulti Asal')->assertDontSee('Fakulti Pengajian Peradaban Islam');
+
+    Livewire::test(Demo::class)->callAction('toggleDemoData');
+
+    expect(app(DemoDataset::class)->totals()['Kakitangan'])->toBe(300);
 });
