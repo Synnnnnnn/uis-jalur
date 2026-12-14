@@ -16,12 +16,10 @@ use Illuminate\Support\Facades\Hash;
 use RuntimeException;
 
 /**
- * Fills the LOCAL database with fictional data for a demo, from Simulate: the sample faculty,
- * many extra sample lecturers, one sign-in account for each role and the "Demo LNPT 2026" cycle
- * with an LNPT for every sample lecturer.
- *
- * Only sample accounts (@sampel.uis.test) are created or changed; imported staff are never
- * touched. Every sample account signs in with "password". Safe to run again.
+ * Fills the mock (demo) database with fictional data: the sample faculty, extra sample lecturers,
+ * one sign-in account for each role and the "Demo LNPT 2026" cycle with an LNPT for every sample
+ * lecturer. Called by DemoDataset inside DemoDataset::using(), so the real database is never
+ * touched. Every sample account signs in with "password".
  */
 class DemoGenerator
 {

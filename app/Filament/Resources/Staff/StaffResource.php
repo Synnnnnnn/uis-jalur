@@ -44,7 +44,7 @@ class StaffResource extends Resource
 
     public static function canCreate(): bool
     {
-        return ! DemoDataset::active() && parent::canCreate() && Department::query()->exists();
+        return parent::canCreate() && Department::query()->exists();
     }
 
     public static function getNavigationItems(): array

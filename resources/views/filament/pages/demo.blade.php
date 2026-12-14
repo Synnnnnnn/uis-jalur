@@ -8,7 +8,7 @@
 
     <x-filament::section heading="Sumber data">
         <x-slot name="description">
-            {{ $totals === [] ? 'Data biasa sedang dipaparkan.' : 'Data demo (baca sahaja) sedang dipaparkan dalam lima senarai persediaan.' }}
+            {{ $totals === [] ? 'Pangkalan data sebenar sedang digunakan.' : 'Mod demo: seluruh sistem menggunakan pangkalan data rekaan. Perubahan tidak menyentuh data sebenar.' }}
         </x-slot>
 
         {{ $this->toggleDemoDataAction }}

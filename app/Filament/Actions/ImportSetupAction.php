@@ -3,7 +3,6 @@
 namespace App\Filament\Actions;
 
 use App\Actions\Setup\SetupWorkbook;
-use App\Support\DemoDataset;
 use Filament\Actions\Action;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Components\FileUpload;
@@ -22,7 +21,7 @@ class ImportSetupAction
         return Action::make('importSetupWorkbook')
             ->label('Import Excel')
             ->icon(Heroicon::OutlinedArrowUpTray)
-            ->authorize(fn (): bool => ! DemoDataset::active() && (auth()->user()?->isAdmin() ?? false))
+            ->authorize(fn (): bool => (auth()->user()?->isAdmin() ?? false))
             ->modalDescription($sheet === null
                 ? 'Gunakan templat .xlsx dan pilih tab data di bahagian bawah Excel. Isi helaian yang diperlukan sahaja.'
                 : "Gunakan tab {$sheet} dalam templat .xlsx. Rekod sedia ada dikekalkan.")
@@ -45,7 +44,7 @@ class ImportSetupAction
                     )),
             ])
             ->action(function (array $data, SetupWorkbook $importer, Component&HasActions&HasSchemas $livewire) use ($sheet): void {
-                abort_unless(! DemoDataset::active() && auth()->user()?->isAdmin(), 403);
+                abort_unless(auth()->user()?->isAdmin(), 403);
 
                 $file = $data['workbook'];
                 if (! $file instanceof TemporaryUploadedFile) {

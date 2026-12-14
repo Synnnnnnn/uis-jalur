@@ -43,7 +43,7 @@ class DepartmentResource extends Resource
 
     public static function canCreate(): bool
     {
-        return ! DemoDataset::active() && parent::canCreate() && Faculty::query()->exists();
+        return parent::canCreate() && Faculty::query()->exists();
     }
 
     public static function getNavigationItems(): array

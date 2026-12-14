@@ -3,7 +3,6 @@
 use App\Filament\Pages\Demo;
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\ResultSlipController;
-use App\Support\DemoDataset;
 use App\Support\SimulatedTraffic;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -21,11 +20,10 @@ Route::get('/simulation/cursors/{screen}', function (string $screen, SimulatedTr
 })->where('screen', '[a-z.]+')->name('simulation.cursors');
 
 // Simulate: switch demo mode on or off (sidebar button). Local admins only.
-Route::post('/simulation/demo-mode', function (SimulatedTraffic $traffic, DemoDataset $dataset) {
+Route::post('/simulation/demo-mode', function () {
     abort_unless(Demo::canAccess(), 403);
-    $traffic->toggleData($dataset);
 
-    return back();
+    return redirect(Demo::switchDemoMode());
 })->middleware('auth')->name('simulation.demo-mode');
 
 // Terms and Privacy are on hold until the rest is finished (views kept in resources/views/legal).

@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Pages\Demo;
 use App\Filament\Resources\Evaluations\Widgets\EvaluationStats;
+use App\Http\Middleware\UseDemoDatabase;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -68,6 +69,7 @@ class AdminPanelProvider extends PanelProvider
                 EvaluationStats::class,
             ])
             ->middleware([
+                UseDemoDatabase::class, // demo mode: the panel runs on the mock database
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

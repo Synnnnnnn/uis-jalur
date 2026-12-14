@@ -9,6 +9,7 @@ use App\Support\DemoDataset;
 use App\Support\DemoGenerator;
 use App\Support\SimulatedTraffic;
 use Database\Seeders\DemoEvaluationSeeder;
+use Illuminate\Testing\TestResponse;
 use Livewire\Livewire;
 
 it('keeps terms and privacy on hold and sends unknown pages home', function () {
@@ -62,136 +63,104 @@ it('shows the Simulate sidebar only to local admins without live or demo header 
     $this->get('/simulation/cursors/login')->assertNotFound();
 });
 
-it('shows only synthetic cursors for the current screen and keeps a synthetic activity log', function () {
+function switchDemo(): TestResponse
+{
+    return test()->withSession(['_token' => 'demo'])->post(route('simulation.demo-mode'), ['_token' => 'demo']);
+}
+
+it('shows only cursors of people on the current screen and keeps a synthetic activity log', function () {
     config(['database.connections.uis_demo.database' => ':memory:']);
     $this->app->detectEnvironment(fn () => 'local');
     $admin = User::factory()->admin()->create();
     $this->actingAs($admin);
     $this->getJson('/simulation/cursors/login')->assertOk()->assertExactJson([]);
 
-    Livewire::test(Demo::class)
-        ->callAction('toggleDemoData')
-        ->assertSee('Log aktiviti demo');
-
+    switchDemo()->assertRedirect(route('login'));
+    $this->assertGuest();
     $this->getJson('/simulation/cursors/login')->assertExactJson([]);
 
-    Livewire::test(Demo::class)->callAction('toggleCursors');
+    app(SimulatedTraffic::class)->toggleCursors();
 
     $login = $this->getJson('/simulation/cursors/login')->assertOk()->assertJsonStructure([['name', 'action', 'x', 'y']])->json();
     expect($login)->not->toBeEmpty();
-    foreach ($login as $cursor) {
-        expect($cursor['screen'])->toBe('login');
-    }
 
-    $this->getJson('/simulation/cursors/admin')->assertExactJson([]);
-    $this->get('/admin/demo')->assertOk()->assertSee('Log aktiviti demo')->assertDontSee('simulation/cursors/');
-    auth()->logout();
-    $this->get('/login')->assertOk()->assertSee('/simulation/cursors/login');
-    $this->actingAs($admin);
-
-    Livewire::test(Demo::class)->callAction('toggleDemoData');
-
-    $this->getJson('/simulation/cursors/login')->assertExactJson([]);
-    expect(User::count())->toBe(1);
-});
-
-it('switches all five setup lists between fictional demo data and existing local data', function () {
-    $this->app->detectEnvironment(fn () => 'local');
-    config(['database.connections.uis_demo.database' => ':memory:']);
-    $this->actingAs(User::factory()->admin()->create());
-    Faculty::create(['code' => 'REAL', 'name' => 'Fakulti Asal']);
-
-    $this->get('/admin/faculties')->assertOk()->assertSee('Fakulti Asal');
-
-    Livewire::test(Demo::class)->callAction('toggleDemoData')->assertSee('Tukar ke data biasa');
-
-    expect(app(DemoDataset::class)->totals())->toBe([
-        'Fakulti' => 6,
-        'Jabatan' => 19,
-        'Kakitangan' => 300,
-        'Kursus' => 57,
-        'Sesi Akademik' => 6,
-    ]);
-    expect(Faculty::count())->toBe(1)->and(User::count())->toBe(1);
-
-    foreach ([
-        'faculties' => 'Fakulti Pengajian Peradaban Islam',
-        'departments' => 'Jabatan Bahasa Arab',
-        'staff' => 'D0001',
-        'courses' => 'DEMO-',
-        'academic-sessions' => '2026/2027',
-    ] as $page => $fixture) {
-        $this->get('/admin/'.$page)->assertOk()->assertSee($fixture)->assertDontSee('Fakulti Asal');
-    }
-
-    $this->get('/admin/staff/create')->assertForbidden();
-    $this->get('/admin/faculties')->assertDontSee('importSetupWorkbook');
-
-    Livewire::test(Demo::class)->callAction('toggleDemoData')->assertSee('Tukar ke data demo');
-
-    $this->get('/admin/faculties')->assertSee('Fakulti Asal')->assertDontSee('Fakulti Pengajian Peradaban Islam');
-
-    Livewire::test(Demo::class)->callAction('toggleDemoData');
-
-    expect(app(DemoDataset::class)->totals()['Kakitangan'])->toBe(300);
-});
-
-it('never shows the cursor of someone looking at another tab', function () {
-    $this->app->detectEnvironment(fn () => 'local');
-    config(['database.connections.uis_demo.database' => ':memory:']);
-    $this->actingAs(User::factory()->admin()->create());
-    Livewire::test(Demo::class)->callAction('toggleDemoData')->callAction('toggleCursors');
-
-    foreach (range(0, 40) as $second) {
+    foreach (range(0, 40) as $step) {
         $this->travel(5)->seconds();
         foreach (['login', 'dashboard', 'lnpt.mine'] as $screen) {
             foreach (app(SimulatedTraffic::class)->cursors($screen) as $cursor) {
-                expect($cursor['action'])->not->toBe(SimulatedTraffic::OTHER_TAB)
-                    ->and($cursor['screen'])->toBe($screen);
+                expect($cursor['screen'])->toBe($screen)
+                    ->and($cursor['action'])->not->toBe(SimulatedTraffic::OTHER_TAB);
             }
         }
     }
+
+    $this->getJson('/simulation/cursors/admin')->assertExactJson([]);
+    $this->get('/login')->assertOk()->assertSee('/simulation/cursors/login');
+    $this->actingAs($admin)->get('/admin/demo')->assertOk()->assertSee('Log aktiviti demo')->assertDontSee('simulation/cursors/');
 });
 
-it('switches demo mode from the sidebar, generates demo data and offers role logins', function () {
+it('runs the whole app on the mock database in demo mode and leaves the real one alone', function () {
+    // A file, as in real use: rebuilding an in-memory database would start a new, empty one.
+    config(['database.connections.uis_demo.database' => tempnam(sys_get_temp_dir(), 'uis-demo')]);
     $this->app->detectEnvironment(fn () => 'local');
-    config(['database.connections.uis_demo.database' => ':memory:']);
-    $real = User::factory()->create(['email' => 'real@uis.edu.my', 'staff_no' => '501', 'grade' => 'DK45']);
+    Faculty::create(['code' => 'REAL', 'name' => 'Fakulti Asal']);
     $admin = User::factory()->admin()->create();
+    $hrEmail = DemoGenerator::ACCOUNTS['hr'][1];
+
+    $this->actingAs($admin)->get('/admin/demo')->assertOk()->assertSee('Mod demo: Mati')->assertSee('Jana data demo');
+    $this->get('/login')->assertDontSee('Mod demo: log masuk sebagai');
+
+    // On: everyone is signed out, and the login page offers the demo roles.
     $this->actingAs($admin);
+    switchDemo()->assertRedirect(route('login'));
+    $this->assertGuest();
 
-    $this->get('/admin/demo')->assertOk()->assertSee('Mod demo: Mati')->assertSee('Jana data demo');
-    $this->withSession(['_token' => 'demo'])->post(route('simulation.demo-mode'), ['_token' => 'demo'])->assertRedirect();
-    $this->get('/admin/demo')->assertSee('Mod demo: Hidup');
-
-    Livewire::test(Demo::class)
-        ->callAction('generateDemoData', ['size' => DemoGenerator::SIZES[0]])
-        ->assertNotified();
-
-    $cycle = Cycle::where('title', DemoEvaluationSeeder::CYCLE_TITLE)->firstOrFail();
-    expect(User::where('email', 'like', '%@sampel.uis.test')->whereNotNull('grade')->count())->toBeGreaterThan(30)
-        ->and($cycle->evaluations()->count())->toBeGreaterThan(30)
-        ->and($cycle->evaluations()->where('user_id', $real->id)->exists())->toBeFalse()
-        ->and(DemoGenerator::availableAccounts())->toHaveCount(5);
-
-    auth()->logout();
     $login = $this->get('/login')->assertOk()->assertSee('Mod demo: log masuk sebagai');
     foreach (DemoGenerator::ACCOUNTS as [$label, $email]) {
         $login->assertSee($label)->assertSee($email);
     }
 
-    $this->withSession(['_token' => 'demo'])->post(route('login.store'), ['_token' => 'demo', 'email' => DemoGenerator::ACCOUNTS['hr'][1], 'password' => 'password'])
+    // The demo HR account exists only in the mock database, and signs in there.
+    expect(User::where('email', $hrEmail)->exists())->toBeFalse();
+    $this->withSession(['_token' => 'demo'])
+        ->post(route('login.store'), ['_token' => 'demo', 'email' => $hrEmail, 'password' => 'password'])
         ->assertRedirect();
     $this->assertAuthenticated();
-    auth()->logout();
 
-    // Demo mode off: no role buttons.
-    $this->actingAs($admin)->withSession(['_token' => 'demo'])->post(route('simulation.demo-mode'), ['_token' => 'demo']);
-    auth()->logout();
+    $this->get('/admin/faculties')->assertOk()->assertSee('Fakulti Pengajian Peradaban Islam')->assertDontSee('Fakulti Asal');
+    $this->get('/admin/staff')->assertOk()->assertSee('D0001');
+    $this->get('/admin/staff/create')->assertOk(); // the mock database can be changed freely
+
+    [$staff, $evaluations] = DemoDataset::using(fn () => [
+        User::where('email', 'like', '%@sampel.uis.test')->whereNotNull('grade')->count(),
+        Cycle::where('title', DemoEvaluationSeeder::CYCLE_TITLE)->firstOrFail()->evaluations()->count(),
+    ]);
+    expect($staff)->toBeGreaterThan(300)->and($evaluations)->toBeGreaterThan(300)
+        ->and(Faculty::count())->toBe(1)
+        ->and(User::count())->toBe(1)
+        ->and(Cycle::count())->toBe(0);
+
+    // Regenerate with more lecturers.
+    $this->actingAs($admin);
+    Livewire::test(Demo::class)
+        ->mountAction('generateDemoData')
+        ->set('mountedActions.0.data.lecturers', (string) DemoGenerator::SIZES[1])
+        ->callMountedAction()
+        ->assertRedirect(route('login'));
+    expect(DemoDataset::using(fn () => User::where('email', 'like', 'pensyarah%@sampel.uis.test')->count()))->toBe(DemoGenerator::SIZES[1]);
+
+    // Off: signed out again, back on the real data; demo accounts no longer sign in.
+    $this->actingAs($admin);
+    switchDemo()->assertRedirect(route('login'));
+    $this->assertGuest();
     $this->get('/login')->assertDontSee('Mod demo: log masuk sebagai');
+    $this->withSession(['_token' => 'demo'])
+        ->post(route('login.store'), ['_token' => 'demo', 'email' => $hrEmail, 'password' => 'password']);
+    $this->assertGuest();
 
-    // Not for HR, and not outside local.
-    $this->actingAs(User::factory()->hr()->create())->withSession(['_token' => 'demo'])->post(route('simulation.demo-mode'), ['_token' => 'demo'])->assertForbidden();
+    // Only local admins can switch.
+    $this->actingAs(User::factory()->hr()->create());
+    switchDemo()->assertForbidden();
 });
 
 it('refuses cycle dates before 2026 and labels every add button Create new', function () {

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\UseDemoDatabase;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // private-range proxies lets Laravel see HTTPS (secure cookies, https:// URLs) and the
         // real client IP (login throttling, audit log). Public addresses are never trusted, so
         // a client cannot fake X-Forwarded-For. No effect locally (Herd sends no such headers).
+        // Demo mode (local only): run every web request on the mock database.
+        $middleware->web(prepend: [UseDemoDatabase::class]);
+
         $middleware->trustProxies(at: ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '127.0.0.1']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

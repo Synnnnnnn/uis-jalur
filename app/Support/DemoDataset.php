@@ -61,6 +61,39 @@ class DemoDataset
     }
 
     /**
+     * Keep sessions, cache and the queue on the real database whichever database the app's data
+     * comes from, so the demo switch and sign-ins are not lost when demo mode changes.
+     */
+    public static function pinInfrastructureTo(string $connection): void
+    {
+        foreach (['session.connection', 'cache.stores.database.connection', 'cache.stores.database.lock_connection', 'queue.connections.database.connection'] as $key) {
+            if (config($key) === null) {
+                config([$key => $connection]);
+            }
+        }
+    }
+
+    /**
+     * Runs $callback with the mock database as the default connection (for seeders and models).
+     *
+     * @template T
+     *
+     * @param  callable(): T  $callback
+     * @return T
+     */
+    public static function using(callable $callback): mixed
+    {
+        $previous = DB::getDefaultConnection();
+        DB::setDefaultConnection(self::CONNECTION);
+
+        try {
+            return $callback();
+        } finally {
+            DB::setDefaultConnection($previous);
+        }
+    }
+
+    /**
      * @template TModel of Model
      *
      * @param  class-string<TModel>  $model
@@ -69,19 +102,23 @@ class DemoDataset
     public static function query(string $model): Builder
     {
         if (static::active()) {
-            DB::connection(self::CONNECTION)->statement('PRAGMA query_only = ON');
-
             return $model::on(self::CONNECTION);
         }
 
         return $model::query();
     }
 
+    /**
+     * Makes sure the mock database exists, is migrated and has data: 300 fictional staff in six
+     * faculties, the sample faculty, one account per role and the "Demo LNPT 2026" cycle.
+     */
     public function prepare(): void
     {
         if (! app()->isLocal()) {
             throw new RuntimeException('The UIS demo dataset is local only.');
         }
+
+        set_time_limit(0);
 
         $path = config('database.connections.'.self::CONNECTION.'.database');
         if ($path !== ':memory:' && ! is_file($path)) {
@@ -95,26 +132,41 @@ class DemoDataset
             fclose($handle);
         }
 
+        $this->migrate('migrate');
         $connection = DB::connection(self::CONNECTION);
-        $connection->statement('PRAGMA query_only = OFF');
 
-        try {
-            $status = Artisan::call('migrate', [
-                '--database' => self::CONNECTION,
-                '--force' => true,
-            ]);
+        if (! $connection->table('faculties')->exists()) {
+            $connection->transaction(fn () => $this->seed($connection));
+            self::using(fn () => app(DemoGenerator::class)->generate(DemoGenerator::SIZES[0]));
+        }
+    }
 
-            if ($status !== 0) {
-                throw new RuntimeException('The demo database schema could not be prepared.');
-            }
+    /**
+     * Rebuilds the mock database from scratch with $extraLecturers more sample lecturers.
+     *
+     * @return array{lecturers: int, evaluations: int}
+     */
+    public function regenerate(int $extraLecturers): array
+    {
+        if (! app()->isLocal()) {
+            throw new RuntimeException('The UIS demo dataset is local only.');
+        }
 
-            $connection->transaction(function () use ($connection): void {
-                if (! $connection->table('faculties')->exists()) {
-                    $this->seed($connection);
-                }
-            });
-        } finally {
-            $connection->statement('PRAGMA query_only = ON');
+        set_time_limit(0);
+        $this->prepare();
+        $this->migrate('migrate:fresh');
+        $connection = DB::connection(self::CONNECTION);
+        $connection->transaction(fn () => $this->seed($connection));
+
+        return self::using(fn () => app(DemoGenerator::class)->generate($extraLecturers));
+    }
+
+    private function migrate(string $command): void
+    {
+        $status = Artisan::call($command, ['--database' => self::CONNECTION, '--force' => true]);
+
+        if ($status !== 0) {
+            throw new RuntimeException('The demo database schema could not be prepared.');
         }
     }
 
@@ -203,7 +255,8 @@ class DemoDataset
                 'grade' => $grades[$index % count($grades)]->value,
                 'position' => $position->value,
                 'role' => Role::Staff->value,
-                'is_active' => $index % 23 !== 22,
+                // A few inactive lecturers, but every Ketua Jabatan and Dekan stays active (PP1/PP2).
+                'is_active' => $position !== Position::Pensyarah || $index % 23 !== 22,
                 'email_verified_at' => $now,
             ] + $timestamps;
         }

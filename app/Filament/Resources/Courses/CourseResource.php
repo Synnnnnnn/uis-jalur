@@ -45,7 +45,7 @@ class CourseResource extends Resource
 
     public static function canCreate(): bool
     {
-        return ! DemoDataset::active() && parent::canCreate() && AcademicSession::query()->exists();
+        return parent::canCreate() && AcademicSession::query()->exists();
     }
 
     public static function getNavigationItems(): array

@@ -7,10 +7,12 @@ use App\Support\DemoGenerator;
 use App\Support\SimulatedTraffic;
 use BackedEnum;
 use Filament\Actions\Action;
-use Filament\Forms\Components\Select;
+use Filament\Forms\Components\ToggleButtons;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use UnitEnum;
 
 class Demo extends Page
@@ -34,11 +36,12 @@ class Demo extends Page
     {
         return Action::make('toggleDemoData')
             ->label(fn (): string => DemoDataset::active() ? 'Tukar ke data biasa' : 'Tukar ke data demo')
-            ->action(function (SimulatedTraffic $traffic, DemoDataset $dataset): void {
+            ->requiresConfirmation()
+            ->modalHeading(fn (): string => DemoDataset::active() ? 'Tukar ke data biasa?' : 'Tukar ke data demo?')
+            ->modalDescription('Semua pengguna akan dilog keluar. Dalam mod demo, seluruh sistem menggunakan pangkalan data rekaan; log masuk semula dengan akaun demo di halaman log masuk.')
+            ->action(function (): void {
                 abort_unless(static::canAccess(), 403);
-                $traffic->toggleData($dataset);
-                $this->dispatch('refresh-sidebar');
-                $this->logOffset = 0;
+                $this->redirect(static::switchDemoMode());
             });
     }
 
@@ -50,27 +53,59 @@ class Demo extends Page
             ->icon(Heroicon::OutlinedSparkles)
             ->color('gray')
             ->modalHeading('Jana data demo')
-            ->modalDescription('Menambah kakitangan contoh (@sampel.uis.test), akaun bagi setiap peranan dan kitaran "Demo LNPT 2026" dalam pangkalan data tempatan. Kakitangan sebenar tidak diubah. Kata laluan: password.')
+            ->modalDescription('Membina semula pangkalan data demo: kakitangan rekaan, akaun bagi setiap peranan dan kitaran "Demo LNPT 2026". Pangkalan data sebenar tidak diubah. Kata laluan: password.')
             ->modalSubmitActionLabel('Jana')
             ->schema([
-                Select::make('size')
+                ToggleButtons::make('lecturers')
                     ->label('Pensyarah tambahan')
-                    ->options(array_combine(DemoGenerator::SIZES, DemoGenerator::SIZES))
-                    ->default(DemoGenerator::SIZES[0])
-                    ->selectablePlaceholder(false)
+                    ->options(collect(DemoGenerator::SIZES)->mapWithKeys(fn (int $n): array => [(string) $n => (string) $n])->all())
+                    ->inline()
+                    ->default((string) DemoGenerator::SIZES[0])
                     ->required(),
             ])
-            ->action(function (array $data, DemoGenerator $generator): void {
+            ->action(function (array $data, DemoDataset $dataset): void {
                 abort_unless(static::canAccess(), 403);
-                $result = $generator->generate((int) $data['size']);
-                $this->dispatch('refresh-sidebar');
+                $result = $dataset->regenerate((int) $data['lecturers']);
+                $status = "Data demo sedia: {$result['lecturers']} kakitangan, {$result['evaluations']} LNPT. Log masuk semula dengan akaun demo.";
 
-                Notification::make()
-                    ->success()
-                    ->title('Data demo sedia')
-                    ->body("{$result['lecturers']} kakitangan contoh · {$result['evaluations']} LNPT dalam kitaran demo.")
-                    ->send();
+                // Every account was rebuilt, so the current sign-in no longer matches: sign in again.
+                if (DemoDataset::active()) {
+                    $this->redirect(static::signOutEveryone($status));
+
+                    return;
+                }
+
+                Notification::make()->success()->title('Data demo sedia')->body($status)->send();
             });
+    }
+
+    /**
+     * Turns demo mode on or off. The data underneath every signed-in user changes, so everyone is
+     * signed out (sessions are kept in the real database). Returns where to go next: the login page.
+     */
+    public static function switchDemoMode(): string
+    {
+        app(SimulatedTraffic::class)->toggleData(app(DemoDataset::class));
+
+        return static::signOutEveryone();
+    }
+
+    /** Signs everyone out (sessions live in the real database) and returns the login page URL. */
+    public static function signOutEveryone(?string $status = null): string
+    {
+        if (config('session.driver') === 'database') {
+            DB::connection(config('session.connection'))->table(config('session.table', 'sessions'))->delete();
+        }
+
+        Auth::guard('web')->logout();
+        session()->invalidate();
+        session()->regenerateToken();
+
+        if ($status !== null) {
+            session()->flash('status', $status);
+        }
+
+        return route('login');
     }
 
     public function toggleCursorsAction(): Action
