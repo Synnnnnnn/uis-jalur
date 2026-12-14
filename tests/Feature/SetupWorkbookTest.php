@@ -121,7 +121,7 @@ it('rolls back the workbook when a later row references missing data', function 
     }
 });
 
-it('downloads the setup workbook template with all six named sheets', function () {
+it('downloads the setup workbook template with a guide and all six data sheets', function () {
     $path = tempnam(sys_get_temp_dir(), 'uis-template-');
     $reader = new Reader;
 
@@ -134,7 +134,7 @@ it('downloads the setup workbook template with all six named sheets', function (
             $sheets[] = $sheet->getName();
         }
 
-        expect($sheets)->toBe(['Fakulti', 'Jabatan', 'Sesi Akademik', 'Kursus', 'Kakitangan', 'Kitaran']);
+        expect($sheets)->toBe(['Panduan', 'Fakulti', 'Jabatan', 'Sesi Akademik', 'Kursus', 'Kakitangan', 'Kitaran']);
     } finally {
         $reader->close();
         unlink($path);

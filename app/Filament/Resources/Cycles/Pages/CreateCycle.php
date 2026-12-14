@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Cycles\Pages;
 
+use App\Filament\Actions\ExportSetupAction;
 use App\Filament\Actions\ImportSetupAction;
 use App\Filament\Resources\Cycles\CycleResource;
 use App\Models\AuditLog;
@@ -13,7 +14,7 @@ class CreateCycle extends CreateRecord
 
     protected function getHeaderActions(): array
     {
-        return [ImportSetupAction::make()];
+        return [ImportSetupAction::make(), ExportSetupAction::make()];
     }
 
     protected function afterCreate(): void

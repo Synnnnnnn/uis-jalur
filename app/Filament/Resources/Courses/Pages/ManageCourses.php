@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Courses\Pages;
 
+use App\Filament\Actions\ExportSetupAction;
+use App\Filament\Actions\ImportSetupAction;
 use App\Filament\Resources\Courses\CourseResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ManageRecords;
@@ -13,6 +15,8 @@ class ManageCourses extends ManageRecords
     protected function getHeaderActions(): array
     {
         return [
+            ImportSetupAction::make('Kursus'),
+            ExportSetupAction::make('Kursus'),
             CreateAction::make(),
         ];
     }

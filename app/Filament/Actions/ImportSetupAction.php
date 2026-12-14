@@ -14,13 +14,15 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ImportSetupAction
 {
-    public static function make(): Action
+    public static function make(?string $sheet = null): Action
     {
         return Action::make('importSetupWorkbook')
-            ->label('Import data Excel')
+            ->label('Import Excel')
             ->icon(Heroicon::OutlinedArrowUpTray)
             ->authorize(fn (): bool => auth()->user()?->isAdmin() ?? false)
-            ->modalDescription('Gunakan templat .xlsx. Isi helaian yang diperlukan sahaja. Import hanya menambah rekod baharu.')
+            ->modalDescription($sheet === null
+                ? 'Gunakan templat .xlsx dan pilih tab data di bahagian bawah Excel. Isi helaian yang diperlukan sahaja.'
+                : "Gunakan tab {$sheet} dalam templat .xlsx. Rekod sedia ada dikekalkan.")
             ->modalSubmitActionLabel('Import')
             ->schema([
                 FileUpload::make('workbook')
@@ -35,11 +37,11 @@ class ImportSetupAction
                     ->label('Muat turun templat')
                     ->color('gray')
                     ->action(fn (SetupWorkbook $importer): StreamedResponse => response()->streamDownload(
-                        fn () => $importer->writeTemplate('php://output'),
-                        'Templat UIS Jalur.xlsx',
+                        fn () => $importer->writeTemplate('php://output', $sheet),
+                        ($sheet === null ? 'Templat UIS Jalur' : 'Templat '.$sheet).'.xlsx',
                     )),
             ])
-            ->action(function (array $data, SetupWorkbook $importer, Component $livewire): void {
+            ->action(function (array $data, SetupWorkbook $importer, Component $livewire) use ($sheet): void {
                 abort_unless(auth()->user()?->isAdmin(), 403);
 
                 $file = $data['workbook'];
@@ -53,7 +55,7 @@ class ImportSetupAction
                 }
 
                 try {
-                    $result = $importer->import($path);
+                    $result = $importer->import($path, $sheet);
                 } catch (ValidationException $exception) {
                     // Filament prefixes the mounted action field state paths.
                     $field = $livewire->getSchema($livewire->getMountedActionSchemaName())?->getStatePath().'.workbook';

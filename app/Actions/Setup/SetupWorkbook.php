@@ -10,6 +10,7 @@ use App\Models\AcademicSession;
 use App\Models\AuditLog;
 use App\Models\Course;
 use App\Models\Cycle;
+use App\Models\Department;
 use App\Models\Faculty;
 use App\Models\User;
 use DateTimeInterface;
@@ -19,7 +20,9 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use OpenSpout\Common\Entity\Cell;
 use OpenSpout\Common\Entity\Cell\FormulaCell;
+use OpenSpout\Common\Entity\Cell\StringCell;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Common\Exception\OpenSpoutException;
 use OpenSpout\Reader\XLSX\Reader;
@@ -33,34 +36,119 @@ class SetupWorkbook
         'Jabatan' => ['faculty_code', 'code', 'name'],
         'Sesi Akademik' => ['code', 'programme_type', 'academic_year', 'term', 'start_date', 'end_date'],
         'Kursus' => ['code', 'name', 'credit_hours', 'faculty_code'],
-        'Kakitangan' => ['staff_no', 'name', 'email', 'faculty_code', 'department_code', 'grade', 'position'],
-        'Kitaran' => ['title', 'period_start', 'period_end'],
+        'Kakitangan' => ['staff_no', 'name', 'email', 'faculty_code', 'department_code', 'grade', 'position', 'is_active'],
+        'Kitaran' => [
+            'title', 'period_start', 'period_end', 'scheme', 'status',
+            'pyd_opens_at', 'pyd_closes_at', 'pp1_opens_at', 'pp1_closes_at', 'pp2_opens_at', 'pp2_closes_at',
+            'pp1_weight', 'combine_confirmed', 'rules_confirmed', 'bonus_enabled', 'min_policy', 'index_policy',
+        ],
     ];
 
     private const CODE = ['required', 'string', 'max:20'];
 
     private const NAME = ['required', 'string', 'max:255'];
 
-    public function writeTemplate(string $destination): void
+    public function writeTemplate(string $destination, ?string $onlySheet = null): void
+    {
+        $this->writeWorkbook($destination, $onlySheet, includeData: false);
+    }
+
+    public function writeExport(string $destination, ?string $onlySheet = null): void
+    {
+        $this->writeWorkbook($destination, $onlySheet, includeData: true);
+    }
+
+    private function writeWorkbook(string $destination, ?string $onlySheet, bool $includeData): void
     {
         $writer = new Writer;
         $writer->openToFile($destination);
 
         try {
-            foreach (self::HEADERS as $name => $columns) {
-                $sheet = $name === 'Fakulti' ? $writer->getCurrentSheet() : $writer->addNewSheetAndMakeItCurrent();
-                $sheet->setName($name);
+            $writer->getCurrentSheet()->setName('Panduan');
+            $writer->addRows([
+                Row::fromValues(['Panduan Excel UIS Jalur']),
+                Row::fromValues(['Pilih tab data di bahagian bawah. Kekalkan tajuk lajur seperti templat.']),
+                Row::fromValues(['Gunakan tarikh Excel atau YYYY-MM-DD dan kod yang sama pada helaian berkaitan.']),
+                Row::fromValues(['Untuk medan ya/tidak, guna 1 atau 0. Tinggalkan nilai pilihan kosong untuk menggunakan nilai lalai.']),
+                Row::fromValues(['Import menambah rekod baharu sahaja. Akaun kakitangan menggunakan tetapan semula kata laluan.']),
+                Row::fromValues(['Helaian', 'Lajur wajib', 'Keterangan']),
+            ]);
+
+            $guide = [
+                'Fakulti' => ['code, name', 'Contoh kod: F01'],
+                'Jabatan' => ['faculty_code, code, name', 'faculty_code mesti wujud dalam Fakulti.'],
+                'Sesi Akademik' => ['code, start_date, end_date', 'term menerima 1 hingga 3.'],
+                'Kursus' => ['code, name', 'Perlu sekurang-kurangnya satu Sesi Akademik. faculty_code ialah pilihan.'],
+                'Kakitangan' => ['staff_no, name, email', 'Perlu sekurang-kurangnya satu jabatan. Nyatakan faculty_code jika mengisi department_code.'],
+                'Kitaran' => ['title, period_start, period_end', 'Status: draft, open atau closed. Tarikh peranan dan dasar pemarkahan adalah pilihan.'],
+            ];
+            $sheets = $onlySheet === null ? self::HEADERS : [$onlySheet => self::HEADERS[$onlySheet]];
+
+            foreach (array_keys($sheets) as $name) {
+                $writer->addRow(Row::fromValues([$name, ...$guide[$name]]));
+            }
+
+            foreach ($sheets as $name => $columns) {
+                $writer->addNewSheetAndMakeItCurrent()->setName($name);
                 $writer->addRow(Row::fromValues($columns));
+
+                if ($includeData) {
+                    foreach ($this->exportRows($name) as $values) {
+                        $writer->addRow(new Row(array_map(
+                            fn ($value): Cell => is_string($value) ? new StringCell($value, null) : Cell::fromValue($value),
+                            $values,
+                        )));
+                    }
+                }
             }
         } finally {
             $writer->close();
         }
     }
 
-    /** @return array{added: int, existing: int} */
-    public function import(string $path): array
+    /** @return iterable<list<string|int|bool|null>> */
+    private function exportRows(string $sheet): iterable
     {
-        $rows = $this->read($path);
+        $query = match ($sheet) {
+            'Fakulti' => Faculty::query(),
+            'Jabatan' => Department::with('faculty'),
+            'Sesi Akademik' => AcademicSession::query(),
+            'Kursus' => Course::with('faculty'),
+            'Kakitangan' => User::with(['faculty', 'department'])->whereNotNull('staff_no'),
+            'Kitaran' => Cycle::query(),
+        };
+
+        foreach ($query->lazyById() as $record) {
+            yield match (true) {
+                $record instanceof Faculty => [$record->code, $record->name],
+                $record instanceof Department => [$record->faculty?->code, $record->code, $record->name],
+                $record instanceof AcademicSession => [
+                    $record->code, $record->programme_type, $record->academic_year, $record->term,
+                    $record->start_date?->format('Y-m-d'), $record->end_date?->format('Y-m-d'),
+                ],
+                $record instanceof Course => [$record->code, $record->name, $record->credit_hours, $record->faculty?->code],
+                $record instanceof User => [
+                    $record->staff_no, $record->name, $record->email, $record->faculty?->code, $record->department?->code,
+                    $record->grade?->value, $record->position, (int) $record->is_active,
+                ],
+                $record instanceof Cycle => [
+                    $record->title, $record->period_start?->format('Y-m-d'), $record->period_end?->format('Y-m-d'),
+                    $record->scheme, $record->status->value,
+                    $record->opensOn('pyd')?->format('Y-m-d'), $record->closesOn('pyd')?->format('Y-m-d'),
+                    $record->opensOn('pp1')?->format('Y-m-d'), $record->closesOn('pp1')?->format('Y-m-d'),
+                    $record->opensOn('pp2')?->format('Y-m-d'), $record->closesOn('pp2')?->format('Y-m-d'),
+                    (int) $record->setting('pp1_weight'), (int) $record->setting('combine_confirmed'),
+                    (int) $record->setting('rules_confirmed'), (int) $record->setting('bonus_enabled'),
+                    (string) $record->setting('min_policy'), (string) $record->setting('index_policy'),
+                ],
+            };
+        }
+    }
+
+    /** @return array{added: int, existing: int} */
+    public function import(string $path, ?string $onlySheet = null): array
+    {
+        $rows = $this->read($path, $onlySheet);
 
         return DB::transaction(function () use ($rows): array {
             $result = ['added' => 0, 'existing' => 0];
@@ -85,7 +173,7 @@ class SetupWorkbook
     }
 
     /** @return array<string, array<int, array<string, string|null>>> */
-    private function read(string $path): array
+    private function read(string $path, ?string $onlySheet): array
     {
         $this->validateArchive($path);
 
@@ -98,6 +186,15 @@ class SetupWorkbook
 
             foreach ($reader->getSheetIterator() as $sheet) {
                 $name = $sheet->getName();
+
+                if ($name === 'Panduan') {
+                    continue;
+                }
+
+                if ($onlySheet !== null && $name !== $onlySheet) {
+                    $this->invalid("Gunakan templat {$onlySheet}. Helaian {$name} tidak boleh diimport dari halaman ini.");
+                }
+
                 $columns = self::HEADERS[$name] ?? null;
 
                 if ($columns === null || isset($sheets[$name])) {
@@ -110,7 +207,13 @@ class SetupWorkbook
                 foreach ($sheet->getRowIterator() as $line => $row) {
                     $values = $this->rowValues($row, $name, $line);
                     if (! $hasHeading) {
-                        if ($values !== $columns) {
+                        $legacy = match ($name) {
+                            'Kakitangan' => array_slice($columns, 0, 7),
+                            'Kitaran' => array_slice($columns, 0, 3),
+                            default => $columns,
+                        };
+
+                        if ($values !== $columns && $values !== $legacy) {
                             $this->invalid("Tajuk lajur helaian {$name} mesti mengikut templat.");
                         }
 
@@ -230,8 +333,10 @@ class SetupWorkbook
             'end_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:start_date'],
         ])->validate();
 
+        $data['programme_type'] ??= '';
+
         return AcademicSession::firstOrCreate(
-            ['code' => $data['code'], 'programme_type' => $data['programme_type'] ?? ''],
+            ['code' => $data['code'], 'programme_type' => $data['programme_type']],
             $data,
         );
     }
@@ -265,17 +370,12 @@ class SetupWorkbook
             'staff_no' => self::CODE,
             'name' => self::NAME,
             'email' => ['required', 'email', 'max:255'],
-            'faculty_code' => self::CODE,
-            'department_code' => self::CODE,
+            'faculty_code' => ['nullable', 'required_with:department_code', 'max:20'],
+            'department_code' => ['nullable', 'max:20'],
             'grade' => ['nullable', Rule::enum(Grade::class)],
             'position' => ['nullable', Rule::enum(Position::class)],
+            'is_active' => ['nullable', 'boolean'],
         ])->validate();
-
-        $faculty = $this->findFaculty($data['faculty_code']);
-        $department = $faculty->departments()->where('code', $data['department_code'])->first();
-        if ($department === null) {
-            $this->invalid('Kod jabatan tidak sepadan dengan fakulti.');
-        }
 
         $existing = User::where('staff_no', $data['staff_no'])->first();
         $owner = User::where('email', $data['email'])->first();
@@ -287,16 +387,26 @@ class SetupWorkbook
             return $existing;
         }
 
+        if (! Department::query()->exists()) {
+            $this->invalid('Tambah jabatan terlebih dahulu sebelum mengimport kakitangan.');
+        }
+
+        $faculty = isset($data['faculty_code']) ? $this->findFaculty($data['faculty_code']) : null;
+        $department = isset($data['department_code']) ? $faculty?->departments()->where('code', $data['department_code'])->first() : null;
+        if (isset($data['department_code']) && $department === null) {
+            $this->invalid('Kod jabatan tidak sepadan dengan fakulti.');
+        }
+
         $staff = new User([
             'staff_no' => $data['staff_no'],
             'name' => $data['name'],
             'email' => $data['email'],
-            'faculty_id' => $faculty->id,
-            'department_id' => $department->id,
+            'faculty_id' => $faculty?->id,
+            'department_id' => $department?->id,
             'grade' => $data['grade'] ?? null,
             'position' => $data['position'] ?? Position::Pensyarah->value,
             'password' => Str::password(32),
-            'is_active' => true,
+            'is_active' => isset($data['is_active']) ? (bool) $data['is_active'] : true,
         ]);
         $staff->email_verified_at = now();
         $staff->save();
@@ -312,7 +422,42 @@ class SetupWorkbook
             'period_end' => ['required', 'date_format:Y-m-d', 'after_or_equal:period_start'],
         ])->validate();
 
-        return Cycle::firstOrCreate($data, ['scheme' => 'teras_jalur_2026', 'status' => CycleStatus::Draft]);
+        $optional = Validator::make($values, [
+            'scheme' => ['nullable', Rule::in(['teras_jalur_2026'])],
+            'status' => ['nullable', Rule::enum(CycleStatus::class)],
+            'pyd_opens_at' => ['nullable', 'date_format:Y-m-d'],
+            'pyd_closes_at' => ['nullable', 'date_format:Y-m-d', Rule::when(filled($values['pyd_opens_at'] ?? null), 'after_or_equal:pyd_opens_at')],
+            'pp1_opens_at' => ['nullable', 'date_format:Y-m-d'],
+            'pp1_closes_at' => ['nullable', 'date_format:Y-m-d', Rule::when(filled($values['pp1_opens_at'] ?? null), 'after_or_equal:pp1_opens_at')],
+            'pp2_opens_at' => ['nullable', 'date_format:Y-m-d'],
+            'pp2_closes_at' => ['nullable', 'date_format:Y-m-d', Rule::when(filled($values['pp2_opens_at'] ?? null), 'after_or_equal:pp2_opens_at')],
+            'pp1_weight' => ['nullable', 'integer', 'between:0,100'],
+            'combine_confirmed' => ['nullable', 'boolean'],
+            'rules_confirmed' => ['nullable', 'boolean'],
+            'bonus_enabled' => ['nullable', 'boolean'],
+            'min_policy' => ['nullable', Rule::in(['warn', 'factor'])],
+            'index_policy' => ['nullable', Rule::in(['count', 'category'])],
+        ])->validate();
+        $settings = Cycle::DEFAULT_SETTINGS;
+
+        foreach (array_intersect_key($optional, $settings) as $key => $value) {
+            if ($value === null) {
+                continue;
+            }
+
+            $settings[$key] = match (true) {
+                is_bool($settings[$key]) => (bool) $value,
+                is_int($settings[$key]) => (int) $value,
+                default => $value,
+            };
+        }
+
+        return Cycle::firstOrCreate($data, [
+            ...array_diff_key($optional, $settings),
+            'scheme' => $optional['scheme'] ?? 'teras_jalur_2026',
+            'status' => $optional['status'] ?? CycleStatus::Draft,
+            'settings' => $settings,
+        ]);
     }
 
     private function findFaculty(string $code): Faculty
