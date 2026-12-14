@@ -1,10 +1,9 @@
 <?php
 
 use App\Enums\Role;
-use App\Filament\Resources\Staff\Pages\ListStaff;
+use App\Filament\Resources\Staff\Pages\EditStaff;
 use App\Models\AuditLog;
 use App\Models\User;
-use Filament\Actions\Testing\TestAction;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -56,15 +55,24 @@ it('still returns to the page the user asked for, unless it is a panel they cann
 });
 
 it('lets only an admin change roles, never their own, and logs the change', function () {
-    $admin = User::factory()->admin()->create();
-    $lecturer = User::factory()->create();
+    $admin = User::factory()->admin()->create(['staff_no' => '100']);
+    $lecturer = User::factory()->create(['staff_no' => '101']);
 
     $this->actingAs($admin);
 
-    Livewire::test(ListStaff::class)
-        ->assertActionHidden(TestAction::make('changeRole')->table($admin))
-        ->callAction(TestAction::make('changeRole')->table($lecturer), data: ['role' => Role::Hr->value])
-        ->assertHasNoActionErrors();
+    Livewire::test(EditStaff::class, ['record' => $admin->getRouteKey()])
+        ->assertFormFieldIsHidden('role')
+        ->set('data.role', Role::Staff->value)
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($admin->refresh()->role)->toBe(Role::Admin);
+
+    Livewire::test(EditStaff::class, ['record' => $lecturer->getRouteKey()])
+        ->assertFormFieldIsVisible('role')
+        ->fillForm(['role' => Role::Hr->value])
+        ->call('save')
+        ->assertHasNoFormErrors();
 
     expect($lecturer->fresh()->role)->toBe(Role::Hr)
         ->and(AuditLog::where('action', 'staff.role_changed')->sole()->properties)->toBe(['from' => 'staff', 'to' => 'hr']);
@@ -72,7 +80,13 @@ it('lets only an admin change roles, never their own, and logs the change', func
     // HR can use the panel but cannot hand out roles.
     $this->actingAs(User::factory()->hr()->create());
 
-    Livewire::test(ListStaff::class)->assertActionHidden(TestAction::make('changeRole')->table($lecturer));
+    Livewire::test(EditStaff::class, ['record' => $lecturer->getRouteKey()])
+        ->assertFormFieldIsHidden('role')
+        ->set('data.role', Role::Admin->value)
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($lecturer->refresh()->role)->toBe(Role::Hr);
 });
 
 it('never grants a role through mass assignment', function () {

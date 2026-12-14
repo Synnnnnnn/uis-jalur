@@ -3,7 +3,34 @@
         $traffic = app(\App\Support\SimulatedTraffic::class);
         $activity = $traffic->activity();
         $log = $traffic->log($this->logOffset);
+        $totals = app(\App\Support\DemoDataset::class)->totals();
     @endphp
+
+    <x-filament::section heading="Sumber data">
+        <x-slot name="description">
+            {{ $totals === [] ? 'Data biasa sedang dipaparkan.' : 'Data demo (baca sahaja) sedang dipaparkan dalam lima senarai persediaan.' }}
+        </x-slot>
+
+        {{ $this->toggleDemoDataAction }}
+        {{ $this->toggleCursorsAction }}
+
+        @if ($totals !== [])
+            <div class="uis-demo-stages uis-demo-control">
+                @foreach ([
+                    'Fakulti' => \App\Filament\Resources\Faculties\FacultyResource::class,
+                    'Jabatan' => \App\Filament\Resources\Departments\DepartmentResource::class,
+                    'Kakitangan' => \App\Filament\Resources\Staff\StaffResource::class,
+                    'Kursus' => \App\Filament\Resources\Courses\CourseResource::class,
+                    'Sesi Akademik' => \App\Filament\Resources\AcademicSessions\AcademicSessionResource::class,
+                ] as $label => $resource)
+                    <a class="uis-demo-stage" href="{{ $resource::getUrl() }}">
+                        <span>{{ $label }}</span>
+                        <strong>{{ $totals[$label] }}</strong>
+                    </a>
+                @endforeach
+            </div>
+        @endif
+    </x-filament::section>
 
     <div @if ($this->logOffset === 0 && $activity['active'] > 0) wire:poll.5s @endif>
         <x-filament::section heading="Data dan aktiviti simulasi">

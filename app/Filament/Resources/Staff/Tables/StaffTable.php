@@ -5,14 +5,10 @@ namespace App\Filament\Resources\Staff\Tables;
 use App\Enums\Grade;
 use App\Enums\Jalur;
 use App\Enums\Role;
-use App\Models\AuditLog;
 use App\Models\Cycle;
 use App\Models\User;
 use App\Support\DemoDataset;
-use Filament\Actions\Action;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\Select;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -75,30 +71,6 @@ class StaffTable
             ])
             ->recordActions([
                 EditAction::make(),
-                // role is not mass-assignable on purpose; only an admin changes it, here, explicitly.
-                // Nobody changes their own role, so the last admin can't lock themselves out.
-                Action::make('changeRole')
-                    ->label('Tukar peranan')
-                    ->icon(Heroicon::OutlinedShieldCheck)
-                    ->color('gray')
-                    ->visible(fn (User $record): bool => ! DemoDataset::active() && auth()->user()?->isAdmin() && ! $record->is(auth()->user()))
-                    ->fillForm(fn (User $record): array => ['role' => $record->role])
-                    ->schema([
-                        Select::make('role')
-                            ->label('Peranan')
-                            ->options(Role::class)
-                            ->required()
-                            ->helperText('HR: kitaran, gred, PP1/PP2, markah dan penerbitan. Pentadbir: semua itu, serta data, integrasi, log dan peranan. Kakitangan: halaman e-LNPT sahaja.'),
-                    ])
-                    ->modalSubmitActionLabel('Simpan')
-                    ->action(function (User $record, array $data): void {
-                        abort_if(DemoDataset::active(), 403);
-                        $old = $record->role;
-                        $record->role = Role::from($data['role'] instanceof Role ? $data['role']->value : $data['role']);
-                        $record->save();
-
-                        AuditLog::record('staff.role_changed', $record, ['from' => $old?->value, 'to' => $record->role->value]);
-                    }),
             ]);
     }
 }

@@ -68,7 +68,13 @@ class DemoDataset
      */
     public static function query(string $model): Builder
     {
-        return static::active() ? $model::on(self::CONNECTION) : $model::query();
+        if (static::active()) {
+            DB::connection(self::CONNECTION)->statement('PRAGMA query_only = ON');
+
+            return $model::on(self::CONNECTION);
+        }
+
+        return $model::query();
     }
 
     public function prepare(): void

@@ -50,9 +50,6 @@ return [
             'prefix' => '',
             'foreign_key_constraints' => true,
             'busy_timeout' => 5000,
-            'options' => [
-                PDO::SQLITE_ATTR_OPEN_FLAGS => PDO::SQLITE_OPEN_READWRITE | PDO::SQLITE_OPEN_CREATE,
-            ],
         ],
 
         'mysql' => [

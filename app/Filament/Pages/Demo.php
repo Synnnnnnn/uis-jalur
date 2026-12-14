@@ -27,25 +27,27 @@ class Demo extends Page
         return app()->isLocal() && (auth()->user()?->isAdmin() ?? false);
     }
 
-    protected function getHeaderActions(): array
+    public function toggleDemoDataAction(): Action
     {
-        return [
-            Action::make('toggleDemoData')
-                ->label(fn (): string => DemoDataset::active() ? 'Henti data demo' : 'Aktifkan data demo')
-                ->action(function (SimulatedTraffic $traffic, DemoDataset $dataset): void {
-                    abort_unless(static::canAccess(), 403);
-                    $traffic->toggleData($dataset);
-                    $this->dispatch('refresh-sidebar');
-                    $this->logOffset = 0;
-                }),
-            Action::make('toggleCursors')
-                ->label(fn (): string => app(SimulatedTraffic::class)->state()['cursors'] ? 'Sembunyikan kursor' : 'Paparkan kursor')
-                ->color('gray')
-                ->action(function (SimulatedTraffic $traffic, DemoDataset $dataset): void {
-                    abort_unless(static::canAccess(), 403);
-                    $traffic->toggleCursors();
-                }),
-        ];
+        return Action::make('toggleDemoData')
+            ->label(fn (): string => DemoDataset::active() ? 'Tukar ke data biasa' : 'Tukar ke data demo')
+            ->action(function (SimulatedTraffic $traffic, DemoDataset $dataset): void {
+                abort_unless(static::canAccess(), 403);
+                $traffic->toggleData($dataset);
+                $this->dispatch('refresh-sidebar');
+                $this->logOffset = 0;
+            });
+    }
+
+    public function toggleCursorsAction(): Action
+    {
+        return Action::make('toggleCursors')
+            ->label(fn (): string => app(SimulatedTraffic::class)->state()['cursors'] ? 'Sembunyikan kursor' : 'Paparkan kursor')
+            ->color('gray')
+            ->action(function (SimulatedTraffic $traffic): void {
+                abort_unless(static::canAccess(), 403);
+                $traffic->toggleCursors();
+            });
     }
 
     public function viewOlder(): void

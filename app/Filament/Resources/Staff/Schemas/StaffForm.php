@@ -4,6 +4,8 @@ namespace App\Filament\Resources\Staff\Schemas;
 
 use App\Enums\Grade;
 use App\Enums\Position;
+use App\Enums\Role;
+use App\Models\User;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -12,6 +14,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Validation\Rule;
 
 class StaffForm
 {
@@ -75,6 +78,12 @@ class StaffForm
                         ->options(Position::class)
                         ->default(Position::Pensyarah->value)
                         ->helperText('Ketua Jabatan dan Dekan menentukan PP1/PP2: pensyarah dinilai oleh Ketua Jabatan dan Dekan, Ketua Jabatan oleh Dekan dan TNC, Dekan oleh TNC dan NC.'),
+                    Select::make('role')
+                        ->label('Peranan')
+                        ->options(Role::class)
+                        ->rules([Rule::enum(Role::class)])
+                        ->required()
+                        ->visible(fn (?User $record): bool => $record !== null && auth()->user()?->isAdmin() && ! $record->is(auth()->user())),
                     Toggle::make('is_active')
                         ->label('Aktif')
                         ->default(true)

@@ -49,6 +49,7 @@ it('shows the Simulate sidebar only to local admins without live or demo header 
 });
 
 it('shows only synthetic cursors for the current screen and keeps a synthetic activity log', function () {
+    config(['database.connections.uis_demo.database' => ':memory:']);
     $this->app->detectEnvironment(fn () => 'local');
     $admin = User::factory()->admin()->create();
     $this->actingAs($admin);
