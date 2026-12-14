@@ -140,7 +140,9 @@ class DemoDataset
         foreach (self::FACULTIES as $facultyCode => [$faculty, $departments]) {
             $facultyId = $db->table('faculties')->insertGetId(['code' => $facultyCode, 'name' => $faculty] + $timestamps);
 
-            foreach ($departments as $code => [$department, ...$subjects]) {
+            foreach ($departments as $code => $definition) {
+                $department = $definition[0];
+                $subjects = array_slice($definition, 1);
                 $departmentId = $db->table('departments')->insertGetId([
                     'faculty_id' => $facultyId,
                     'code' => $code,
